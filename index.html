@@ -175,6 +175,43 @@
             <div class="legend" id="legend-sankey"></div>
           </article>
 
+          <article class="card wide" id="card-body">
+            <h2 data-en>6 · Interactive body map</h2>
+            <h2 data-zh>6 · 互動人體圖</h2>
+            <p class="caption" data-en>Point to a body part to see its name in all four languages.</p>
+            <p class="caption" data-zh>指向身體部位，即可查看其四種語言的名稱。</p>
+            <p class="hint" data-en>Hover to preview; click a part to search it.</p>
+            <p class="hint" data-zh>懸停預覽；點擊部位即可搜尋。</p>
+            <div class="viz-tools">
+              <label style="display:flex;align-items:center;gap:6px;font-size:0.82rem;color:var(--ink-soft);cursor:pointer">
+                <input type="checkbox" id="body-organs" checked />
+                <span data-en>Organs</span><span data-zh>器官</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:0.82rem;color:var(--ink-soft);cursor:pointer">
+                <input type="checkbox" id="body-muscles" checked />
+                <span data-en>Muscles</span><span data-zh>肌肉</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:0.82rem;color:var(--ink-soft);cursor:pointer">
+                <input type="checkbox" id="body-nerves" checked />
+                <span data-en>Nerves</span><span data-zh>神經</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:0.82rem;color:var(--ink-soft);cursor:pointer">
+                <input type="checkbox" id="body-lymph" checked />
+                <span data-en>Lymph</span><span data-zh>淋巴</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:0.82rem;color:var(--ink-soft);cursor:pointer">
+                <input type="checkbox" id="body-vessels" checked />
+                <span data-en>Vessels</span><span data-zh>血管</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:0.82rem;color:var(--ink-soft);cursor:pointer">
+                <input type="checkbox" id="body-labels" />
+                <span data-en>Always show labels</span><span data-zh>常駐顯示標籤</span>
+              </label>
+            </div>
+            <div class="viz-stage body-stage" id="viz-body"></div>
+            <div class="legend" id="legend-body"></div>
+          </article>
+
           <article class="card wide" id="card-grid">
             <h2 data-en>5 · Interactive data grid</h2>
             <h2 data-zh>5 · 互動數據表</h2>

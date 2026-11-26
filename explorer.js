@@ -46,6 +46,157 @@
 
   var SYS_COLORS = {};
 
+  var BODY_SYS_COLORS = {
+    nervous: "#b07aa1",
+    cardiovascular: "#e15759",
+    respiratory: "#76b7b2",
+    digestive: "#f28e2b",
+    urinary: "#f4a261",
+    reproductive: "#9b5de5",
+    endocrine: "#4e79a7",
+    musculoskeletal: "#59a14f",
+    immune: "#edc948",
+    ent: "#e9c46a",
+  };
+
+  // Shape kinds: e = ellipse, c = circle, p = path, l = line (stroke).
+  var BODY_PARTS = [
+    // ----- nerves layer (drawn first, behind) -----
+    { id: "spinal-cord", en: "spinal cord", layer: "nerves", system: "nervous", lx: 286, ly: 438, shapes: [
+      { k: "l", x1: 260, y1: 158, x2: 260, y2: 438, w: 9 },
+    ] },
+    { id: "nerve", en: "nerve", layer: "nerves", system: "nervous", lx: 198, ly: 330, shapes: [
+      { k: "l", x1: 258, y1: 224, x2: 210, y2: 246, w: 4 },
+      { k: "l", x1: 258, y1: 300, x2: 206, y2: 300, w: 4 },
+      { k: "l", x1: 258, y1: 366, x2: 210, y2: 366, w: 4 },
+      { k: "l", x1: 262, y1: 224, x2: 310, y2: 246, w: 4 },
+      { k: "l", x1: 262, y1: 300, x2: 314, y2: 300, w: 4 },
+      { k: "l", x1: 262, y1: 366, x2: 310, y2: 366, w: 4 },
+    ] },
+    { id: "optic-nerve", en: "optic nerve", layer: "nerves", system: "nervous", lx: 238, ly: 56, shapes: [
+      { k: "l", x1: 244, y1: 60, x2: 250, y2: 74, w: 3 },
+      { k: "l", x1: 276, y1: 60, x2: 270, y2: 74, w: 3 },
+    ] },
+
+    // ----- organs layer -----
+    { id: "brain", en: "brain", layer: "organs", system: "nervous", lx: 260, ly: 78, shapes: [
+      { k: "e", cx: 260, cy: 74, rx: 34, ry: 40 },
+    ] },
+    { id: "eye", en: "eye", layer: "organs", system: "ent", lx: 260, ly: 58, shapes: [
+      { k: "c", cx: 244, cy: 58, r: 6 },
+      { k: "c", cx: 276, cy: 58, r: 6 },
+    ] },
+    { id: "ear", en: "ear", layer: "organs", system: "ent", lx: 330, ly: 78, shapes: [
+      { k: "e", cx: 204, cy: 76, rx: 8, ry: 12 },
+      { k: "e", cx: 316, cy: 76, rx: 8, ry: 12 },
+    ] },
+    { id: "nose", en: "nose", layer: "organs", system: "ent", lx: 260, ly: 92, shapes: [
+      { k: "e", cx: 260, cy: 92, rx: 7, ry: 9 },
+    ] },
+    { id: "larynx", en: "larynx", layer: "organs", system: "ent", lx: 292, ly: 138, shapes: [
+      { k: "e", cx: 260, cy: 138, rx: 11, ry: 15 },
+    ] },
+    { id: "thyroid", en: "thyroid", layer: "organs", system: "endocrine", lx: 294, ly: 154, shapes: [
+      { k: "e", cx: 260, cy: 154, rx: 20, ry: 9 },
+    ] },
+    { id: "trachea", en: "trachea", layer: "organs", system: "respiratory", lx: 298, ly: 200, shapes: [
+      { k: "l", x1: 260, y1: 172, x2: 260, y2: 226, w: 10 },
+    ] },
+    { id: "bronchus", en: "bronchus", layer: "organs", system: "respiratory", lx: 298, ly: 244, shapes: [
+      { k: "l", x1: 260, y1: 226, x2: 238, y2: 248, w: 8 },
+      { k: "l", x1: 260, y1: 226, x2: 282, y2: 248, w: 8 },
+    ] },
+    { id: "lung", en: "lung", layer: "organs", system: "respiratory", lx: 260, ly: 282, shapes: [
+      { k: "e", cx: 220, cy: 254, rx: 32, ry: 58 },
+      { k: "e", cx: 300, cy: 254, rx: 32, ry: 58 },
+    ] },
+    { id: "heart", en: "heart", layer: "organs", system: "cardiovascular", lx: 246, ly: 298, shapes: [
+      { k: "p", d: "M246 276 C236 266 222 274 222 286 C222 296 232 302 246 312 C260 302 270 296 270 286 C270 274 256 266 246 276 Z" },
+    ] },
+    { id: "liver", en: "liver", layer: "organs", system: "digestive", lx: 298, ly: 322, shapes: [
+      { k: "e", cx: 296, cy: 322, rx: 34, ry: 40 },
+    ] },
+    { id: "gallbladder", en: "gallbladder", layer: "organs", system: "digestive", lx: 318, ly: 372, shapes: [
+      { k: "e", cx: 300, cy: 372, rx: 12, ry: 14 },
+    ] },
+    { id: "stomach", en: "stomach", layer: "organs", system: "digestive", lx: 230, ly: 330, shapes: [
+      { k: "e", cx: 232, cy: 330, rx: 24, ry: 34 },
+    ] },
+    { id: "pancreas", en: "pancreas", layer: "organs", system: "digestive", lx: 306, ly: 366, shapes: [
+      { k: "e", cx: 260, cy: 366, rx: 34, ry: 12 },
+    ] },
+    { id: "small-intestine", en: "small intestine", layer: "organs", system: "digestive", lx: 318, ly: 412, shapes: [
+      { k: "c", cx: 238, cy: 410, r: 10 },
+      { k: "c", cx: 260, cy: 414, r: 12 },
+      { k: "c", cx: 282, cy: 410, r: 10 },
+    ] },
+    { id: "colon", en: "colon", layer: "organs", system: "digestive", lx: 330, ly: 444, shapes: [
+      { k: "s", d: "M204 390 L204 444 L316 444 L316 390", w: 14 },
+    ] },
+    { id: "spleen", en: "spleen", layer: "organs", system: "immune", lx: 190, ly: 330, shapes: [
+      { k: "e", cx: 206, cy: 330, rx: 14, ry: 22 },
+    ] },
+    { id: "kidney", en: "kidney", layer: "organs", system: "urinary", lx: 330, ly: 382, shapes: [
+      { k: "e", cx: 224, cy: 382, rx: 13, ry: 21 },
+      { k: "e", cx: 296, cy: 382, rx: 13, ry: 21 },
+    ] },
+    { id: "ureter", en: "ureter", layer: "organs", system: "urinary", lx: 292, ly: 424, shapes: [
+      { k: "l", x1: 224, y1: 402, x2: 250, y2: 440, w: 5 },
+      { k: "l", x1: 296, y1: 402, x2: 270, y2: 440, w: 5 },
+    ] },
+    { id: "bladder", en: "bladder", layer: "organs", system: "urinary", lx: 294, ly: 448, shapes: [
+      { k: "e", cx: 260, cy: 448, rx: 20, ry: 15 },
+    ] },
+    { id: "uterus", en: "uterus", layer: "organs", system: "reproductive", lx: 292, ly: 472, shapes: [
+      { k: "e", cx: 260, cy: 472, rx: 22, ry: 16 },
+    ] },
+    { id: "ovary", en: "ovary", layer: "organs", system: "reproductive", lx: 238, ly: 466, shapes: [
+      { k: "e", cx: 238, cy: 468, rx: 8, ry: 6 },
+      { k: "e", cx: 282, cy: 468, rx: 8, ry: 6 },
+    ] },
+
+    // ----- vessels layer -----
+    { id: "aorta", en: "aorta", layer: "vessels", system: "cardiovascular", lx: 226, ly: 220, shapes: [
+      { k: "s", d: "M248 280 C238 254 242 224 260 206", w: 7 },
+    ] },
+    { id: "artery", en: "artery", layer: "vessels", system: "cardiovascular", lx: 220, ly: 390, shapes: [
+      { k: "l", x1: 252, y1: 300, x2: 236, y2: 460, w: 6 },
+    ] },
+    { id: "vein", en: "vein", layer: "vessels", system: "cardiovascular", lx: 306, ly: 390, shapes: [
+      { k: "l", x1: 268, y1: 300, x2: 284, y2: 460, w: 6 },
+    ] },
+
+    // ----- muscles layer -----
+    { id: "muscle-biceps", en: "muscle", layer: "muscles", system: "musculoskeletal", lx: 166, ly: 242, shapes: [
+      { k: "e", cx: 172, cy: 240, rx: 15, ry: 40 },
+      { k: "e", cx: 348, cy: 240, rx: 15, ry: 40 },
+    ] },
+    { id: "muscle-pectoralis", en: "muscle", layer: "muscles", system: "musculoskeletal", lx: 224, ly: 190, shapes: [
+      { k: "e", cx: 228, cy: 190, rx: 26, ry: 16 },
+      { k: "e", cx: 292, cy: 190, rx: 26, ry: 16 },
+    ] },
+    { id: "muscle-quadriceps", en: "muscle", layer: "muscles", system: "musculoskeletal", lx: 214, ly: 566, shapes: [
+      { k: "e", cx: 212, cy: 565, rx: 20, ry: 62 },
+      { k: "e", cx: 308, cy: 565, rx: 20, ry: 62 },
+    ] },
+    { id: "muscle-calf", en: "muscle", layer: "muscles", system: "musculoskeletal", lx: 206, ly: 662, shapes: [
+      { k: "e", cx: 208, cy: 660, rx: 15, ry: 36 },
+      { k: "e", cx: 312, cy: 660, rx: 15, ry: 36 },
+    ] },
+
+    // ----- lymph layer -----
+    { id: "lymph-node", en: "lymph node", layer: "lymph", system: "immune", lx: 292, ly: 138, shapes: [
+      { k: "c", cx: 246, cy: 138, r: 5 },
+      { k: "c", cx: 274, cy: 138, r: 5 },
+      { k: "c", cx: 188, cy: 260, r: 6 },
+      { k: "c", cx: 332, cy: 260, r: 6 },
+      { k: "c", cx: 228, cy: 482, r: 6 },
+      { k: "c", cx: 292, cy: 482, r: 6 },
+    ] },
+  ];
+
+  var BODY_LAYER_ORDER = ["nerves", "organs", "vessels", "muscles", "lymph"];
+
   var state = {
     q: "",
     category: "",
@@ -613,6 +764,126 @@
     );
   }
 
+  /* ---------------- 6 · Interactive body map ---------------- */
+  function lookupEntry(en) {
+    var key = en.toLowerCase();
+    for (var i = 0; i < DATA.length; i++) {
+      if (DATA[i].en.toLowerCase() === key) return DATA[i];
+    }
+    return null;
+  }
+
+  function limb(x1, y1, x2, y2, w, parent, skin, skinStroke) {
+    svg("line", {
+      x1: x1, y1: y1, x2: x2, y2: y2,
+      stroke: skin, "stroke-width": w, "stroke-linecap": "round",
+    }, parent);
+    svg("line", {
+      x1: x1, y1: y1, x2: x2, y2: y2,
+      stroke: skinStroke, "stroke-width": 1.5, "stroke-linecap": "round", opacity: 0.55,
+    }, parent);
+  }
+
+  function renderBody() {
+    var host = document.getElementById("viz-body");
+    clear(host);
+    var layerNames = ["organs", "muscles", "nerves", "lymph", "vessels"];
+    var layers = {};
+    layerNames.forEach(function (k) {
+      layers[k] = document.getElementById("body-" + k).checked;
+    });
+    var showLabels = document.getElementById("body-labels").checked;
+    var fset = {};
+    filtered().forEach(function (e) {
+      fset[e.en.toLowerCase()] = true;
+    });
+
+    var s = svg("svg", { viewBox: "0 0 520 760", role: "img" }, host);
+    var skin = "#eadccd";
+    var skinStroke = "#cbb5a3";
+
+    // Base silhouette (non-interactive).
+    svg("circle", { cx: 260, cy: 74, r: 52, fill: skin, stroke: skinStroke, "stroke-width": 2 }, s);
+    svg("rect", { x: 244, y: 120, width: 32, height: 30, fill: skin, stroke: skinStroke, "stroke-width": 2 }, s);
+    svg("path", {
+      d: "M198 148 L322 148 L338 238 L338 450 Q338 468 318 468 L202 468 Q182 468 182 450 L182 238 Z",
+      fill: skin, stroke: skinStroke, "stroke-width": 2,
+    }, s);
+    limb(190, 164, 154, 330, 28, s, skin, skinStroke);
+    limb(330, 164, 366, 330, 28, s, skin, skinStroke);
+    limb(220, 468, 208, 632, 36, s, skin, skinStroke);
+    limb(300, 468, 312, 632, 36, s, skin, skinStroke);
+    svg("circle", { cx: 150, cy: 336, r: 15, fill: skin, stroke: skinStroke, "stroke-width": 2 }, s);
+    svg("circle", { cx: 370, cy: 336, r: 15, fill: skin, stroke: skinStroke, "stroke-width": 2 }, s);
+    svg("ellipse", { cx: 204, cy: 644, rx: 20, ry: 10, fill: skin, stroke: skinStroke, "stroke-width": 2 }, s);
+    svg("ellipse", { cx: 316, cy: 644, rx: 20, ry: 10, fill: skin, stroke: skinStroke, "stroke-width": 2 }, s);
+
+    BODY_LAYER_ORDER.forEach(function (layer) {
+      if (!layers[layer]) return;
+      BODY_PARTS.forEach(function (part) {
+        if (part.layer !== layer) return;
+        var matched = !!fset[part.en.toLowerCase()];
+        var color = BODY_SYS_COLORS[part.system];
+        var g = svg("g", {
+          "data-part": part.id,
+          "data-en": part.en,
+          cursor: matched ? "pointer" : "default",
+          opacity: matched ? "1" : "0.14",
+          "pointer-events": matched ? "auto" : "none",
+        }, s);
+        part.shapes.forEach(function (sh) {
+          if (sh.k === "e") {
+            svg("ellipse", { cx: sh.cx, cy: sh.cy, rx: sh.rx, ry: sh.ry, fill: color, stroke: "#fff", "stroke-width": 1.2 }, g);
+          } else if (sh.k === "c") {
+            svg("circle", { cx: sh.cx, cy: sh.cy, r: sh.r, fill: color, stroke: "#fff", "stroke-width": 1 }, g);
+          } else if (sh.k === "p") {
+            svg("path", { d: sh.d, fill: color, stroke: "#fff", "stroke-width": 1.2, "stroke-linejoin": "round" }, g);
+          } else if (sh.k === "s") {
+            svg("path", { d: sh.d, fill: "none", stroke: color, "stroke-width": sh.w, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+          } else if (sh.k === "l") {
+            svg("line", { x1: sh.x1, y1: sh.y1, x2: sh.x2, y2: sh.y2, stroke: color, "stroke-width": sh.w, "stroke-linecap": "round" }, g);
+          }
+        });
+        if (showLabels && matched) {
+          var lbl = svg("text", { x: part.lx, y: part.ly, "font-size": 10.5, fill: "#31404a", "font-weight": "600", "pointer-events": "none" }, g);
+          lbl.textContent = part.en;
+        }
+        if (matched) {
+          g.addEventListener("mousemove", function (ev) {
+            var e = lookupEntry(part.en);
+            var html = "<b>" + part.en + "</b>";
+            if (e) {
+              html += "<br>HK " + e.zh_hk + "<br>TW " + e.zh_tw + "<br>CN " + e.zh_cn;
+            } else {
+              html += "<br><i>" + t("bodyNotInCorpus") + "</i>";
+            }
+            showTooltip(html, ev.clientX, ev.clientY);
+          });
+          g.addEventListener("mouseout", hideTooltip);
+          g.addEventListener("click", function () {
+            var e = lookupEntry(part.en);
+            if (!e) return;
+            state.q = part.en;
+            document.getElementById("search").value = part.en;
+            applyState();
+            document.getElementById("search").scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+        }
+      });
+    });
+
+    var legendHost = document.getElementById("legend-body");
+    var seen = {};
+    var legendItems = [];
+    BODY_PARTS.forEach(function (p) {
+      if (!seen[p.system]) {
+        seen[p.system] = true;
+        legendItems.push({ color: BODY_SYS_COLORS[p.system], text: label(p.system, "body_systems") });
+      }
+    });
+    renderLegend(legendHost, legendItems);
+  }
+
   /* ---------------- Legend helpers ---------------- */
   function renderLegend(host, items) {
     clear(host);
@@ -770,6 +1041,7 @@
     renderTreemap();
     renderHeatmap();
     renderSankey();
+    renderBody();
     renderGrid();
     var search = document.getElementById("search");
     search.placeholder = t("searchPlaceholder");
@@ -838,6 +1110,9 @@
     document.getElementById("tree-max").addEventListener("change", renderTreemap);
     document.getElementById("heat-rows").addEventListener("change", renderHeatmap);
     document.getElementById("heat-percent").addEventListener("change", renderHeatmap);
+    ["organs", "muscles", "nerves", "lymph", "vessels", "labels"].forEach(function (k) {
+      document.getElementById("body-" + k).addEventListener("change", renderBody);
+    });
     document.getElementById("exportCsv").addEventListener("click", exportCSV);
   }
 })();

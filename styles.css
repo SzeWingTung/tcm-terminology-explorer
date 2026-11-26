@@ -348,6 +348,17 @@ select:focus {
   overflow: hidden;
 }
 
+.body-stage {
+  display: flex;
+  justify-content: center;
+  min-height: 320px;
+}
+
+.body-stage svg {
+  max-width: 520px;
+  height: auto;
+}
+
 .viz-stage svg {
   display: block;
   width: 100%;

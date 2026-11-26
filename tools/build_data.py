@@ -2,6 +2,7 @@
 """Build data.json from tools/terms_source.py using OpenCC (t2s)."""
 
 import json
+import csv
 import sys
 from opencc import OpenCC
 
@@ -97,4 +98,25 @@ data = {
 with open("data.json", "w", encoding="utf-8") as f:
     json.dump(data, f, ensure_ascii=False, indent=1)
 
+CSV_COLUMNS = [
+    ("id", "id"),
+    ("en", "en"),
+    ("zh_hk", "zh_hk"),
+    ("zh_tw", "zh_tw"),
+    ("zh_cn", "zh_cn"),
+    ("category", "category"),
+    ("body_system", "body_system"),
+    ("region_agreement", "region_agreement"),
+    ("human_checked", "human_checked"),
+    ("notes", "notes"),
+    ("source", "source"),
+]
+
+with open("corpus.csv", "w", encoding="utf-8-sig", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerow([label for _, label in CSV_COLUMNS])
+    for e in entries:
+        writer.writerow([e[key] for key, _ in CSV_COLUMNS])
+
 print("wrote data.json with", len(entries), "entries")
+print("wrote corpus.csv with", len(entries), "entries")
