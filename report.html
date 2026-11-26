@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Learning report for the MedTerm Atlas corpus-explorer project." />
+    <title>Learning Report · MedTerm Atlas</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f6f6b'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E9%86%AB%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell">
+        <div class="topbar">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">醫</span>
+            <span class="brand-copy">
+              <span class="brand-name"><span data-en>MedTerm Atlas</span><span data-zh>華語醫學術語地圖</span></span>
+              <span class="brand-sub">MedTerm Atlas</span>
+            </span>
+          </a>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <span class="lang-label" data-en>Language</span><span class="lang-label" data-zh>語言</span>
+            <button type="button" data-setlang="en" aria-pressed="true">EN</button>
+            <button type="button" data-setlang="zhHant" aria-pressed="false">繁中</button>
+          </div>
+        </div>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html" data-en>Explorer</a>
+          <a href="index.html" data-zh>語料探索</a>
+          <a href="report.html" class="active" data-en>Learning Report</a>
+          <a href="report.html" class="active" data-zh>學習報告</a>
+          <a href="codebook.html" data-en>Codebook</a>
+          <a href="codebook.html" data-zh>編碼手冊</a>
+          <a href="declaration.html" data-en>AI Declaration</a>
+          <a href="declaration.html" data-zh>AI 使用聲明</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell">
+      <article class="prose">
+        <h1 data-en>Learning Report</h1>
+        <h1 data-zh>學習報告</h1>
+
+        <h2 data-en>1 · Origin</h2>
+        <h2 data-zh>1 · 緣起</h2>
+        <p data-en>
+          I chose this topic because I want to become a medical interpreter. In everyday
+          hospital interpreting I kept noticing that the same English medical word can be
+          rendered differently depending on whether the patient is from Hong Kong, Taiwan
+          or Mainland China. Knowing only one regional form risks confusing the patient.
+        </p>
+        <p data-zh>
+          我選擇這個題目，是因為我想成為醫療傳譯員。在日常的醫院傳譯工作中，我發現同一個英文醫學名詞，會因為病人來自香港、台灣還是內地而有不同的中文譯法。只懂得其中一種地區用語，很容易令病人感到混淆。
+        </p>
+
+        <h2 data-en>2 · Background</h2>
+        <h2 data-zh>2 · 背景</h2>
+        <p data-en>
+          Chinese is written in two scripts (Traditional and Simplified) and used across at
+          least three administrative regions with independent medical terminology
+          traditions. For example, “emergency department” is 急症室 in Hong Kong,
+          急診室 in Taiwan and 急诊科 in the Mainland; “MRI” is 磁力共振成像,
+          磁振造影 and 磁共振成像 respectively. These are not mistakes — they are
+          conventionalised regional norms.
+        </p>
+        <p data-zh>
+          中文有繁體與簡體兩種書寫系統，並在至少三個行政地區各自發展出獨立的醫學術語傳統。例如「emergency department」在香港是「急症室」、在台灣是「急診室」、在內地是「急診科」；「MRI」則分別是「磁力共振成像」、「磁振造影」和「磁共振成像」。這些並非錯誤，而是各地約定俗成的規範。
+        </p>
+
+        <h2 data-en>3 · Gap</h2>
+        <h2 data-zh>3 · 缺口</h2>
+        <p data-en>
+          Bilingual glossaries usually give one Chinese column and rarely distinguish the
+          three regions. A student or interpreter therefore cannot tell whether a term is
+          universal or region-specific, nor which region uses which form. Existing
+          terminology databases (such as NAER 樂詞網) are authoritative but organised
+          around a single jurisdiction.
+        </p>
+        <p data-zh>
+          現有的雙語詞彙表通常只有一欄中文，很少區分三個地區。學生或傳譯員因而無法判斷一個詞是各地通用，還是只在某地區使用，也無法知道哪個地區用哪個形式。現有的術語資料庫（如國家教育研究院樂詞網）雖然權威，卻以單一地區為中心。
+        </p>
+
+        <h2 data-en>4 · Questions</h2>
+        <h2 data-zh>4 · 研究問題</h2>
+        <ul>
+          <li data-en>How often do the three regions agree on a medical term?</li>
+          <li data-zh>三個地區的醫學用語有多常一致？</li>
+          <li data-en>Which categories or body systems show the most cross-region variation?</li>
+          <li data-zh>哪些類別或身體系統的跨地區差異最大？</li>
+          <li data-en>What patterns (script-only, lexical, or mixed) do the differences take?</li>
+          <li data-zh>這些差異屬於哪種模式（僅繁簡之別、用詞不同，還是混合）？</li>
+        </ul>
+
+        <h2 data-en>5 · Method</h2>
+        <h2 data-zh>5 · 方法</h2>
+        <p data-en>
+          I compiled 542 common medical terms (well above the 500 minimum), each with
+          English, Traditional Chinese (Hong Kong), Traditional Chinese (Taiwan) and
+          Simplified Chinese (Mainland). Each term is coded with a <em>category</em>
+          (7 values), a <em>body_system</em> (14 values) and a computed
+          <em>region_agreement</em> field that classifies whether the three Chinese forms
+          are identical, differ only by script, or use different words.
+        </p>
+        <p data-zh>
+          我編製了 542 個常用醫學術語（遠高於 500 個的最低要求），每個詞條均有英文、繁體中文（香港）、繁體中文（台灣）及簡體中文（內地）。每個詞條編碼了「類別」（7 個值）、「身體系統」（14 個值），以及一個計算得來的「地區一致性」欄位，用以分類三個中文形式是完全相同、僅繁簡有別，還是用詞不同。
+        </p>
+        <p data-en>
+          The Simplified column is generated deterministically from Traditional via OpenCC
+          (t2s); documented lexical overrides are stored explicitly. All entries are marked
+          <code>human_checked = no</code> because I have not yet completed my manual
+          spot-check. My next step is to verify a random sample of at least 50 entries
+          against NAER and regional sources and record any corrections.
+        </p>
+        <p data-zh>
+          簡體一欄由繁體經 OpenCC（t2s）以確定性方式轉換得來；已記錄的用詞差異會明確儲存為覆寫值。所有詞條均標示為 <code>human_checked = no</code>，因為我尚未完成人工抽核。下一步是隨機抽取至少 50 個詞條，對照樂詞網及各地來源核實，並記錄所有修正。
+        </p>
+
+        <h2 data-en>6 · Analysis</h2>
+        <h2 data-zh>6 · 分析</h2>
+        <p data-en>
+          The Explorer page contains five linked visualizations. The <em>Entries by
+          category</em> bar chart shows that diseases and anatomy dominate the glossary.
+          The <em>Body system → category</em> treemap shows how those categories
+          spread across systems. The <em>Regional agreement</em> heatmap and the
+          <em>category → agreement</em> Sankey diagram answer the core question: most
+          terms are identical across regions, but a substantial minority vary, especially in
+          diagnostics and public-health terminology. The <em>interactive data grid</em>
+          lets me audit every cell behind those charts.
+        </p>
+        <p data-zh>
+          探索頁包含五個互相連結的可視化。「各類別詞條數」長條圖顯示疾病與解剖佔據詞彙表的大部分。「身體系統 → 類別」樹狀圖顯示這些類別如何分佈於各系統。「地區一致性」熱力圖與「類別 → 一致性」桑基圖回答了核心問題：大部分術語在三地一致，但有相當少數存在差異，尤其在診斷與公共衛生術語。「互動數據表」讓我核對每個圖表背後的每一格數據。
+        </p>
+        <p data-en>
+          In the current draft, 384 of 542 terms (about 71%) use the same word in all three
+          regions (Simplified is only a script conversion), while 158 show a lexical
+          difference somewhere. The clearest finding is that everyday anatomical and
+          physiological terms are stable, whereas newer diagnostic imaging terms and
+          administrative terms are where the regions diverge most.
+        </p>
+        <p data-zh>
+          在目前的初稿中，542 個詞條裏有 384 個（約 71%）在三地使用同一詞語（簡體只是書寫轉換），另有 158 個在某地區存在用詞差異。最明顯的發現是：日常的解剖與生理術語相當穩定，而較新的影像診斷術語和行政術語是三地差異最大的地方。
+        </p>
+
+        <h2 data-en>7 · Conclusion</h2>
+        <h2 data-zh>7 · 結論</h2>
+        <p data-en>
+          A four-column glossary with a computed agreement variable turns an anecdotal
+          impression (“the three regions differ”) into a checkable distribution, and points
+          learners to exactly the terms they must handle carefully. The site gives
+          interpreters and medical students a searchable, filterable reference plus a
+          reproducible method for auditing regional variation.
+        </p>
+        <p data-zh>
+          四欄式的詞彙表加上一個計算得來的一致性變量，能把「三地有差異」這種印象式說法變成可以核對的分佈，並準確指出學習者必須小心處理的詞條。這個網站為傳譯員和醫學生提供了一個可搜尋、可篩選的參考工具，以及一套可重現的地區差異審核方法。
+        </p>
+
+        <h2 data-en>8 · Reflection</h2>
+        <h2 data-zh>8 · 反思</h2>
+        <p data-en>
+          The hardest part was classification: deciding a category for a term that fits two
+          categories, and deciding when a regional difference is a real lexical difference
+          rather than a script conversion. I learned that an AI agent can generate and
+          convert a large glossary quickly, but it cannot be trusted for the subtle
+          judgement of which region uses which word — that still needs a human and a
+          traceable source. If I did this again I would pull the Taiwan column directly from
+          NAER first, then treat Hong Kong and Mainland columns as hypotheses to verify.
+        </p>
+        <p data-zh>
+          最困難的是分類：決定一個同時符合兩個類別的詞條屬於哪一類，以及判斷地區差異究竟是真正的用詞差異，還是僅為繁簡轉換。我學到 AI 代理能快速生成並轉換大量詞彙，卻不能信任它判斷「哪個地區用哪個詞」——這仍然需要人和可追溯的來源。若再做一次，我會先直接從樂詞網擷取台灣欄，再把香港和內地欄當作有待核實的假設。
+        </p>
+      </article>
+    </main>
+
+    <footer class="footer shell">
+      <p data-en>MedTerm Atlas — educational corpus-explorer prototype.</p>
+      <p data-zh>華語醫學術語地圖 — 教學型語料探索器原型。</p>
+    </footer>
+  </body>
+</html>

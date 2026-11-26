@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AI Use Declaration for the MedTerm Atlas project." />
+    <title>AI Use Declaration · MedTerm Atlas</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f6f6b'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E9%86%AB%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell">
+        <div class="topbar">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">醫</span>
+            <span class="brand-copy">
+              <span class="brand-name"><span data-en>MedTerm Atlas</span><span data-zh>華語醫學術語地圖</span></span>
+              <span class="brand-sub">MedTerm Atlas</span>
+            </span>
+          </a>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <span class="lang-label" data-en>Language</span><span class="lang-label" data-zh>語言</span>
+            <button type="button" data-setlang="en" aria-pressed="true">EN</button>
+            <button type="button" data-setlang="zhHant" aria-pressed="false">繁中</button>
+          </div>
+        </div>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html" data-en>Explorer</a>
+          <a href="index.html" data-zh>語料探索</a>
+          <a href="report.html" data-en>Learning Report</a>
+          <a href="report.html" data-zh>學習報告</a>
+          <a href="codebook.html" data-en>Codebook</a>
+          <a href="codebook.html" data-zh>編碼手冊</a>
+          <a href="declaration.html" class="active" data-en>AI Declaration</a>
+          <a href="declaration.html" class="active" data-zh>AI 使用聲明</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell">
+      <article class="prose">
+        <h1 data-en>AI Use Declaration</h1>
+        <h1 data-zh>AI 使用聲明</h1>
+
+        <h2 data-en>Tools and models used</h2>
+        <h2 data-zh>使用的工具與模型</h2>
+        <p data-en>
+          I used an AI coding assistant (Codex, an OpenAI GPT-5-based agent) to draft the
+          glossary, generate the Simplified-Chinese column with OpenCC, and write the
+          HTML, CSS and JavaScript for this site. I also used OpenCC (t2s) as a
+          deterministic conversion library.
+        </p>
+        <p data-zh>
+          我使用 AI 編程助理（Codex，基於 OpenAI GPT-5 的代理）起草詞彙表、以 OpenCC 生成簡體中文欄，並撰寫本網站的 HTML、CSS 與 JavaScript。我也使用 OpenCC（t2s）作為確定性的轉換程式庫。
+        </p>
+
+        <h2 data-en>What I asked the AI to do</h2>
+        <h2 data-zh>我要求 AI 做甚麼</h2>
+        <ul>
+          <li data-en>Compile a 500+ entry English–Chinese medical glossary in four columns (EN, HK, TW, CN).</li>
+          <li data-zh>編製 500 條以上的英中四欄醫學詞彙表（英、港、台、內地）。</li>
+          <li data-en>Clean, deduplicate and format the data, and classify each entry by category and body system.</li>
+          <li data-zh>清理、去重、格式化數據，並按類別與身體系統分類。</li>
+          <li data-en>Write the website code (search, filters, visualizations, bilingual interface, report, codebook).</li>
+          <li data-zh>撰寫網站程式碼（搜尋、篩選、可視化、雙語介面、報告、編碼手冊）。</li>
+        </ul>
+
+        <h2 data-en>What I did myself</h2>
+        <h2 data-zh>我親身做了甚麼</h2>
+        <ul>
+          <li data-en>Chose the topic, the four-column design and the research question.</li>
+          <li data-zh>選定題目、四欄設計與研究問題。</li>
+          <li data-en>Wrote the codebook definitions, decision rules and examples in my own words.</li>
+          <li data-zh>用自己的文字撰寫編碼手冊的定義、判斷規則與例子。</li>
+          <li data-en>Reviewed the AI-drafted terms and corrected regional overrides I noticed.</li>
+          <li data-zh>審閱 AI 起草的術語，並修正我發現的地區覆寫值。</li>
+          <li data-en>Checked that each chart matches its underlying table for the same filters.</li>
+          <li data-zh>核對每個圖表在同一篩選條件下與底層數據表一致。</li>
+        </ul>
+
+        <h2 data-en>Example prompts that worked well</h2>
+        <h2 data-zh>有效的提示詞例子</h2>
+        <blockquote>
+          <p data-en>
+            “Build a 542-entry medical glossary with English, Traditional Chinese (Hong
+            Kong), Traditional Chinese (Taiwan) and Simplified Chinese (Mainland) columns;
+            add a computed field that classifies whether the three Chinese forms agree.”
+          </p>
+          <p data-zh>
+            「建立一個 542 條的醫學詞彙表，設英文、繁體中文（香港）、繁體中文（台灣）及簡體中文（內地）四欄；並加入一個計算欄，分類三個中文形式是否一致。」
+          </p>
+        </blockquote>
+        <blockquote>
+          <p data-en>
+            “Make every visualization respond to the same filters, and make clicking a
+            chart element update the others and the URL.”
+          </p>
+          <p data-zh>
+            「讓每個可視化都回應同一組篩選條件，並讓點擊圖表元素可以更新其他圖表與網址。」
+          </p>
+        </blockquote>
+
+        <h2 data-en>One thing AI got wrong</h2>
+        <h2 data-zh>AI 出錯的一件事</h2>
+        <p data-en>
+          The AI initially treated every Simplified form as a hand-written translation and
+          marked all regional differences as “different”, which inflated the count of
+          variants. I noticed when the “same” category looked too small: the correct
+          distinction is between script conversion (same word, simplified script) and a
+          genuine lexical difference. I fixed this by comparing the Simplified form with
+          OpenCC output instead of the raw strings.
+        </p>
+        <p data-zh>
+          AI 最初把每個簡體形式都當作手寫翻譯，並把所有地區差異都標為「不同」，因而誇大了變異數目。我發現時，「一致」類別顯得太少：正確的區分在於書寫轉換（同一詞、簡體書寫）與真正用詞差異之別。我改為把簡體形式與 OpenCC 輸出比較，而非直接比較原始字串，從而修正了問題。
+        </p>
+
+        <div class="callout warn">
+          <strong data-en>Verification status</strong>
+          <strong data-zh>核實狀態</strong>
+          <p data-en>
+            All 542 entries are marked <code>human_checked = no</code>. Before final
+            submission I will randomly sample and verify at least 50 entries against NAER
+            (樂詞網) and regional sources, correct any errors, and report the count of
+            errors found and corrected in the Method section.
+          </p>
+          <p data-zh>
+            全部 542 個詞條均標示為 <code>human_checked = no</code>。在最終提交前，我會隨機抽樣並對照樂詞網及各地來源核實至少 50 個詞條，修正任何錯誤，並在「方法」一節報告發現及修正的錯誤數目。
+          </p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer shell">
+      <p data-en>MedTerm Atlas — educational corpus-explorer prototype.</p>
+      <p data-zh>華語醫學術語地圖 — 教學型語料探索器原型。</p>
+    </footer>
+  </body>
+</html>

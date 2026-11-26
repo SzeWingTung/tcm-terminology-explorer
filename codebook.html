@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Codebook defining the categories used in the MedTerm Atlas corpus." />
+    <title>Codebook · MedTerm Atlas</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f6f6b'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E9%86%AB%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell">
+        <div class="topbar">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">醫</span>
+            <span class="brand-copy">
+              <span class="brand-name"><span data-en>MedTerm Atlas</span><span data-zh>華語醫學術語地圖</span></span>
+              <span class="brand-sub">MedTerm Atlas</span>
+            </span>
+          </a>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <span class="lang-label" data-en>Language</span><span class="lang-label" data-zh>語言</span>
+            <button type="button" data-setlang="en" aria-pressed="true">EN</button>
+            <button type="button" data-setlang="zhHant" aria-pressed="false">繁中</button>
+          </div>
+        </div>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html" data-en>Explorer</a>
+          <a href="index.html" data-zh>語料探索</a>
+          <a href="report.html" data-en>Learning Report</a>
+          <a href="report.html" data-zh>學習報告</a>
+          <a href="codebook.html" class="active" data-en>Codebook</a>
+          <a href="codebook.html" class="active" data-zh>編碼手冊</a>
+          <a href="declaration.html" data-en>AI Declaration</a>
+          <a href="declaration.html" data-zh>AI 使用聲明</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell">
+      <article class="prose">
+        <h1 data-en>Codebook</h1>
+        <h1 data-zh>編碼手冊</h1>
+        <p data-en>
+          Each corpus entry is assigned one <strong>category</strong> (its primary
+          function) and one <strong>body system</strong> (its anatomical or clinical
+          domain). This page defines the categories, the theory behind them, the decision
+          rule, and worked examples including boundary cases.
+        </p>
+        <p data-zh>
+          每個詞條都編配一個「類別」（其主要功能）和一個「身體系統」（其解剖或臨床範疇）。本頁界定各類別、其背後的理論、判斷規則，以及包括邊界情況在內的實例。
+        </p>
+
+        <div class="callout">
+          <strong data-en>Decision rule (all categories)</strong>
+          <strong data-zh>判斷規則（所有類別通用）</strong>
+          <p data-en>
+            Assign the category by the term's primary clinical function, not by where it
+            appears. If a term has two functions, choose the one a clinician would use
+            first to explain it to a patient, and record the conflict in the notes.
+          </p>
+          <p data-zh>
+            按詞條的主要臨床功能分類，而非按它出現的位置分類。若一個詞有兩種功能，選擇臨床人員向病人解釋時最先使用的那種，並把衝突記錄在備註。
+          </p>
+        </div>
+
+        <section>
+          <h2 data-en>Anatomy</h2>
+          <h2 data-zh>解剖學</h2>
+          <table>
+            <tbody>
+              <tr><th data-en>Definition</th><th data-zh>定義</th><td data-en>Names of body structures, organs, tissues and their parts.</td><td data-zh>身體結構、器官、組織及其部分的名稱。</td></tr>
+              <tr><th data-en>Theory</th><th data-zh>理論</th><td data-en>Technical terminology; mostly calques and conventional equivalents (Vinay &amp; Darbelnet 1958).</td><td data-zh>技術術語；多為仿造與約定俗成的對應（Vinay &amp; Darbelnet 1958）。</td></tr>
+              <tr><th data-en>Decision rule</th><th data-zh>判斷規則</th><td data-en>Is it a named structure you could point to on a diagram?</td><td data-zh>它是否一個能在圖上指出來的具名結構？</td></tr>
+              <tr><th data-en>Positive example</th><th data-zh>正例</th><td data-en>coronary artery → 冠狀動脈</td><td data-zh>coronary artery → 冠狀動脈</td></tr>
+              <tr><th data-en>Negative example</th><th data-zh>反例</th><td data-en>coronary artery disease → 冠狀動脈疾病 (disease, not structure)</td><td data-zh>coronary artery disease → 冠狀動脈疾病（疾病，非結構）</td></tr>
+              <tr><th data-en>Boundary case</th><th data-zh>邊界情況</th><td data-en>“blood” can be a tissue (anatomy) or a substance being tested; I code the substance as physiology and only pure cell/tissue names as anatomy.</td><td data-zh>「血液」既是組織（解剖）也是被檢測的物質；我把物質編為生理，只有純粹的細胞／組織名稱才編為解剖。</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2 data-en>Physiology</h2>
+          <h2 data-zh>生理學</h2>
+          <table>
+            <tbody>
+              <tr><th data-en>Definition</th><th data-zh>定義</th><td data-en>Normal body functions, substances, and measurable values.</td><td data-zh>正常的身體功能、物質與可量度的數值。</td></tr>
+              <tr><th data-en>Theory</th><th data-zh>理論</th><td data-en>Standardised technical nomenclature; regional synonymy is the main variation.</td><td data-zh>標準化的技術命名；主要變異為地區同義詞。</td></tr>
+              <tr><th data-en>Decision rule</th><th data-zh>判斷規則</th><td data-en>Is it a normal process or level, not a disease?</td><td data-zh>它是正常過程或水平，而非疾病？</td></tr>
+              <tr><th data-en>Positive example</th><th data-zh>正例</th><td data-en>metabolism → 新陳代謝</td><td data-zh>metabolism → 新陳代謝</td></tr>
+              <tr><th data-en>Negative example</th><th data-zh>反例</th><td data-en>hypertension → 高血壓 (a disorder, not a normal value)</td><td data-zh>hypertension → 高血壓（病症，非正常數值）</td></tr>
+              <tr><th data-en>Boundary case</th><th data-zh>邊界情況</th><td data-en>“blood glucose” is a normal value but is mostly discussed in disease; I keep it in physiology because it names a measurable normal quantity.</td><td data-zh>「血糖」是正常數值，卻多在疾病情境討論；我把它留在生理，因為它命名一個可量度的正常量。</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2 data-en>Signs &amp; Symptoms</h2>
+          <h2 data-zh>症狀與徵象</h2>
+          <table>
+            <tbody>
+              <tr><th data-en>Definition</th><th data-zh>定義</th><td data-en>What a patient reports (symptom) or a clinician observes (sign).</td><td data-zh>病人報告（症狀）或臨床人員觀察到（徵象）的表現。</td></tr>
+              <tr><th data-en>Theory</th><th data-zh>理論</th><td data-en>Patient-facing lexicon; domestication matters for comprehension (Venuti 1995).</td><td data-zh>面向病人的詞彙；為求理解，歸化策略很重要（Venuti 1995）。</td></tr>
+              <tr><th data-en>Decision rule</th><th data-zh>判斷規則</th><td data-en>Would a patient use this word to describe how they feel?</td><td data-zh>病人會用這個詞描述自己的感受嗎？</td></tr>
+              <tr><th data-en>Positive example</th><th data-zh>正例</th><td data-en>fever → 發燒／發燒／發熱</td><td data-zh>fever → 發燒／發燒／發熱</td></tr>
+              <tr><th data-en>Negative example</th><th data-zh>反例</th><td data-en>hyperthermia → 高熱症 (a clinical state, coded pathology)</td><td data-zh>hyperthermia → 高熱症（臨床狀態，編為疾病）</td></tr>
+              <tr><th data-en>Boundary case</th><th data-zh>邊界情況</th><td data-en>“symptom” itself is meta-vocabulary; I code the concrete complaints as symptoms and the umbrella word “symptom/sign” as symptoms too, noting it is meta-level.</td><td data-zh>「symptom」本身是後設詞彙；我把具體不適編為症狀，把總稱「symptom／sign」也編為症狀，並註明其為後設層面。</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2 data-en>Diseases &amp; Conditions</h2>
+          <h2 data-zh>疾病與病症</h2>
+          <table>
+            <tbody>
+              <tr><th data-en>Definition</th><th data-zh>定義</th><td data-en>Diagnosed illnesses, syndromes, injuries and abnormal states.</td><td data-zh>經診斷的疾病、綜合症、損傷及異常狀態。</td></tr>
+              <tr><th data-en>Theory</th><th data-zh>理論</th><td data-en>Standard disease nomenclature; regional names reflect institutional norms (Chesterman 1997).</td><td data-zh>標準疾病命名；地區名稱反映機構規範（Chesterman 1997）。</td></tr>
+              <tr><th data-en>Decision rule</th><th data-zh>判斷規則</th><td data-en>Is it a diagnosable condition rather than a single complaint or procedure?</td><td data-zh>它是可診斷的病症，而非單一不適或程序？</td></tr>
+              <tr><th data-en>Positive example</th><th data-zh>正例</th><td data-en>pneumonia → 肺炎</td><td data-zh>pneumonia → 肺炎</td></tr>
+              <tr><th data-en>Negative example</th><th data-zh>反例</th><td data-en>cough → 咳嗽 (a symptom, not a diagnosis)</td><td data-zh>cough → 咳嗽（症狀，非診斷）</td></tr>
+              <tr><th data-en>Boundary case</th><th data-zh>邊界情況</th><td data-en>“sepsis” is both a disease process and an emergency; I keep it in diseases because it has a defined clinical syndrome.</td><td data-zh>「sepsis」既是疾病過程也是急症；我把它留在疾病，因為它有明確的臨床綜合症定義。</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2 data-en>Diagnostic Procedures &amp; Tests</h2>
+          <h2 data-zh>診斷與檢查</h2>
+          <table>
+            <tbody>
+              <tr><th data-en>Definition</th><th data-zh>定義</th><td data-en>Tests, imaging, instruments and measurements used to diagnose.</td><td data-zh>用於診斷的檢查、造影、儀器與量度。</td></tr>
+              <tr><th data-en>Theory</th><th data-zh>理論</th><td data-en>Rapidly borrowed or loan-translated technical terms; a hotspot of regional divergence.</td><td data-zh>快速借入或仿譯的技術術語；是地區分歧的熱點。</td></tr>
+              <tr><th data-en>Decision rule</th><th data-zh>判斷規則</th><td data-en>Is its purpose to find out whether a condition exists?</td><td data-zh>它的目的是判斷某種情況是否存在嗎？</td></tr>
+              <tr><th data-en>Positive example</th><th data-zh>正例</th><td data-en>MRI → 磁力共振成像／磁振造影／磁共振成像</td><td data-zh>MRI → 磁力共振成像／磁振造影／磁共振成像</td></tr>
+              <tr><th data-en>Negative example</th><th data-zh>反例</th><td data-en>surgery → 手術 (treatment, not diagnosis)</td><td data-zh>surgery → 手術（治療，非診斷）</td></tr>
+              <tr><th data-en>Boundary case</th><th data-zh>邊界情況</th><td data-en>“endoscope” is an instrument (diagnostics) but also used therapeutically; I code the instrument as diagnostics and the procedure “endoscopy” as diagnostics too, noting the overlap.</td><td data-zh>「endoscope」是儀器（診斷）也可用於治療；我把儀器編為診斷，把程序「endoscopy」也編為診斷，並註明重疊。</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2 data-en>Treatment, Medication &amp; Procedures</h2>
+          <h2 data-zh>治療、藥物與處置</h2>
+          <table>
+            <tbody>
+              <tr><th data-en>Definition</th><th data-zh>定義</th><td data-en>Drugs, interventions, surgery and care that manage or cure disease.</td><td data-zh>用於處理或治癒疾病的藥物、介入、手術與照護。</td></tr>
+              <tr><th data-en>Theory</th><th data-zh>理論</th><td data-en>Patient-facing and pharmacological terms; skopos decides literal versus borrowed forms.</td><td data-zh>面向病人及藥理術語；直譯還是借用取決於目的（skopos）。</td></tr>
+              <tr><th data-en>Decision rule</th><th data-zh>判斷規則</th><td data-en>Does it act on a disease rather than merely detect it?</td><td data-zh>它是否作用於疾病，而非僅檢測疾病？</td></tr>
+              <tr><th data-en>Positive example</th><th data-zh>正例</th><td data-en>antibiotic → 抗生素</td><td data-zh>antibiotic → 抗生素</td></tr>
+              <tr><th data-en>Negative example</th><th data-zh>反例</th><td data-en>biopsy → 活組織檢查 (diagnostic sampling)</td><td data-zh>biopsy → 活組織檢查（診斷性取樣）</td></tr>
+              <tr><th data-en>Boundary case</th><th data-zh>邊界情況</th><td data-en>“catheter” can diagnose or treat; I code it as treatment because its placement is an intervention, and note the diagnostic use.</td><td data-zh>「catheter」可診斷也可治療；我把它編為治療，因為置入本身是介入，並註明其診斷用途。</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2 data-en>Public Health &amp; Administration</h2>
+          <h2 data-zh>公共衛生與行政</h2>
+          <table>
+            <tbody>
+              <tr><th data-en>Definition</th><th data-zh>定義</th><td data-en>Roles, facilities, processes and policies around the delivery of care.</td><td data-zh>圍繞醫療服務提供的角色、設施、流程與政策。</td></tr>
+              <tr><th data-en>Theory</th><th data-zh>理論</th><td data-en>Institutional terminology; official translation norms dominate (skopos + institutional convention).</td><td data-zh>機構術語；以官方翻譯規範為主（skopos＋機構慣例）。</td></tr>
+              <tr><th data-en>Decision rule</th><th data-zh>判斷規則</th><td data-en>Is it about how care is organised rather than the care itself?</td><td data-zh>它關乎醫療如何組織，而非醫療本身？</td></tr>
+              <tr><th data-en>Positive example</th><th data-zh>正例</th><td data-en>emergency department → 急症室／急診室／急診科</td><td data-zh>emergency department → 急症室／急診室／急診科</td></tr>
+              <tr><th data-en>Negative example</th><th data-zh>反例</th><td data-en>physician's examination → 體格檢查 (a diagnostic act)</td><td data-zh>physician's examination → 體格檢查（診斷行為）</td></tr>
+              <tr><th data-en>Boundary case</th><th data-zh>邊界情況</th><td data-en>“nurse” is a role (public health) but also appears clinically; I code roles and facilities here and the clinical acts elsewhere.</td><td data-zh>「nurse」是角色（公共衛生）也在臨床出現；我把角色與設施編於此，臨床行為另編。</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <div class="callout">
+          <strong data-en>Codebook revision log</strong>
+          <strong data-zh>編碼手冊修訂紀錄</strong>
+          <p data-en>
+            v1.0 — initial draft. After coding a 20-term pilot, I merged “tests” into
+            “diagnostics”, and moved “symptom/sign” meta-vocabulary into “signs &
+            symptoms” with an explicit note. No further changes yet.
+          </p>
+          <p data-zh>
+            v1.0 — 初稿。在為 20 個詞條試編碼後，我把「檢驗」併入「診斷」，並把「symptom／sign」這類後設詞彙移至「症狀與徵象」並加註。暫無其他修改。
+          </p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer shell">
+      <p data-en>MedTerm Atlas — educational corpus-explorer prototype.</p>
+      <p data-zh>華語醫學術語地圖 — 教學型語料探索器原型。</p>
+    </footer>
+  </body>
+</html>
