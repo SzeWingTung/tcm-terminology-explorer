@@ -32,7 +32,7 @@ TERMS = [
     ("gland", "腺體", "anatomy", "general", "", ""),
     ("membrane", "膜", "anatomy", "general", "", ""),
     ("muscle", "肌肉", "anatomy", "general", "", ""),
-    ("bone", "骨骼", "anatomy", "general", "骨", "骨"),
+    ("bone", "骨", "anatomy", "general", "骨", "骨"),
     ("joint", "關節", "anatomy", "general", "", ""),
     ("cartilage", "軟骨", "anatomy", "general", "", ""),
     ("tendon", "肌腱", "anatomy", "general", "", ""),

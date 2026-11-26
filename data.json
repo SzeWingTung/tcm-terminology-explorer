@@ -288,15 +288,15 @@
   {
    "id": 14,
    "en": "bone",
-   "zh_hk": "骨骼",
+   "zh_hk": "骨",
    "zh_tw": "骨",
    "zh_cn": "骨",
    "category": "anatomy",
    "body_system": "general",
-   "region_agreement": "cn_tw_same_hk_diff",
+   "region_agreement": "same",
    "human_checked": "no",
    "source": "AI-curated bilingual medical glossary (draft); verify against NAER 樂詞網 and regional sources before submission. Retrieved 2026-11-26.",
-   "notes": "Documented regional variant(s) beyond script conversion."
+   "notes": ""
   },
   {
    "id": 15,
