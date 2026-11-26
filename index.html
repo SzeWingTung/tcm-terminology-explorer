@@ -1,247 +1,164 @@
-<!doctype html>
-<html lang="en" data-lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="An interactive bilingual corpus explorer of Chinese medical terminology across Hong Kong, Taiwan and Mainland China."
-    />
-    <meta name="theme-color" content="#0f6f6b" />
-    <title>MedTerm Atlas · 華語醫學術語地圖</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f6f6b'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E9%86%AB%3C/text%3E%3C/svg%3E" />
-    <link rel="stylesheet" href="styles.css" />
-    <script src="app.js" defer></script>
-    <script src="explorer.js" defer></script>
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="shell">
-        <div class="topbar">
-          <a class="brand" href="index.html">
-            <span class="brand-mark" aria-hidden="true">醫</span>
-            <span class="brand-copy">
-              <span class="brand-name"><span data-en>MedTerm Atlas</span><span data-zh>華語醫學術語地圖</span></span>
-              <span class="brand-sub"><span data-en>MedTerm Atlas</span><span data-zh>MedTerm Atlas</span></span>
-            </span>
-          </a>
-          <div class="lang-switch" role="group" aria-label="Language">
-            <span class="lang-label" data-en>Language</span><span class="lang-label" data-zh>語言</span>
-            <button type="button" data-setlang="en" aria-pressed="true">EN</button>
-            <button type="button" data-setlang="zhHant" aria-pressed="false">繁中</button>
-          </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="hero.title">How does official Chinese medicine terminology get translated into English?</title>
+  <meta name="description" content="A bilingual corpus explorer of Traditional Chinese Medicine terminology built from the WHO International Standard Terminologies on TCM and the Hong Kong Chinese Medicine Ordinance herbal medicines list." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-lang="en">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        TCM 術語翻譯 · Terminology
+        <small>中醫術語翻譯語料探索器</small>
+      </a>
+      <nav>
+        <a href="index.html" class="active" data-i18n="nav.explorer">Explorer</a>
+        <a href="report.html" data-i18n="nav.report">Learning report</a>
+        <a href="codebook.html" data-i18n="nav.codebook">Codebook</a>
+        <a href="declaration.html" data-i18n="nav.declaration">AI declaration</a>
+      </nav>
+      <button class="lang-btn" type="button" data-lang-toggle>繁體中文</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <h1 data-i18n="hero.title">How does official Chinese medicine terminology get translated into English?</h1>
+      <p class="lede" data-i18n="hero.subtitle">A bilingual corpus explorer built from the WHO International Standard Terminologies on Traditional Chinese Medicine and the Hong Kong Chinese Medicine Ordinance herbal medicines list.</p>
+      <ul class="stats">
+        <li><span class="num" id="stat-entries">0</span><span class="lbl" data-i18n="stat.entries">entries</span></li>
+        <li><span class="num" id="stat-herbs">0</span><span class="lbl" data-i18n="stat.herbs">herbs</span></li>
+        <li><span class="num" id="stat-who">0</span><span class="lbl" data-i18n="stat.who">WHO terms</span></li>
+        <li><span class="num">2</span><span class="lbl" data-i18n="stat.sources">official sources</span></li>
+      </ul>
+    </div>
+
+    <div class="controls" id="controls">
+      <div class="field" style="grid-column: span 1">
+        <label for="q" data-i18n="search.label">Search terms</label>
+        <input id="q" type="search" data-i18n-ph="search.placeholder" placeholder="e.g. qi, yin, liver, 心, 針灸" />
+      </div>
+      <div class="field">
+        <label for="cat" data-i18n="filter.category">Category</label>
+        <select id="cat"><option value="" data-i18n="filter.category.all">All categories</option></select>
+      </div>
+      <div class="field">
+        <label for="checked" data-i18n="filter.checked">Human-checked</label>
+        <select id="checked">
+          <option value="" data-i18n="filter.checked.all">Any status</option>
+          <option value="yes" data-i18n="filter.checked.yes">Checked (yes)</option>
+          <option value="no" data-i18n="filter.checked.no">Not checked (no)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="type" data-i18n="filter.type">Rendering</label>
+        <select id="type">
+          <option value="" data-i18n="filter.type.all">Any rendering</option>
+          <option value="latin_pharmacopoeial" data-i18n="tt.latin">Latin pharmacopoeial name</option>
+          <option value="standardized_english" data-i18n="tt.english">Standardized English equivalent</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="src" data-i18n="filter.source">Source</label>
+        <select id="src">
+          <option value="" data-i18n="filter.source.all">All sources</option>
+          <option value="who" data-i18n="source.who">WHO IST 2022</option>
+          <option value="cmchk" data-i18n="source.cmchk">CMCHK herb list</option>
+        </select>
+      </div>
+      <button class="btn" id="reset" type="button" data-i18n="reset">Reset</button>
+    </div>
+
+    <section>
+      <div class="card">
+        <h2 data-i18n="table.title">Data grid</h2>
+        <p class="caption" data-i18n="table.caption">Which entries match the current search and filters?</p>
+        <p class="count-line" id="count-line"></p>
+        <div style="margin-bottom:10px">
+          <button class="btn" id="csv" type="button" data-i18n="export.csv">Export CSV</button>
         </div>
-        <nav class="site-nav" aria-label="Primary">
-          <a href="index.html" class="active" data-en>Explorer</a>
-          <a href="index.html" class="active" data-zh>語料探索</a>
-          <a href="report.html" data-en>Learning Report</a>
-          <a href="report.html" data-zh>學習報告</a>
-          <a href="codebook.html" data-en>Codebook</a>
-          <a href="codebook.html" data-zh>編碼手冊</a>
-          <a href="declaration.html" data-en>AI Declaration</a>
-          <a href="declaration.html" data-zh>AI 使用聲明</a>
-        </nav>
+        <div class="table-scroll">
+          <table class="grid" id="grid">
+            <thead>
+              <tr>
+                <th data-key="id" data-i18n="th.id">ID</th>
+                <th data-key="source_text" data-i18n="th.zh">Chinese</th>
+                <th data-key="target_text" data-i18n="th.en">English</th>
+                <th data-key="pinyin" data-i18n="th.pinyin">Pinyin</th>
+                <th data-key="category" data-i18n="th.category">Category</th>
+                <th data-key="human_checked" data-i18n="th.checked">Checked</th>
+                <th data-i18n="th.source">Source</th>
+              </tr>
+            </thead>
+            <tbody id="grid-body"></tbody>
+          </table>
+        </div>
+        <p class="count-line" id="empty" style="display:none" data-i18n="empty">No entries match.</p>
       </div>
-    </header>
+    </section>
 
-    <main>
-      <div class="shell">
-        <section class="hero">
-          <h1 data-en>Corpus Explorer</h1>
-          <h1 data-zh>語料探索器</h1>
-          <p data-en>
-            Search and filter 542 bilingual medical terms and explore how Chinese
-            terminology differs across Hong Kong, Taiwan and Mainland China.
-          </p>
-          <p data-zh>
-            搜尋與篩選 542 個雙語醫學術語，探索香港、台灣與內地華語用語的差異。
-          </p>
-          <div class="stats" id="stats"></div>
-        </section>
-
-        <section class="controls" aria-label="Filters">
-          <div class="row">
-            <div class="control search">
-              <label for="search" data-en>Search</label>
-              <label for="search" data-zh>搜尋</label>
-              <input
-                type="search"
-                id="search"
-                autocomplete="off"
-                placeholder="Search English or Chinese…"
-              />
-            </div>
-            <div class="control">
-              <label for="f-category" data-en>Category</label>
-              <label for="f-category" data-zh>類別</label>
-              <select id="f-category"></select>
-            </div>
-            <div class="control">
-              <label for="f-system" data-en>Body system</label>
-              <label for="f-system" data-zh>身體系統</label>
-              <select id="f-system"></select>
-            </div>
-            <div class="control">
-              <label for="f-agreement" data-en>Regional agreement</label>
-              <label for="f-agreement" data-zh>地區一致性</label>
-              <select id="f-agreement"></select>
-            </div>
-            <div class="control">
-              <label for="f-checked" data-en>Human checked</label>
-              <label for="f-checked" data-zh>人工核對</label>
-              <select id="f-checked"></select>
-            </div>
-            <div class="control" style="flex: 0 0 auto">
-              <label>&nbsp;</label>
-              <button class="btn ghost" id="reset" type="button" data-en>Reset</button>
-              <button class="btn ghost" id="reset" type="button" data-zh>重設</button>
-            </div>
-          </div>
-          <p class="result-count" id="resultCount"></p>
-        </section>
-
-        <section class="viz-grid">
-          <article class="card" id="card-bar">
-            <h2 data-en>1 · Entries by category</h2>
-            <h2 data-zh>1 · 各類別詞條數</h2>
-            <p class="caption" data-en>Which categories dominate this glossary?</p>
-            <p class="caption" data-zh>這個詞彙表的類別分佈如何？</p>
-            <p class="hint" data-en>Click a bar to filter by category.</p>
-            <p class="hint" data-zh>點擊長條即可按類別篩選。</p>
-            <div class="viz-stage" id="viz-bar"></div>
-          </article>
-
-          <article class="card" id="card-tree">
-            <h2 data-en>2 · Body system → category</h2>
-            <h2 data-zh>2 · 身體系統 → 類別</h2>
-            <p class="caption" data-en>How are categories distributed within each body system?</p>
-            <p class="caption" data-zh>每個身體系統內的類別分佈如何？</p>
-            <div class="viz-tools">
-              <div class="control">
-                <label for="tree-group" data-en>Group by</label>
-                <label for="tree-group" data-zh>分組方式</label>
-                <select id="tree-group">
-                  <option value="body_system">Body system</option>
-                  <option value="category">Category</option>
-                </select>
-              </div>
-              <div class="control">
-                <label for="tree-max" data-en>Max tiles</label>
-                <label for="tree-max" data-zh>方塊上限</label>
-                <select id="tree-max">
-                  <option value="8">8</option>
-                  <option value="12">12</option>
-                  <option value="16" selected>16</option>
-                  <option value="24">24</option>
-                </select>
-              </div>
-            </div>
-            <div class="viz-stage" id="viz-tree"></div>
-            <div class="legend" id="legend-tree"></div>
-          </article>
-
-          <article class="card" id="card-heat">
-            <h2 data-en>3 · Regional agreement by body system</h2>
-            <h2 data-zh>3 · 地區一致性 × 身體系統</h2>
-            <p class="caption" data-en>Where do the three regions disagree most?</p>
-            <p class="caption" data-zh>三地用語在哪個系統差異最大？</p>
-            <div class="viz-tools">
-              <div class="control">
-                <label for="heat-rows" data-en>Rows</label>
-                <label for="heat-rows" data-zh>列</label>
-                <select id="heat-rows">
-                  <option value="body_system">Body system</option>
-                  <option value="category">Category</option>
-                </select>
-              </div>
-              <label style="display:flex;align-items:center;gap:7px;font-size:0.84rem;color:var(--ink-soft);cursor:pointer">
-                <input type="checkbox" id="heat-percent" />
-                <span data-en>Show as percentage</span>
-                <span data-zh>以百分比顯示</span>
-              </label>
-            </div>
-            <div class="viz-stage" id="viz-heat"></div>
-            <div class="legend" id="legend-heat"></div>
-          </article>
-
-          <article class="card" id="card-sankey">
-            <h2 data-en>4 · Flow from category to regional agreement</h2>
-            <h2 data-zh>4 · 類別流向地區一致性</h2>
-            <p class="caption" data-en>Which categories produce the most cross-regional variation?</p>
-            <p class="caption" data-zh>哪些類別產生最多的跨地區差異？</p>
-            <p class="hint" data-en>Click a node or band to filter.</p>
-            <p class="hint" data-zh>點擊節點或帶狀即可篩選。</p>
-            <div class="viz-stage" id="viz-sankey"></div>
-            <div class="legend" id="legend-sankey"></div>
-          </article>
-
-          <article class="card wide" id="card-body">
-            <h2 data-en>6 · Interactive body map</h2>
-            <h2 data-zh>6 · 互動人體圖</h2>
-            <p class="caption" data-en>Point to a body part to see its name in all four languages.</p>
-            <p class="caption" data-zh>指向身體部位，即可查看其四種語言的名稱。</p>
-            <p class="hint" data-en>Hover to preview; click a part to search it.</p>
-            <p class="hint" data-zh>懸停預覽；點擊部位即可搜尋。</p>
-            <div class="viz-tools">
-              <label style="display:flex;align-items:center;gap:6px;font-size:0.82rem;color:var(--ink-soft);cursor:pointer">
-                <input type="checkbox" id="body-organs" checked />
-                <span data-en>Organs</span><span data-zh>器官</span>
-              </label>
-              <label style="display:flex;align-items:center;gap:6px;font-size:0.82rem;color:var(--ink-soft);cursor:pointer">
-                <input type="checkbox" id="body-muscles" checked />
-                <span data-en>Muscles</span><span data-zh>肌肉</span>
-              </label>
-              <label style="display:flex;align-items:center;gap:6px;font-size:0.82rem;color:var(--ink-soft);cursor:pointer">
-                <input type="checkbox" id="body-nerves" checked />
-                <span data-en>Nerves</span><span data-zh>神經</span>
-              </label>
-              <label style="display:flex;align-items:center;gap:6px;font-size:0.82rem;color:var(--ink-soft);cursor:pointer">
-                <input type="checkbox" id="body-lymph" checked />
-                <span data-en>Lymph</span><span data-zh>淋巴</span>
-              </label>
-              <label style="display:flex;align-items:center;gap:6px;font-size:0.82rem;color:var(--ink-soft);cursor:pointer">
-                <input type="checkbox" id="body-vessels" checked />
-                <span data-en>Vessels</span><span data-zh>血管</span>
-              </label>
-              <label style="display:flex;align-items:center;gap:6px;font-size:0.82rem;color:var(--ink-soft);cursor:pointer">
-                <input type="checkbox" id="body-labels" />
-                <span data-en>Always show labels</span><span data-zh>常駐顯示標籤</span>
-              </label>
-            </div>
-            <div class="viz-stage body-stage" id="viz-body"></div>
-            <div class="legend" id="legend-body"></div>
-          </article>
-
-          <article class="card wide" id="card-grid">
-            <h2 data-en>5 · Interactive data grid</h2>
-            <h2 data-zh>5 · 互動數據表</h2>
-            <p class="caption" data-en>Inspect, sort, filter and export the underlying data.</p>
-            <p class="caption" data-zh>查看、排序、篩選並匯出底層數據。</p>
-            <p class="hint" data-en>Click a term to search it.</p>
-            <p class="hint" data-zh>點擊詞條即可搜尋。</p>
-            <div style="display:flex;justify-content:flex-end;margin-bottom:8px">
-              <button class="btn ghost" id="exportCsv" type="button">Export CSV</button>
-            </div>
-            <div class="grid-wrap">
-              <table class="grid" id="grid">
-                <thead id="gridHead"></thead>
-                <tbody id="gridBody"></tbody>
-              </table>
-            </div>
-          </article>
-        </section>
-
-        <footer class="footer">
-          <p>
-            <strong data-en>MedTerm Atlas</strong><strong data-zh>華語醫學術語地圖</strong>
-            — <span data-en>an educational corpus-explorer prototype for medical interpreters and students.</span>
-            <span data-zh>為醫療傳譯員與醫學生而設的教學型語料探索器原型。</span>
-          </p>
-          <p data-en>Educational prototype. Data are AI-drafted and marked human_checked=no; verify before academic use.</p>
-          <p data-zh>教學原型。數據由 AI 起草並標示 human_checked=no；用於學術前請先核實。</p>
-        </footer>
+    <section>
+      <div class="card">
+        <h2 data-i18n="treemap.title">Treemap · domains</h2>
+        <p class="caption" data-i18n="treemap.caption">How are the entries distributed across domains and their sub-domains?</p>
+        <div class="viz" id="treemap"></div>
       </div>
-    </main>
-    <div class="tooltip" id="tooltip" aria-hidden="true"></div>
-  </body>
+    </section>
+
+    <section>
+      <div class="card">
+        <h2 data-i18n="sankey.title">Sankey · source flow</h2>
+        <p class="caption" data-i18n="sankey.caption">How do the two official sources contribute to each domain?</p>
+        <div class="viz" id="sankey"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <h2 data-i18n="network.title">Network · concept co-occurrence</h2>
+        <p class="caption" data-i18n="network.caption">Which Chinese characters (core concepts) co-occur inside the standardized terms?</p>
+        <div class="viz-tools">
+          <span data-i18n="network.top">Top characters</span>
+          <input id="net-top" type="range" min="10" max="80" step="5" value="30" />
+          <span id="net-top-val">30</span>
+          <span data-i18n="network.minweight">Min. link weight</span>
+          <input id="net-minw" type="number" min="1" max="10" value="1" />
+          <span data-i18n="network.keyword">Limit to keyword</span>
+          <input id="net-kw" type="search" data-i18n-ph="network.keyword" placeholder="optional" />
+          <span class="footnote" data-i18n="network.hint">Drag a node to move it; click a node to search that character.</span>
+        </div>
+        <div class="viz" id="network"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <h2 data-i18n="heatmap.title">Heatmap · domain × rendering</h2>
+        <p class="caption" data-i18n="heatmap.caption">Where do Latin pharmacopoeial names versus standardized English equivalents concentrate?</p>
+        <div class="viz" id="heatmap"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <h2 data-i18n="kwic.title">Keyword in context (bilingual KWIC)</h2>
+        <p class="caption" data-i18n="kwic.caption">How does a keyword appear in context across the corpus?</p>
+        <input id="kwic-q" type="search" data-i18n-ph="kwic.placeholder" placeholder="Type an English or Chinese keyword…" style="width:100%;max-width:420px;margin-bottom:12px;padding:9px 10px;border:1px solid #e2d8c6;border-radius:8px" />
+        <div class="kwic-list" id="kwic"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p data-i18n="footer.note">Corpus assembled from official, traceable sources. Verify entries before academic use.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="explorer.js"></script>
+</body>
 </html>

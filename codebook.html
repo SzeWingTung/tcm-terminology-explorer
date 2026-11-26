@@ -1,194 +1,151 @@
-<!doctype html>
-<html lang="en" data-lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Codebook defining the categories used in the MedTerm Atlas corpus." />
-    <title>Codebook · MedTerm Atlas</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f6f6b'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E9%86%AB%3C/text%3E%3C/svg%3E" />
-    <link rel="stylesheet" href="styles.css" />
-    <script src="app.js" defer></script>
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="shell">
-        <div class="topbar">
-          <a class="brand" href="index.html">
-            <span class="brand-mark" aria-hidden="true">醫</span>
-            <span class="brand-copy">
-              <span class="brand-name"><span data-en>MedTerm Atlas</span><span data-zh>華語醫學術語地圖</span></span>
-              <span class="brand-sub">MedTerm Atlas</span>
-            </span>
-          </a>
-          <div class="lang-switch" role="group" aria-label="Language">
-            <span class="lang-label" data-en>Language</span><span class="lang-label" data-zh>語言</span>
-            <button type="button" data-setlang="en" aria-pressed="true">EN</button>
-            <button type="button" data-setlang="zhHant" aria-pressed="false">繁中</button>
-          </div>
-        </div>
-        <nav class="site-nav" aria-label="Primary">
-          <a href="index.html" data-en>Explorer</a>
-          <a href="index.html" data-zh>語料探索</a>
-          <a href="report.html" data-en>Learning Report</a>
-          <a href="report.html" data-zh>學習報告</a>
-          <a href="codebook.html" class="active" data-en>Codebook</a>
-          <a href="codebook.html" class="active" data-zh>編碼手冊</a>
-          <a href="declaration.html" data-en>AI Declaration</a>
-          <a href="declaration.html" data-zh>AI 使用聲明</a>
-        </nav>
-      </div>
-    </header>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codebook · TCM Terminology Translation Explorer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-lang="en">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">TCM 術語翻譯 · Terminology<small>中醫術語翻譯語料探索器</small></a>
+      <nav>
+        <a href="index.html" data-i18n="nav.explorer">Explorer</a>
+        <a href="report.html" data-i18n="nav.report">Learning report</a>
+        <a href="codebook.html" class="active" data-i18n="nav.codebook">Codebook</a>
+        <a href="declaration.html" data-i18n="nav.declaration">AI declaration</a>
+      </nav>
+      <button class="lang-btn" type="button" data-lang-toggle>繁體中文</button>
+    </div>
+  </header>
 
-    <main class="shell">
-      <article class="prose">
-        <h1 data-en>Codebook</h1>
-        <h1 data-zh>編碼手冊</h1>
-        <p data-en>
-          Each corpus entry is assigned one <strong>category</strong> (its primary
-          function) and one <strong>body system</strong> (its anatomical or clinical
-          domain). This page defines the categories, the theory behind them, the decision
-          rule, and worked examples including boundary cases.
-        </p>
-        <p data-zh>
-          每個詞條都編配一個「類別」（其主要功能）和一個「身體系統」（其解剖或臨床範疇）。本頁界定各類別、其背後的理論、判斷規則，以及包括邊界情況在內的實例。
-        </p>
+  <main class="page wrap">
+    <h1><span class="lang-en">Codebook</span><span class="lang-zh">編碼手冊</span></h1>
+    <p class="lede lang-en">How each of the six domain categories is defined, applied and tested.</p>
+    <p class="lede lang-zh">六個領域類別的定義、應用方式與測試方法。</p>
 
-        <div class="callout">
-          <strong data-en>Decision rule (all categories)</strong>
-          <strong data-zh>判斷規則（所有類別通用）</strong>
-          <p data-en>
-            Assign the category by the term's primary clinical function, not by where it
-            appears. If a term has two functions, choose the one a clinician would use
-            first to explain it to a patient, and record the conflict in the notes.
-          </p>
-          <p data-zh>
-            按詞條的主要臨床功能分類，而非按它出現的位置分類。若一個詞有兩種功能，選擇臨床人員向病人解釋時最先使用的那種，並把衝突記錄在備註。
-          </p>
-        </div>
+    <section class="lang-en">
+      <p>The corpus is classified by <strong>domain</strong> — where the term sits in the official taxonomy of Chinese medicine. The domain taxonomy follows the chapter structure of the WHO IST (2022) and the Schedule structure of the Chinese Medicine Ordinance (Cap. 549). This domain classification is then used to analyse how the official English rendering differs by domain (Latin pharmacopoeial naming for herbs versus standardized descriptive English elsewhere).</p>
+    </section>
+    <section class="lang-zh">
+      <p>語料按<strong>領域</strong>分類——即該詞在中醫官方分類體系中的位置。領域分類依循世衛 IST（2022）的章節結構，以及《中醫藥條例》（第 549 章）附表的結構。此領域分類其後用於分析官方英文譯法如何隨領域而異（藥材用拉丁藥典名，其餘用標準化描述性英文）。</p>
+    </section>
 
-        <section>
-          <h2 data-en>Anatomy</h2>
-          <h2 data-zh>解剖學</h2>
-          <table>
-            <tbody>
-              <tr><th data-en>Definition</th><th data-zh>定義</th><td data-en>Names of body structures, organs, tissues and their parts.</td><td data-zh>身體結構、器官、組織及其部分的名稱。</td></tr>
-              <tr><th data-en>Theory</th><th data-zh>理論</th><td data-en>Technical terminology; mostly calques and conventional equivalents (Vinay &amp; Darbelnet 1958).</td><td data-zh>技術術語；多為仿造與約定俗成的對應（Vinay &amp; Darbelnet 1958）。</td></tr>
-              <tr><th data-en>Decision rule</th><th data-zh>判斷規則</th><td data-en>Is it a named structure you could point to on a diagram?</td><td data-zh>它是否一個能在圖上指出來的具名結構？</td></tr>
-              <tr><th data-en>Positive example</th><th data-zh>正例</th><td data-en>coronary artery → 冠狀動脈</td><td data-zh>coronary artery → 冠狀動脈</td></tr>
-              <tr><th data-en>Negative example</th><th data-zh>反例</th><td data-en>coronary artery disease → 冠狀動脈疾病 (disease, not structure)</td><td data-zh>coronary artery disease → 冠狀動脈疾病（疾病，非結構）</td></tr>
-              <tr><th data-en>Boundary case</th><th data-zh>邊界情況</th><td data-en>“blood” can be a tissue (anatomy) or a substance being tested; I code the substance as physiology and only pure cell/tissue names as anatomy.</td><td data-zh>「血液」既是組織（解剖）也是被檢測的物質；我把物質編為生理，只有純粹的細胞／組織名稱才編為解剖。</td></tr>
-            </tbody>
-          </table>
-        </section>
+    <div class="lang-en">
+      <h2>Category 1 · Herbs &amp; Materia Medica（中藥）</h2>
+      <p><strong>Definition.</strong> Plant-based Chinese herbal medicines listed in the Schedules of the Chinese Medicine Ordinance, given as a Chinese name with an official Latin pharmaceutical name.</p>
+      <p><strong>Theory source.</strong> The Schedule of the Chinese Medicine Ordinance is the legal register of herbal medicines; its Latin names follow pharmacopoeial nomenclature (plant part + species).</p>
+      <p><strong>Decision rule.</strong> Assign to <em>herbs</em> if the entry comes from the CMCHK list (S/N present and target text is a Latin pharmaceutical name).</p>
+      <p><strong>Positive example.</strong> 當歸 → <em>Radix Angelicae Sinensis</em>.</p>
+      <p><strong>Negative example.</strong> 針灸 → <em>acupuncture and moxibustion</em> (a therapy, not a herb).</p>
+      <p><strong>Boundary case.</strong> 巴豆霜 → <em>processed Semen Crotonis</em>: a processed derivative rather than a raw plant; kept in <em>herbs</em> because the ordinance lists it in the same Schedule.</p>
 
-        <section>
-          <h2 data-en>Physiology</h2>
-          <h2 data-zh>生理學</h2>
-          <table>
-            <tbody>
-              <tr><th data-en>Definition</th><th data-zh>定義</th><td data-en>Normal body functions, substances, and measurable values.</td><td data-zh>正常的身體功能、物質與可量度的數值。</td></tr>
-              <tr><th data-en>Theory</th><th data-zh>理論</th><td data-en>Standardised technical nomenclature; regional synonymy is the main variation.</td><td data-zh>標準化的技術命名；主要變異為地區同義詞。</td></tr>
-              <tr><th data-en>Decision rule</th><th data-zh>判斷規則</th><td data-en>Is it a normal process or level, not a disease?</td><td data-zh>它是正常過程或水平，而非疾病？</td></tr>
-              <tr><th data-en>Positive example</th><th data-zh>正例</th><td data-en>metabolism → 新陳代謝</td><td data-zh>metabolism → 新陳代謝</td></tr>
-              <tr><th data-en>Negative example</th><th data-zh>反例</th><td data-en>hypertension → 高血壓 (a disorder, not a normal value)</td><td data-zh>hypertension → 高血壓（病症，非正常數值）</td></tr>
-              <tr><th data-en>Boundary case</th><th data-zh>邊界情況</th><td data-en>“blood glucose” is a normal value but is mostly discussed in disease; I keep it in physiology because it names a measurable normal quantity.</td><td data-zh>「血糖」是正常數值，卻多在疾病情境討論；我把它留在生理，因為它命名一個可量度的正常量。</td></tr>
-            </tbody>
-          </table>
-        </section>
+      <h2>Category 2 · Fundamentals &amp; Theories（中醫基礎理論）</h2>
+      <p><strong>Definition.</strong> Core theoretical concepts: yin–yang, the five elements, zang–xiang, essence–qi–blood–body fluids, etiology, pathogenesis and prevention (WHO §1).</p>
+      <p><strong>Theory source.</strong> WHO IST chapter 1, which formalises the conceptual foundation of TCM.</p>
+      <p><strong>Decision rule.</strong> Assign to <em>fundamentals</em> if the WHO section is 1.x.</p>
+      <p><strong>Positive example.</strong> 陰陽互根 → <em>yin and yang reciprocally root</em>.</p>
+      <p><strong>Negative example.</strong> 咳嗽 → <em>cough</em> (a disorder, §2.5).</p>
+      <p><strong>Boundary case.</strong> 體質 terms could be read as theory, but the WHO places body constitution in §2.6; it is coded under <em>diagnosis</em> below.</p>
 
-        <section>
-          <h2 data-en>Signs &amp; Symptoms</h2>
-          <h2 data-zh>症狀與徵象</h2>
-          <table>
-            <tbody>
-              <tr><th data-en>Definition</th><th data-zh>定義</th><td data-en>What a patient reports (symptom) or a clinician observes (sign).</td><td data-zh>病人報告（症狀）或臨床人員觀察到（徵象）的表現。</td></tr>
-              <tr><th data-en>Theory</th><th data-zh>理論</th><td data-en>Patient-facing lexicon; domestication matters for comprehension (Venuti 1995).</td><td data-zh>面向病人的詞彙；為求理解，歸化策略很重要（Venuti 1995）。</td></tr>
-              <tr><th data-en>Decision rule</th><th data-zh>判斷規則</th><td data-en>Would a patient use this word to describe how they feel?</td><td data-zh>病人會用這個詞描述自己的感受嗎？</td></tr>
-              <tr><th data-en>Positive example</th><th data-zh>正例</th><td data-en>fever → 發燒／發燒／發熱</td><td data-zh>fever → 發燒／發燒／發熱</td></tr>
-              <tr><th data-en>Negative example</th><th data-zh>反例</th><td data-en>hyperthermia → 高熱症 (a clinical state, coded pathology)</td><td data-zh>hyperthermia → 高熱症（臨床狀態，編為疾病）</td></tr>
-              <tr><th data-en>Boundary case</th><th data-zh>邊界情況</th><td data-en>“symptom” itself is meta-vocabulary; I code the concrete complaints as symptoms and the umbrella word “symptom/sign” as symptoms too, noting it is meta-level.</td><td data-zh>「symptom」本身是後設詞彙；我把具體不適編為症狀，把總稱「symptom／sign」也編為症狀，並註明其為後設層面。</td></tr>
-            </tbody>
-          </table>
-        </section>
+      <h2>Category 3 · Diagnosis &amp; Signs（診斷與徵象）</h2>
+      <p><strong>Definition.</strong> Concepts, principles and methods of diagnosis: the four examinations, pattern differentiation and body constitution (WHO §2.1–2.3 and §2.6).</p>
+      <p><strong>Theory source.</strong> WHO IST chapter 2 (diagnostic part), which distinguishes the process of diagnosis from the patterns it identifies.</p>
+      <p><strong>Decision rule.</strong> Assign to <em>diagnosis</em> if the WHO section is 2.1, 2.2, 2.3 or 2.6.</p>
+      <p><strong>Positive example.</strong> 望診 → <em>inspection (of the four examinations)</em>.</p>
+      <p><strong>Negative example.</strong> 肝鬱氣滯 → <em>liver qi stagnation pattern</em> (a pattern, §2.4).</p>
+      <p><strong>Boundary case.</strong> 舌診 (tongue examination) is a diagnostic method even though it observes a body part; kept in <em>diagnosis</em> because the WHO classifies it under the four examinations.</p>
 
-        <section>
-          <h2 data-en>Diseases &amp; Conditions</h2>
-          <h2 data-zh>疾病與病症</h2>
-          <table>
-            <tbody>
-              <tr><th data-en>Definition</th><th data-zh>定義</th><td data-en>Diagnosed illnesses, syndromes, injuries and abnormal states.</td><td data-zh>經診斷的疾病、綜合症、損傷及異常狀態。</td></tr>
-              <tr><th data-en>Theory</th><th data-zh>理論</th><td data-en>Standard disease nomenclature; regional names reflect institutional norms (Chesterman 1997).</td><td data-zh>標準疾病命名；地區名稱反映機構規範（Chesterman 1997）。</td></tr>
-              <tr><th data-en>Decision rule</th><th data-zh>判斷規則</th><td data-en>Is it a diagnosable condition rather than a single complaint or procedure?</td><td data-zh>它是可診斷的病症，而非單一不適或程序？</td></tr>
-              <tr><th data-en>Positive example</th><th data-zh>正例</th><td data-en>pneumonia → 肺炎</td><td data-zh>pneumonia → 肺炎</td></tr>
-              <tr><th data-en>Negative example</th><th data-zh>反例</th><td data-en>cough → 咳嗽 (a symptom, not a diagnosis)</td><td data-zh>cough → 咳嗽（症狀，非診斷）</td></tr>
-              <tr><th data-en>Boundary case</th><th data-zh>邊界情況</th><td data-en>“sepsis” is both a disease process and an emergency; I keep it in diseases because it has a defined clinical syndrome.</td><td data-zh>「sepsis」既是疾病過程也是急症；我把它留在疾病，因為它有明確的臨床綜合症定義。</td></tr>
-            </tbody>
-          </table>
-        </section>
+      <h2>Category 4 · Patterns &amp; Disorders（證候與疾病）</h2>
+      <p><strong>Definition.</strong> Named patterns (syndromes) and named diseases/disorders (WHO §2.4–2.5).</p>
+      <p><strong>Theory source.</strong> WHO IST chapter 2 (clinical part); pattern vs disorder is a fundamental distinction in TCM nosology.</p>
+      <p><strong>Decision rule.</strong> Assign to <em>patterns_disorders</em> if the WHO section is 2.4 or 2.5.</p>
+      <p><strong>Positive example.</strong> 肝鬱氣滯 → <em>liver qi stagnation pattern</em>.</p>
+      <p><strong>Negative example.</strong> 疏肝 → <em>soothe the liver</em> (a treatment, §3.2).</p>
+      <p><strong>Boundary case.</strong> A syndrome that is also used as a disease name in the WHO is coded by its WHO section (2.4 patterns), not by common usage.</p>
 
-        <section>
-          <h2 data-en>Diagnostic Procedures &amp; Tests</h2>
-          <h2 data-zh>診斷與檢查</h2>
-          <table>
-            <tbody>
-              <tr><th data-en>Definition</th><th data-zh>定義</th><td data-en>Tests, imaging, instruments and measurements used to diagnose.</td><td data-zh>用於診斷的檢查、造影、儀器與量度。</td></tr>
-              <tr><th data-en>Theory</th><th data-zh>理論</th><td data-en>Rapidly borrowed or loan-translated technical terms; a hotspot of regional divergence.</td><td data-zh>快速借入或仿譯的技術術語；是地區分歧的熱點。</td></tr>
-              <tr><th data-en>Decision rule</th><th data-zh>判斷規則</th><td data-en>Is its purpose to find out whether a condition exists?</td><td data-zh>它的目的是判斷某種情況是否存在嗎？</td></tr>
-              <tr><th data-en>Positive example</th><th data-zh>正例</th><td data-en>MRI → 磁力共振成像／磁振造影／磁共振成像</td><td data-zh>MRI → 磁力共振成像／磁振造影／磁共振成像</td></tr>
-              <tr><th data-en>Negative example</th><th data-zh>反例</th><td data-en>surgery → 手術 (treatment, not diagnosis)</td><td data-zh>surgery → 手術（治療，非診斷）</td></tr>
-              <tr><th data-en>Boundary case</th><th data-zh>邊界情況</th><td data-en>“endoscope” is an instrument (diagnostics) but also used therapeutically; I code the instrument as diagnostics and the procedure “endoscopy” as diagnostics too, noting the overlap.</td><td data-zh>「endoscope」是儀器（診斷）也可用於治療；我把儀器編為診斷，把程序「endoscopy」也編為診斷，並註明重疊。</td></tr>
-            </tbody>
-          </table>
-        </section>
+      <h2>Category 5 · Meridians &amp; Acupuncture（經絡與針灸）</h2>
+      <p><strong>Definition.</strong> Meridians, collaterals, acupoints and acupuncture/moxibustion techniques, including cupping and guasha (WHO §3.5).</p>
+      <p><strong>Theory source.</strong> WHO IST §3.5, which groups channel and point terminology with the needling therapies that use them.</p>
+      <p><strong>Decision rule.</strong> Assign to <em>meridians_acupuncture</em> if the WHO section is 3.5.</p>
+      <p><strong>Positive example.</strong> 足三里 → <em>ST36 (Zusanli)</em>-type point entries.</p>
+      <p><strong>Negative example.</strong> 推拿 → <em>tuina</em> (a manual therapy, §3.6).</p>
+      <p><strong>Boundary case.</strong> 經絡 (meridian and collateral) is a theory word, but the WHO places meridian terminology under the acupuncture section, so it is coded here.</p>
 
-        <section>
-          <h2 data-en>Treatment, Medication &amp; Procedures</h2>
-          <h2 data-zh>治療、藥物與處置</h2>
-          <table>
-            <tbody>
-              <tr><th data-en>Definition</th><th data-zh>定義</th><td data-en>Drugs, interventions, surgery and care that manage or cure disease.</td><td data-zh>用於處理或治癒疾病的藥物、介入、手術與照護。</td></tr>
-              <tr><th data-en>Theory</th><th data-zh>理論</th><td data-en>Patient-facing and pharmacological terms; skopos decides literal versus borrowed forms.</td><td data-zh>面向病人及藥理術語；直譯還是借用取決於目的（skopos）。</td></tr>
-              <tr><th data-en>Decision rule</th><th data-zh>判斷規則</th><td data-en>Does it act on a disease rather than merely detect it?</td><td data-zh>它是否作用於疾病，而非僅檢測疾病？</td></tr>
-              <tr><th data-en>Positive example</th><th data-zh>正例</th><td data-en>antibiotic → 抗生素</td><td data-zh>antibiotic → 抗生素</td></tr>
-              <tr><th data-en>Negative example</th><th data-zh>反例</th><td data-en>biopsy → 活組織檢查 (diagnostic sampling)</td><td data-zh>biopsy → 活組織檢查（診斷性取樣）</td></tr>
-              <tr><th data-en>Boundary case</th><th data-zh>邊界情況</th><td data-en>“catheter” can diagnose or treat; I code it as treatment because its placement is an intervention, and note the diagnostic use.</td><td data-zh>「catheter」可診斷也可治療；我把它編為治療，因為置入本身是介入，並註明其診斷用途。</td></tr>
-            </tbody>
-          </table>
-        </section>
+      <h2>Category 6 · Treatments &amp; Therapies（治療與療法）</h2>
+      <p><strong>Definition.</strong> Treatment principles and methods, Chinese medicine treatment (including formulas), and health cultivation, tuina, daoyin/qigong, taiji and emotional therapies (WHO §3.1–3.4 and §3.6–3.10).</p>
+      <p><strong>Theory source.</strong> WHO IST chapter 3 (therapeutic part), excluding §3.5 which is separated out as its own category.</p>
+      <p><strong>Decision rule.</strong> Assign to <em>treatments</em> if the WHO section is 3.x and not 3.5.</p>
+      <p><strong>Positive example.</strong> 疏肝 → <em>soothe the liver</em>.</p>
+      <p><strong>Negative example.</strong> 中草藥材 → a herb entry (CMCHK), not a therapy.</p>
+      <p><strong>Boundary case.</strong> 藥物治療 (Chinese medicine treatment) refers to the use of herbs but is a treatment method, so it is coded under <em>treatments</em>, not <em>herbs</em>.</p>
 
-        <section>
-          <h2 data-en>Public Health &amp; Administration</h2>
-          <h2 data-zh>公共衛生與行政</h2>
-          <table>
-            <tbody>
-              <tr><th data-en>Definition</th><th data-zh>定義</th><td data-en>Roles, facilities, processes and policies around the delivery of care.</td><td data-zh>圍繞醫療服務提供的角色、設施、流程與政策。</td></tr>
-              <tr><th data-en>Theory</th><th data-zh>理論</th><td data-en>Institutional terminology; official translation norms dominate (skopos + institutional convention).</td><td data-zh>機構術語；以官方翻譯規範為主（skopos＋機構慣例）。</td></tr>
-              <tr><th data-en>Decision rule</th><th data-zh>判斷規則</th><td data-en>Is it about how care is organised rather than the care itself?</td><td data-zh>它關乎醫療如何組織，而非醫療本身？</td></tr>
-              <tr><th data-en>Positive example</th><th data-zh>正例</th><td data-en>emergency department → 急症室／急診室／急診科</td><td data-zh>emergency department → 急症室／急診室／急診科</td></tr>
-              <tr><th data-en>Negative example</th><th data-zh>反例</th><td data-en>physician's examination → 體格檢查 (a diagnostic act)</td><td data-zh>physician's examination → 體格檢查（診斷行為）</td></tr>
-              <tr><th data-en>Boundary case</th><th data-zh>邊界情況</th><td data-en>“nurse” is a role (public health) but also appears clinically; I code roles and facilities here and the clinical acts elsewhere.</td><td data-zh>「nurse」是角色（公共衛生）也在臨床出現；我把角色與設施編於此，臨床行為另編。</td></tr>
-            </tbody>
-          </table>
-        </section>
+      <h2>Change log</h2>
+      <p><strong>v1 (initial).</strong> Started with six domains derived directly from the two official taxonomies. One revision was made before annotation: body constitution (§2.6) was merged into <em>diagnosis</em> rather than <em>fundamentals</em>, because the WHO places it in the diagnostic chapter and it describes a classification of patients, not a theory. No further changes were needed after testing the rules on the first 30 entries.</p>
+    </div>
 
-        <div class="callout">
-          <strong data-en>Codebook revision log</strong>
-          <strong data-zh>編碼手冊修訂紀錄</strong>
-          <p data-en>
-            v1.0 — initial draft. After coding a 20-term pilot, I merged “tests” into
-            “diagnostics”, and moved “symptom/sign” meta-vocabulary into “signs &
-            symptoms” with an explicit note. No further changes yet.
-          </p>
-          <p data-zh>
-            v1.0 — 初稿。在為 20 個詞條試編碼後，我把「檢驗」併入「診斷」，並把「symptom／sign」這類後設詞彙移至「症狀與徵象」並加註。暫無其他修改。
-          </p>
-        </div>
-      </article>
-    </main>
+    <div class="lang-zh">
+      <h2>類別一 · 中藥（Herbs &amp; Materia Medica）</h2>
+      <p><strong>定義。</strong>《中醫藥條例》附表所列的植物類中藥材，以中文名配官方拉丁藥典名。</p>
+      <p><strong>理論來源。</strong>《中醫藥條例》附表是藥材的法定登記冊，其拉丁名依循藥典命名（藥用部位＋物種）。</p>
+      <p><strong>判定規則。</strong>若條目來自香港中醫藥管理委員會名單（有編號，且目標文本為拉丁藥典名），歸入<em>中藥</em>。</p>
+      <p><strong>正面例子。</strong>當歸 → <em>Radix Angelicae Sinensis</em>。</p>
+      <p><strong>反面例子。</strong>針灸 → <em>acupuncture and moxibustion</em>（屬療法，非藥材）。</p>
+      <p><strong>邊界個案。</strong>巴豆霜 → <em>processed Semen Crotonis</em>：屬加工製品而非原植物，因條例將其列入同一附表，仍歸<em>中藥</em>。</p>
 
-    <footer class="footer shell">
-      <p data-en>MedTerm Atlas — educational corpus-explorer prototype.</p>
-      <p data-zh>華語醫學術語地圖 — 教學型語料探索器原型。</p>
-    </footer>
-  </body>
+      <h2>類別二 · 中醫基礎理論（Fundamentals &amp; Theories）</h2>
+      <p><strong>定義。</strong>核心理論概念：陰陽、五行、藏象、精氣血津液、病因、病機與預防（世衛 §1）。</p>
+      <p><strong>理論來源。</strong>世衛 IST 第一章，正式確立中醫的概念基礎。</p>
+      <p><strong>判定規則。</strong>若世衛小節為 1.x，歸入<em>中醫基礎理論</em>。</p>
+      <p><strong>正面例子。</strong>陰陽互根 → <em>yin and yang reciprocally root</em>。</p>
+      <p><strong>反面例子。</strong>咳嗽 → <em>cough</em>（屬疾病，§2.5）。</p>
+      <p><strong>邊界個案。</strong>體質一詞可視作理論，但世衛將體質置於 §2.6，故按下方<em>診斷</em>編碼。</p>
+
+      <h2>類別三 · 診斷與徵象（Diagnosis &amp; Signs）</h2>
+      <p><strong>定義。</strong>診斷的概念、原則與方法：四診、辨證方法與體質（世衛 §2.1–2.3 及 §2.6）。</p>
+      <p><strong>理論來源。</strong>世衛 IST 第二章（診斷部分），區分診斷過程與其所辨識的證候。</p>
+      <p><strong>判定規則。</strong>若世衛小節為 2.1、2.2、2.3 或 2.6，歸入<em>診斷</em>。</p>
+      <p><strong>正面例子。</strong>望診 → <em>inspection (of the four examinations)</em>。</p>
+      <p><strong>反面例子。</strong>肝鬱氣滯 → <em>liver qi stagnation pattern</em>（屬證候，§2.4）。</p>
+      <p><strong>邊界個案。</strong>舌診雖觀察身體部位，實為診斷方法；世衛將之歸入四診，故仍屬<em>診斷</em>。</p>
+
+      <h2>類別四 · 證候與疾病（Patterns &amp; Disorders）</h2>
+      <p><strong>定義。</strong>具名證候（證型）與具名疾病／病證（世衛 §2.4–2.5）。</p>
+      <p><strong>理論來源。</strong>世衛 IST 第二章（臨床部分）；證與病是中醫疾病分類的基本區分。</p>
+      <p><strong>判定規則。</strong>若世衛小節為 2.4 或 2.5，歸入<em>證候與疾病</em>。</p>
+      <p><strong>正面例子。</strong>肝鬱氣滯 → <em>liver qi stagnation pattern</em>。</p>
+      <p><strong>反面例子。</strong>疏肝 → <em>soothe the liver</em>（屬治法，§3.2）。</p>
+      <p><strong>邊界個案。</strong>同為證名與病名者，依世衛所在小節（2.4 證候）編碼，不依日常用法。</p>
+
+      <h2>類別五 · 經絡與針灸（Meridians &amp; Acupuncture）</h2>
+      <p><strong>定義。</strong>經絡、腧穴與針灸技術，包括拔罐、刮痧（世衛 §3.5）。</p>
+      <p><strong>理論來源。</strong>世衛 IST §3.5，將經絡與腧穴術語和使用它們的針刺療法歸為一類。</p>
+      <p><strong>判定規則。</strong>若世衛小節為 3.5，歸入<em>經絡與針灸</em>。</p>
+      <p><strong>正面例子。</strong>足三里等穴位條目。</p>
+      <p><strong>反面例子。</strong>推拿 → <em>tuina</em>（屬手法療法，§3.6）。</p>
+      <p><strong>邊界個案。</strong>經絡本屬理論詞，但世衛將經絡術語置於針灸章，故歸入此類。</p>
+
+      <h2>類別六 · 治療與療法（Treatments &amp; Therapies）</h2>
+      <p><strong>定義。</strong>治則、治法、藥物治療（含方劑），以及養生、推拿、導引氣功、太極與情志療法（世衛 §3.1–3.4 及 §3.6–3.10）。</p>
+      <p><strong>理論來源。</strong>世衛 IST 第三章（治療部分），惟 §3.5 另立一類。</p>
+      <p><strong>判定規則。</strong>若世衛小節為 3.x 且非 3.5，歸入<em>治療與療法</em>。</p>
+      <p><strong>正面例子。</strong>疏肝 → <em>soothe the liver</em>。</p>
+      <p><strong>反面例子。</strong>中草藥材條目（來自香港名單），非療法。</p>
+      <p><strong>邊界個案。</strong>藥物治療指使用藥材，但屬治法，故歸<em>治療與療法</em>而非<em>中藥</em>。</p>
+
+      <h2>修訂紀錄</h2>
+      <p><strong>v1（初始）。</strong>由兩套官方分類直接得出六個領域。標註前作出一次修訂：體質（§2.6）併入<em>診斷</em>而非<em>中醫基礎理論</em>，因世衛將之置於診斷章，描述的是病人的分類而非理論。以首 30 條測試規則後無需再改。</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="lang-en">Category rules are reproducible: each entry's subcategory (WHO section or ordinance schedule) is stored in data.json.</p>
+      <p class="lang-zh">類別規則可重現：每條的子類（世衛小節或條例附表）均存於 data.json。</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
 </html>

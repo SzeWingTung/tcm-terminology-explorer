@@ -1,242 +1,193 @@
-/* Shared language switching + tiny helpers. Used by every page. */
+/* Shared language switching + interface strings. */
 (function () {
   "use strict";
 
-  var LANG_KEY = "medterm-lang";
-  var DEFAULT_LANG = "en";
-
-  var I18N = {
+  const I18N = {
     en: {
-      siteName: "MedTerm Atlas",
-      siteNameZh: "華語醫學術語地圖",
-      tagline: "Chinese medical terminology across Hong Kong, Taiwan and Mainland China",
-      taglineZh: "香港、台灣與內地華語醫學用語對照",
-      navExplorer: "Explorer",
-      navReport: "Learning Report",
-      navCodebook: "Codebook",
-      navDeclaration: "AI Declaration",
-      navData: "Data & Method",
-      langLabel: "Language",
-      langEn: "EN",
-      langZh: "繁中",
-      explorerTitle: "Corpus Explorer",
-      explorerSubtitle:
-        "Search and filter 542 bilingual medical terms and explore how Chinese terminology differs across three regions.",
-      searchPlaceholder: "Search English or Chinese…",
-      searchLabel: "Search",
-      filterCategory: "Category",
-      filterSystem: "Body system",
-      filterAgreement: "Regional agreement",
-      filterChecked: "Human checked",
-      all: "All",
-      yes: "yes",
-      no: "no",
-      reset: "Reset",
-      showing: "showing",
-      of: "of",
-      entries: "entries",
-      entry: "entry",
-      totalEntries: "Total entries",
-      categories: "Categories",
-      bodySystems: "Body systems",
-      regionalVariants: "Entries with regional variants",
-      vizBarTitle: "1 · Entries by category",
-      vizBarCaption: "Which categories dominate this glossary?",
-      vizTreemapTitle: "2 · Body system → category",
-      vizTreemapCaption: "How are categories distributed within each body system?",
-      vizHeatmapTitle: "3 · Regional agreement by body system",
-      vizHeatmapCaption: "Where do the three regions disagree most?",
-      vizSankeyTitle: "4 · Flow from category to regional agreement",
-      vizSankeyCaption: "Which categories produce the most cross-regional variation?",
-      vizGridTitle: "5 · Interactive data grid",
-      vizGridCaption: "Inspect, sort, filter and export the underlying data.",
-      vizBodyTitle: "6 · Interactive body map",
-      vizBodyCaption:
-        "Point to a body part to see its name in all four languages.",
-      bodyHint: "Hover to preview; click a part to search it.",
-      layerOrgans: "Organs",
-      layerMuscles: "Muscles",
-      layerNerves: "Nerves",
-      layerLymph: "Lymph",
-      layerVessels: "Vessels",
-      showLabels: "Always show labels",
-      bodyNotInCorpus: "not in corpus",
-      groupBy: "Group by",
-      maxTiles: "Max tiles",
-      bySystem: "Body system",
-      byCategory: "Category",
-      heatRows: "Rows",
-      heatRowsSystem: "Body system",
-      heatRowsCategory: "Category",
-      asPercent: "Show as percentage",
-      columnEn: "English",
-      columnHK: "Chinese (HK)",
-      columnTW: "Chinese (TW)",
-      columnCN: "Chinese (Mainland)",
-      columnCategory: "Category",
-      columnSystem: "Body system",
-      columnAgreement: "Agreement",
-      columnChecked: "Checked",
-      columnSource: "Source",
-      exportCsv: "Export CSV",
-      clickTermHint: "Click a term to search it.",
-      clickElementHint: "Click a bar, tile, cell or band to filter.",
-      noResults: "No entries match the current filters.",
-      legendSame: "Same in all three regions",
-      legendHkTwSameCnDiff: "HK & TW agree · Mainland differs",
-      legendCnTwSameHkDiff: "Mainland & TW agree · HK differs",
-      legendCnHkSameTwDiff: "Mainland & HK agree · TW differs",
-      legendAllDiff: "All three differ",
-      disclaimer:
-        "Educational prototype. Data are AI-drafted and marked human_checked=no; verify before academic use.",
+      "nav.explorer": "Explorer",
+      "nav.report": "Learning report",
+      "nav.codebook": "Codebook",
+      "nav.declaration": "AI declaration",
+      "hero.title": "How does official Chinese medicine terminology get translated into English?",
+      "hero.subtitle":
+        "A bilingual corpus explorer built from the WHO International Standard Terminologies on Traditional Chinese Medicine and the Hong Kong Chinese Medicine Ordinance herbal medicines list — with search, filters, and linked interactive visualizations.",
+      "stat.entries": "entries",
+      "stat.herbs": "herbs",
+      "stat.who": "WHO terms",
+      "stat.sources": "official sources",
+      "search.label": "Search terms",
+      "search.placeholder": "e.g. qi, yin, liver, 心, 針灸",
+      "filter.category": "Category",
+      "filter.category.all": "All categories",
+      "filter.checked": "Human-checked",
+      "filter.checked.all": "Any status",
+      "filter.checked.yes": "Checked (yes)",
+      "filter.checked.no": "Not checked (no)",
+      "filter.type": "Rendering",
+      "filter.type.all": "Any rendering",
+      "filter.source": "Source",
+      "filter.source.all": "All sources",
+      "reset": "Reset",
+      "results": "Showing {n} of {total} entries",
+      "table.title": "Data grid",
+      "table.caption":
+        "Which entries match the current search and filters? (Every chart on this page is computed from this table.)",
+      "th.id": "ID",
+      "th.zh": "Chinese",
+      "th.en": "English",
+      "th.pinyin": "Pinyin",
+      "th.category": "Category",
+      "th.checked": "Checked",
+      "th.source": "Source",
+      "export.csv": "Export CSV",
+      "treemap.title": "Treemap · domains",
+      "treemap.caption":
+        "How are the entries distributed across domains and their sub-domains?",
+      "sankey.title": "Sankey · source flow",
+      "sankey.caption":
+        "How do the two official sources contribute to each domain?",
+      "network.title": "Network · concept co-occurrence",
+      "network.caption":
+        "Which Chinese characters (core concepts) co-occur inside the standardized terms?",
+      "network.top": "Top characters",
+      "network.minweight": "Min. link weight",
+      "network.keyword": "Limit to keyword",
+      "network.hint": "Drag a node to move it; click a node to search that character.",
+      "heatmap.title": "Heatmap · domain × rendering",
+      "heatmap.caption":
+        "Where do Latin pharmacopoeial names versus standardized English equivalents concentrate?",
+      "kwic.title": "Keyword in context (bilingual KWIC)",
+      "kwic.caption":
+        "How does a keyword appear in context across the corpus?",
+      "kwic.placeholder": "Type an English or Chinese keyword…",
+      "kwic.empty": "Type a keyword to see matching entries in context.",
+      "empty": "No entries match. Try clearing a filter or changing the search.",
+      "source.who": "WHO IST 2022",
+      "source.cmchk": "CMCHK herb list",
+      "tt.latin": "Latin pharmacopoeial name",
+      "tt.english": "Standardized English equivalent",
+      "cat.herbs": "Herbs & Materia Medica",
+      "cat.fundamentals": "Fundamentals & Theories",
+      "cat.diagnosis": "Diagnosis & Signs",
+      "cat.patterns_disorders": "Patterns & Disorders",
+      "cat.meridians_acupuncture": "Meridians & Acupuncture",
+      "cat.treatments": "Treatments & Therapies",
+      "footer.note":
+        "Corpus assembled from official, traceable sources. Verify entries before academic use.",
     },
     zh: {
-      siteName: "華語醫學術語地圖",
-      siteNameZh: "MedTerm Atlas",
-      tagline: "香港、台灣與內地華語醫學用語對照",
-      taglineZh: "Chinese medical terminology across regions",
-      navExplorer: "語料探索",
-      navReport: "學習報告",
-      navCodebook: "編碼手冊",
-      navDeclaration: "AI 使用聲明",
-      navData: "數據與方法",
-      langLabel: "語言",
-      langEn: "EN",
-      langZh: "繁中",
-      explorerTitle: "語料探索器",
-      explorerSubtitle: "搜尋與篩選 542 個雙語醫學術語，探索三地華語用語的差異。",
-      searchPlaceholder: "搜尋英文或中文…",
-      searchLabel: "搜尋",
-      filterCategory: "類別",
-      filterSystem: "身體系統",
-      filterAgreement: "地區一致性",
-      filterChecked: "人工核對",
-      all: "全部",
-      yes: "已核對",
-      no: "未核對",
-      reset: "重設",
-      showing: "顯示",
-      of: "共",
-      entries: "個詞條",
-      entry: "個詞條",
-      totalEntries: "詞條總數",
-      categories: "類別數目",
-      bodySystems: "身體系統數目",
-      regionalVariants: "存在地區差異的詞條",
-      vizBarTitle: "1 · 各類別詞條數",
-      vizBarCaption: "這個詞彙表的類別分佈如何？",
-      vizTreemapTitle: "2 · 身體系統 → 類別",
-      vizTreemapCaption: "每個身體系統內的類別分佈如何？",
-      vizHeatmapTitle: "3 · 各地區一致性 × 身體系統",
-      vizHeatmapCaption: "三地用語在哪個系統差異最大？",
-      vizSankeyTitle: "4 · 類別流向地區一致性",
-      vizSankeyCaption: "哪些類別產生最多的跨地區差異？",
-      vizGridTitle: "5 · 互動數據表",
-      vizGridCaption: "查看、排序、篩選並匯出底層數據。",
-      vizBodyTitle: "6 · 互動人體圖",
-      vizBodyCaption: "指向身體部位，即可查看其四種語言的名稱。",
-      bodyHint: "懸停預覽；點擊部位即可搜尋。",
-      layerOrgans: "器官",
-      layerMuscles: "肌肉",
-      layerNerves: "神經",
-      layerLymph: "淋巴",
-      layerVessels: "血管",
-      showLabels: "常駐顯示標籤",
-      bodyNotInCorpus: "不在語料中",
-      groupBy: "分組方式",
-      maxTiles: "方塊上限",
-      bySystem: "身體系統",
-      byCategory: "類別",
-      heatRows: "列",
-      heatRowsSystem: "身體系統",
-      heatRowsCategory: "類別",
-      asPercent: "以百分比顯示",
-      columnEn: "英文",
-      columnHK: "中文（香港）",
-      columnTW: "中文（台灣）",
-      columnCN: "中文（內地）",
-      columnCategory: "類別",
-      columnSystem: "身體系統",
-      columnAgreement: "一致性",
-      columnChecked: "已核對",
-      columnSource: "來源",
-      exportCsv: "匯出 CSV",
-      clickTermHint: "點擊詞條即可搜尋。",
-      clickElementHint: "點擊長條、方塊、格子或帶狀即可篩選。",
-      noResults: "沒有符合目前篩選條件的詞條。",
-      legendSame: "三地用語一致",
-      legendHkTwSameCnDiff: "港台相同 · 內地不同",
-      legendCnTwSameHkDiff: "內地台相同 · 香港不同",
-      legendCnHkSameTwDiff: "內地港相同 · 台灣不同",
-      legendAllDiff: "三地各異",
-      disclaimer:
-        "教學原型。數據由 AI 起草並標示 human_checked=no；用於學術前請先核實。",
+      "nav.explorer": "探索器",
+      "nav.report": "學習報告",
+      "nav.codebook": "編碼手冊",
+      "nav.declaration": "AI 使用聲明",
+      "hero.title": "中醫術語如何被翻譯成英文？",
+      "hero.subtitle":
+        "以世界衛生組織《中醫藥國際標準術語》及香港《中醫藥條例》附表植物類中藥材名單建成的雙語語料探索器——具備搜尋、篩選與互相連動的互動圖表。",
+      "stat.entries": "條目",
+      "stat.herbs": "中藥",
+      "stat.who": "世衛術語",
+      "stat.sources": "官方來源",
+      "search.label": "搜尋術語",
+      "search.placeholder": "例：qi、yin、liver、心、針灸",
+      "filter.category": "類別",
+      "filter.category.all": "全部類別",
+      "filter.checked": "人工核對",
+      "filter.checked.all": "任何狀態",
+      "filter.checked.yes": "已核對（是）",
+      "filter.checked.no": "未核對（否）",
+      "filter.type": "呈現方式",
+      "filter.type.all": "任何呈現方式",
+      "filter.source": "來源",
+      "filter.source.all": "全部來源",
+      "reset": "重設",
+      "results": "顯示 {n}／{total} 條",
+      "table.title": "資料表",
+      "table.caption": "哪些條目符合目前的搜尋與篩選？（本頁所有圖表皆由此表計算。）",
+      "th.id": "編號",
+      "th.zh": "中文",
+      "th.en": "英文",
+      "th.pinyin": "拼音",
+      "th.category": "類別",
+      "th.checked": "核對",
+      "th.source": "來源",
+      "export.csv": "匯出 CSV",
+      "treemap.title": "矩形樹狀圖 · 領域",
+      "treemap.caption": "各條目在領域及其子領域之間如何分佈？",
+      "sankey.title": "桑基圖 · 來源流向",
+      "sankey.caption": "兩個官方來源如何貢獻各領域？",
+      "network.title": "網絡圖 · 概念共現",
+      "network.caption": "哪些中文字（核心概念）在標準化術語中共同出現？",
+      "network.top": "顯示字數",
+      "network.minweight": "最少連繫權重",
+      "network.keyword": "限定關鍵字",
+      "network.hint": "拖動節點可移動；點擊節點可搜尋該字。",
+      "heatmap.title": "熱力圖 · 領域 × 呈現方式",
+      "heatmap.caption": "拉丁藥典名與標準化英文對應詞集中於哪些領域？",
+      "kwic.title": "關鍵字語境檢視（雙語 KWIC）",
+      "kwic.caption": "關鍵字在整個語料中如何於語境出現？",
+      "kwic.placeholder": "輸入英文或中文關鍵字…",
+      "kwic.empty": "輸入關鍵字以查看相符條目的語境。",
+      "empty": "沒有相符條目。請嘗試清除篩選或更改搜尋字詞。",
+      "source.who": "世衛 IST 2022",
+      "source.cmchk": "香港中醫藥管理委員會藥材名單",
+      "tt.latin": "拉丁藥典名",
+      "tt.english": "標準化英文對應詞",
+      "cat.herbs": "中藥",
+      "cat.fundamentals": "中醫基礎理論",
+      "cat.diagnosis": "診斷與徵象",
+      "cat.patterns_disorders": "證候與疾病",
+      "cat.meridians_acupuncture": "經絡與針灸",
+      "cat.treatments": "治療與療法",
+      "footer.note": "語料取自可追溯的官方來源。學術使用前請自行核對條目。",
     },
   };
 
-  var store = {
-    get: function () {
-      try {
-        return window.localStorage.getItem(LANG_KEY);
-      } catch (e) {
-        return null;
-      }
-    },
-    set: function (value) {
-      try {
-        window.localStorage.setItem(LANG_KEY, value);
-      } catch (e) {
-        /* storage unavailable; language simply won't persist */
-      }
-    },
+  const state = {
+    lang: localStorage.getItem("tcm-lang") || "en",
   };
 
-  function currentLang() {
-    return store.get() === "zhHant" ? "zhHant" : DEFAULT_LANG;
+  function t(key) {
+    return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
   }
 
-  function applyLang(lang) {
-    document.documentElement.lang = lang === "zhHant" ? "zh-Hant" : "en";
-    document.documentElement.setAttribute("data-lang", lang);
-    var btns = document.querySelectorAll("[data-setlang]");
-    for (var i = 0; i < btns.length; i++) {
-      var active = btns[i].getAttribute("data-setlang") === lang;
-      btns[i].setAttribute("aria-pressed", active ? "true" : "false");
-      btns[i].classList.toggle("active", active);
+  function applyStatic() {
+    document.body.dataset.lang = state.lang;
+    document.querySelectorAll("[data-lang-toggle]").forEach((btn) => {
+      btn.textContent = state.lang === "en" ? "繁體中文" : "English";
+    });
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (I18N[state.lang][key] !== undefined) {
+        el.textContent = I18N[state.lang][key];
+      }
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-ph");
+      if (I18N[state.lang][key] !== undefined) {
+        el.setAttribute("placeholder", I18N[state.lang][key]);
+      }
+    });
+    if (typeof window.onLangChange === "function") {
+      window.onLangChange(state.lang);
     }
-    window.dispatchEvent(new CustomEvent("langchange", { detail: { lang: lang } }));
   }
 
   function setLang(lang) {
-    store.set(lang);
-    applyLang(lang);
+    state.lang = lang;
+    localStorage.setItem("tcm-lang", lang);
+    applyStatic();
   }
 
-  function t(key) {
-    var table = I18N[applyLangDocs()];
-    return (table && table[key]) || I18N.en[key] || key;
-  }
-
-  function applyLangDocs() {
-    return document.documentElement.getAttribute("data-lang") === "zhHant" ? "zh" : "en";
-  }
-
-  window.MedI18N = {
-    I18N: I18N,
-    currentLang: currentLang,
-    setLang: setLang,
-    applyLang: applyLang,
-    t: t,
-    LANG_KEY: LANG_KEY,
-  };
+  window.I18N = I18N;
+  window.t = t;
+  window.setLang = setLang;
 
   document.addEventListener("DOMContentLoaded", function () {
-    applyLang(currentLang());
-    var btns = document.querySelectorAll("[data-setlang]");
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].addEventListener("click", function () {
-        setLang(this.getAttribute("data-setlang"));
+    document.querySelectorAll("[data-lang-toggle]").forEach((btn) => {
+      btn.addEventListener("click", function () {
+        setLang(state.lang === "en" ? "zh" : "en");
       });
-    }
+    });
+    applyStatic();
   });
 })();

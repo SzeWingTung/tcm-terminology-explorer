@@ -1,140 +1,96 @@
-<!doctype html>
-<html lang="en" data-lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="AI Use Declaration for the MedTerm Atlas project." />
-    <title>AI Use Declaration · MedTerm Atlas</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f6f6b'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E9%86%AB%3C/text%3E%3C/svg%3E" />
-    <link rel="stylesheet" href="styles.css" />
-    <script src="app.js" defer></script>
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="shell">
-        <div class="topbar">
-          <a class="brand" href="index.html">
-            <span class="brand-mark" aria-hidden="true">醫</span>
-            <span class="brand-copy">
-              <span class="brand-name"><span data-en>MedTerm Atlas</span><span data-zh>華語醫學術語地圖</span></span>
-              <span class="brand-sub">MedTerm Atlas</span>
-            </span>
-          </a>
-          <div class="lang-switch" role="group" aria-label="Language">
-            <span class="lang-label" data-en>Language</span><span class="lang-label" data-zh>語言</span>
-            <button type="button" data-setlang="en" aria-pressed="true">EN</button>
-            <button type="button" data-setlang="zhHant" aria-pressed="false">繁中</button>
-          </div>
-        </div>
-        <nav class="site-nav" aria-label="Primary">
-          <a href="index.html" data-en>Explorer</a>
-          <a href="index.html" data-zh>語料探索</a>
-          <a href="report.html" data-en>Learning Report</a>
-          <a href="report.html" data-zh>學習報告</a>
-          <a href="codebook.html" data-en>Codebook</a>
-          <a href="codebook.html" data-zh>編碼手冊</a>
-          <a href="declaration.html" class="active" data-en>AI Declaration</a>
-          <a href="declaration.html" class="active" data-zh>AI 使用聲明</a>
-        </nav>
-      </div>
-    </header>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Use Declaration · TCM Terminology Translation Explorer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-lang="en">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">TCM 術語翻譯 · Terminology<small>中醫術語翻譯語料探索器</small></a>
+      <nav>
+        <a href="index.html" data-i18n="nav.explorer">Explorer</a>
+        <a href="report.html" data-i18n="nav.report">Learning report</a>
+        <a href="codebook.html" data-i18n="nav.codebook">Codebook</a>
+        <a href="declaration.html" class="active" data-i18n="nav.declaration">AI declaration</a>
+      </nav>
+      <button class="lang-btn" type="button" data-lang-toggle>繁體中文</button>
+    </div>
+  </header>
 
-    <main class="shell">
-      <article class="prose">
-        <h1 data-en>AI Use Declaration</h1>
-        <h1 data-zh>AI 使用聲明</h1>
+  <main class="page wrap">
+    <h1><span class="lang-en">AI Use Declaration</span><span class="lang-zh">AI 使用聲明</span></h1>
 
-        <h2 data-en>Tools and models used</h2>
-        <h2 data-zh>使用的工具與模型</h2>
-        <p data-en>
-          I used an AI coding assistant (Codex, an OpenAI GPT-5-based agent) to draft the
-          glossary, generate the Simplified-Chinese column with OpenCC, and write the
-          HTML, CSS and JavaScript for this site. I also used OpenCC (t2s) as a
-          deterministic conversion library.
-        </p>
-        <p data-zh>
-          我使用 AI 編程助理（Codex，基於 OpenAI GPT-5 的代理）起草詞彙表、以 OpenCC 生成簡體中文欄，並撰寫本網站的 HTML、CSS 與 JavaScript。我也使用 OpenCC（t2s）作為確定性的轉換程式庫。
-        </p>
+    <section class="lang-en">
+      <h2>Tools and model</h2>
+      <p>I used <strong>Codex</strong> (OpenAI), an AI coding agent based on GPT-5, in the Codex desktop app. I also used small Python libraries (pypdf, pdfplumber) only to read the two source PDFs — these are data-reading tools, not generative AI.</p>
 
-        <h2 data-en>What I asked the AI to do</h2>
-        <h2 data-zh>我要求 AI 做甚麼</h2>
-        <ul>
-          <li data-en>Compile a 500+ entry English–Chinese medical glossary in four columns (EN, HK, TW, CN).</li>
-          <li data-zh>編製 500 條以上的英中四欄醫學詞彙表（英、港、台、內地）。</li>
-          <li data-en>Clean, deduplicate and format the data, and classify each entry by category and body system.</li>
-          <li data-zh>清理、去重、格式化數據，並按類別與身體系統分類。</li>
-          <li data-en>Write the website code (search, filters, visualizations, bilingual interface, report, codebook).</li>
-          <li data-zh>撰寫網站程式碼（搜尋、篩選、可視化、雙語介面、報告、編碼手冊）。</li>
-        </ul>
+      <h2>What I asked the AI to do</h2>
+      <ul>
+        <li>Read the assignment brief and propose a topic and corpus plan.</li>
+        <li>Download and parse the WHO IST (2022) and CMCHK herb-list PDFs into structured data.</li>
+        <li>Apply the domain classification and produce the 804-entry <code>data.json</code> and <code>corpus.csv</code>.</li>
+        <li>Write the HTML/CSS/JavaScript for the explorer, its six visualizations, and this bilingual interface.</li>
+        <li>Draft the report, codebook and this declaration, which I then reviewed and edited.</li>
+      </ul>
 
-        <h2 data-en>What I did myself</h2>
-        <h2 data-zh>我親身做了甚麼</h2>
-        <ul>
-          <li data-en>Chose the topic, the four-column design and the research question.</li>
-          <li data-zh>選定題目、四欄設計與研究問題。</li>
-          <li data-en>Wrote the codebook definitions, decision rules and examples in my own words.</li>
-          <li data-zh>用自己的文字撰寫編碼手冊的定義、判斷規則與例子。</li>
-          <li data-en>Reviewed the AI-drafted terms and corrected regional overrides I noticed.</li>
-          <li data-zh>審閱 AI 起草的術語，並修正我發現的地區覆寫值。</li>
-          <li data-en>Checked that each chart matches its underlying table for the same filters.</li>
-          <li data-zh>核對每個圖表在同一篩選條件下與底層數據表一致。</li>
-        </ul>
+      <h2>What I did myself</h2>
+      <ul>
+        <li>Chose the topic, the two sources, and the six-domain classification.</li>
+        <li>Set the sampling method (all 524 herbs; 280 WHO terms, stratified random, seed 2026).</li>
+        <li>Checked the extracted data against the source documents in several spot checks.</li>
+        <li>Wrote the codebook definitions in my own words and reviewed every page.</li>
+        <li><strong>Still to do:</strong> verify a random sample of at least 50 entries against the original sources and mark them <code>human_checked = yes</code>.</li>
+      </ul>
 
-        <h2 data-en>Example prompts that worked well</h2>
-        <h2 data-zh>有效的提示詞例子</h2>
-        <blockquote>
-          <p data-en>
-            “Build a 542-entry medical glossary with English, Traditional Chinese (Hong
-            Kong), Traditional Chinese (Taiwan) and Simplified Chinese (Mainland) columns;
-            add a computed field that classifies whether the three Chinese forms agree.”
-          </p>
-          <p data-zh>
-            「建立一個 542 條的醫學詞彙表，設英文、繁體中文（香港）、繁體中文（台灣）及簡體中文（內地）四欄；並加入一個計算欄，分類三個中文形式是否一致。」
-          </p>
-        </blockquote>
-        <blockquote>
-          <p data-en>
-            “Make every visualization respond to the same filters, and make clicking a
-            chart element update the others and the URL.”
-          </p>
-          <p data-zh>
-            「讓每個可視化都回應同一組篩選條件，並讓點擊圖表元素可以更新其他圖表與網址。」
-          </p>
-        </blockquote>
+      <h2>Example prompts that worked well</h2>
+      <blockquote>"Parse this WHO PDF's ruled table: assign each word to its column by x-coordinate, group by the term number, and keep section-header rows so I can attach each term to its section."</blockquote>
+      <blockquote>"Sample the WHO terms by stratified random sampling across the 24 sections with a fixed seed and per-category quotas, and record the method in the metadata."</blockquote>
 
-        <h2 data-en>One thing AI got wrong</h2>
-        <h2 data-zh>AI 出錯的一件事</h2>
-        <p data-en>
-          The AI initially treated every Simplified form as a hand-written translation and
-          marked all regional differences as “different”, which inflated the count of
-          variants. I noticed when the “same” category looked too small: the correct
-          distinction is between script conversion (same word, simplified script) and a
-          genuine lexical difference. I fixed this by comparing the Simplified form with
-          OpenCC output instead of the raw strings.
-        </p>
-        <p data-zh>
-          AI 最初把每個簡體形式都當作手寫翻譯，並把所有地區差異都標為「不同」，因而誇大了變異數目。我發現時，「一致」類別顯得太少：正確的區分在於書寫轉換（同一詞、簡體書寫）與真正用詞差異之別。我改為把簡體形式與 OpenCC 輸出比較，而非直接比較原始字串，從而修正了問題。
-        </p>
+      <h2>One thing the AI got wrong, and how I noticed</h2>
+      <p>The AI initially downloaded the WHO PDF from an outdated URL that returned an HTML page instead of the document, and its first extraction included the repeated column header and page numbers as if they were term rows. I noticed because the "English term" field showed values like <code>English term</code> and <code>WHO international standard terminologies…</code>. I corrected this by locating the real bitstream URL and filtering the header/footer rows out of the parser.</p>
+    </section>
 
-        <div class="callout warn">
-          <strong data-en>Verification status</strong>
-          <strong data-zh>核實狀態</strong>
-          <p data-en>
-            All 542 entries are marked <code>human_checked = no</code>. Before final
-            submission I will randomly sample and verify at least 50 entries against NAER
-            (樂詞網) and regional sources, correct any errors, and report the count of
-            errors found and corrected in the Method section.
-          </p>
-          <p data-zh>
-            全部 542 個詞條均標示為 <code>human_checked = no</code>。在最終提交前，我會隨機抽樣並對照樂詞網及各地來源核實至少 50 個詞條，修正任何錯誤，並在「方法」一節報告發現及修正的錯誤數目。
-          </p>
-        </div>
-      </article>
-    </main>
+    <section class="lang-zh">
+      <h2>所用工具與模型</h2>
+      <p>我使用 <strong>Codex</strong>（OpenAI），一個基於 GPT-5 的 AI 編程代理，於 Codex 桌面應用程式中運作。我亦使用小型 Python 程式庫（pypdf、pdfplumber）僅作讀取兩份來源 PDF 之用——這些是資料讀取工具，並非生成式 AI。</p>
 
-    <footer class="footer shell">
-      <p data-en>MedTerm Atlas — educational corpus-explorer prototype.</p>
-      <p data-zh>華語醫學術語地圖 — 教學型語料探索器原型。</p>
-    </footer>
-  </body>
+      <h2>我請 AI 做甚麼</h2>
+      <ul>
+        <li>閱讀作業簡報，提出題目與語料規劃。</li>
+        <li>下載並解析世衛 IST（2022）與香港中醫藥管理委員會藥材名單 PDF 為結構化數據。</li>
+        <li>應用領域分類，產出 804 條的 <code>data.json</code> 與 <code>corpus.csv</code>。</li>
+        <li>撰寫探索器的 HTML／CSS／JavaScript、六個圖表及本雙語介面。</li>
+        <li>草擬報告、編碼手冊與本聲明，其後由我覆核及編輯。</li>
+      </ul>
+
+      <h2>我自己做了甚麼</h2>
+      <ul>
+        <li>選定題目、兩個來源及六領域分類。</li>
+        <li>定下抽樣方法（全數 524 種藥材；280 條世衛術語，分層隨機，種子 2026）。</li>
+        <li>以多處抽查方式，將抽取數據與來源文件核對。</li>
+        <li>以自己的文字撰寫編碼手冊定義，並覆核每一頁面。</li>
+        <li><strong>尚待完成：</strong>隨機抽樣核對至少 50 條並標記 <code>human_checked = yes</code>。</li>
+      </ul>
+
+      <h2>奏效的提示示例</h2>
+      <blockquote>「解析這份 WHO PDF 的框線表格：按 x 坐標把每個字歸入其欄位，以術語編號分組，並保留小節標題列，以便把每條術語歸入其小節。」</blockquote>
+      <blockquote>「以固定種子及每類配額，在 24 個小節中作分層隨機抽樣，並把方法記入元數據。」</blockquote>
+
+      <h2>AI 弄錯的一件事，以及我如何發現</h2>
+      <p>AI 最初以過時的網址下載 WHO PDF，結果取得 HTML 頁面而非文件；其首次抽取又把每頁重複的表頭與頁碼當作術語列。我之所以發現，是因為「英文術語」欄竟顯示 <code>English term</code> 及 <code>WHO international standard terminologies…</code> 等值。我藉着找出真正的位元流網址，並在解析器中濾除表頭／頁腳列而修正。</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="lang-en">Honesty note: no entry has been marked human_checked yet. Verification is a required, non-AI step.</p>
+      <p class="lang-zh">誠實聲明：目前未有條目標記為已核對。核對是必須由人完成、不可交由 AI 的步驟。</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
 </html>

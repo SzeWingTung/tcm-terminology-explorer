@@ -1,182 +1,119 @@
-<!doctype html>
-<html lang="en" data-lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Learning report for the MedTerm Atlas corpus-explorer project." />
-    <title>Learning Report · MedTerm Atlas</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f6f6b'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E9%86%AB%3C/text%3E%3C/svg%3E" />
-    <link rel="stylesheet" href="styles.css" />
-    <script src="app.js" defer></script>
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="shell">
-        <div class="topbar">
-          <a class="brand" href="index.html">
-            <span class="brand-mark" aria-hidden="true">醫</span>
-            <span class="brand-copy">
-              <span class="brand-name"><span data-en>MedTerm Atlas</span><span data-zh>華語醫學術語地圖</span></span>
-              <span class="brand-sub">MedTerm Atlas</span>
-            </span>
-          </a>
-          <div class="lang-switch" role="group" aria-label="Language">
-            <span class="lang-label" data-en>Language</span><span class="lang-label" data-zh>語言</span>
-            <button type="button" data-setlang="en" aria-pressed="true">EN</button>
-            <button type="button" data-setlang="zhHant" aria-pressed="false">繁中</button>
-          </div>
-        </div>
-        <nav class="site-nav" aria-label="Primary">
-          <a href="index.html" data-en>Explorer</a>
-          <a href="index.html" data-zh>語料探索</a>
-          <a href="report.html" class="active" data-en>Learning Report</a>
-          <a href="report.html" class="active" data-zh>學習報告</a>
-          <a href="codebook.html" data-en>Codebook</a>
-          <a href="codebook.html" data-zh>編碼手冊</a>
-          <a href="declaration.html" data-en>AI Declaration</a>
-          <a href="declaration.html" data-zh>AI 使用聲明</a>
-        </nav>
-      </div>
-    </header>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning report · TCM Terminology Translation Explorer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-lang="en">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">TCM 術語翻譯 · Terminology<small>中醫術語翻譯語料探索器</small></a>
+      <nav>
+        <a href="index.html" data-i18n="nav.explorer">Explorer</a>
+        <a href="report.html" class="active" data-i18n="nav.report">Learning report</a>
+        <a href="codebook.html" data-i18n="nav.codebook">Codebook</a>
+        <a href="declaration.html" data-i18n="nav.declaration">AI declaration</a>
+      </nav>
+      <button class="lang-btn" type="button" data-lang-toggle>繁體中文</button>
+    </div>
+  </header>
 
-    <main class="shell">
-      <article class="prose">
-        <h1 data-en>Learning Report</h1>
-        <h1 data-zh>學習報告</h1>
+  <main class="page wrap">
+    <h1><span class="lang-en">Learning report</span><span class="lang-zh">學習報告</span></h1>
+    <p class="lede"><span class="lang-en">The story of this project, from an unanswered question to a public corpus explorer.</span><span class="lang-zh">由一個未解答的問題，到一個公開的語料探索器——本項目的來龍去脈。</span></p>
 
-        <h2 data-en>1 · Origin</h2>
-        <h2 data-zh>1 · 緣起</h2>
-        <p data-en>
-          I chose this topic because I want to become a medical interpreter. In everyday
-          hospital interpreting I kept noticing that the same English medical word can be
-          rendered differently depending on whether the patient is from Hong Kong, Taiwan
-          or Mainland China. Knowing only one regional form risks confusing the patient.
-        </p>
-        <p data-zh>
-          我選擇這個題目，是因為我想成為醫療傳譯員。在日常的醫院傳譯工作中，我發現同一個英文醫學名詞，會因為病人來自香港、台灣還是內地而有不同的中文譯法。只懂得其中一種地區用語，很容易令病人感到混淆。
-        </p>
+    <section class="lang-en">
+      <h2>1 · Origin — why this topic</h2>
+      <p>Traditional Chinese medicine (TCM) is no longer confined to China. As more English-speaking patients try acupuncture, herbal medicine and tuina, and as more Chinese practitioners open clinics overseas, patients routinely meet Chinese terms they cannot read. A prescription that says 當歸 (Radix Angelicae Sinensis) or a diagnosis written as 肝鬱氣滯 does not tell an English-speaking patient what it means.</p>
+      <p>I chose this topic because the need is concrete and growing: official translations of TCM exist, but they are scattered across technical documents and are not written for the public. A searchable, bilingual corpus that connects each Chinese term with its official English rendering and a plain-language definition seemed like a genuinely useful public resource.</p>
 
-        <h2 data-en>2 · Background</h2>
-        <h2 data-zh>2 · 背景</h2>
-        <p data-en>
-          Chinese is written in two scripts (Traditional and Simplified) and used across at
-          least three administrative regions with independent medical terminology
-          traditions. For example, “emergency department” is 急症室 in Hong Kong,
-          急診室 in Taiwan and 急诊科 in the Mainland; “MRI” is 磁力共振成像,
-          磁振造影 and 磁共振成像 respectively. These are not mistakes — they are
-          conventionalised regional norms.
-        </p>
-        <p data-zh>
-          中文有繁體與簡體兩種書寫系統，並在至少三個行政地區各自發展出獨立的醫學術語傳統。例如「emergency department」在香港是「急症室」、在台灣是「急診室」、在內地是「急診科」；「MRI」則分別是「磁力共振成像」、「磁振造影」和「磁共振成像」。這些並非錯誤，而是各地約定俗成的規範。
-        </p>
+      <h2>2 · Background — what led me here</h2>
+      <p>Two official sources anchor this project. The first is the <em>WHO International Standard Terminologies on Traditional Chinese Medicine</em> (WHO IST, 2022), which gives standardized English terms, Chinese terms, pinyin and definitions for over 3,000 concepts, patterns, disorders and therapies. The second is the <em>List of plant-based Chinese herbal medicines specified in the Schedules of the Chinese Medicine Ordinance</em> (Cap. 549), published by the Chinese Medicine Council of Hong Kong, which lists herbs by their Chinese name and an official English/Latin name.</p>
+      <p>These two sources embody two very different translation strategies. The WHO translates concepts into descriptive English (yin and yang wax and wane; liver qi stagnation), while the Hong Kong ordinance renders herbs in Latin pharmacopoeial nomenclature (Radix Angelicae Sinensis). That contrast is itself a translation phenomenon worth documenting.</p>
 
-        <h2 data-en>3 · Gap</h2>
-        <h2 data-zh>3 · 缺口</h2>
-        <p data-en>
-          Bilingual glossaries usually give one Chinese column and rarely distinguish the
-          three regions. A student or interpreter therefore cannot tell whether a term is
-          universal or region-specific, nor which region uses which form. Existing
-          terminology databases (such as NAER 樂詞網) are authoritative but organised
-          around a single jurisdiction.
-        </p>
-        <p data-zh>
-          現有的雙語詞彙表通常只有一欄中文，很少區分三個地區。學生或傳譯員因而無法判斷一個詞是各地通用，還是只在某地區使用，也無法知道哪個地區用哪個形式。現有的術語資料庫（如國家教育研究院樂詞網）雖然權威，卻以單一地區為中心。
-        </p>
+      <h2>3 · Gap — what is missing</h2>
+      <p>Neither source is built for a lay reader. The herb list's "English" names are Latin pharmaceutical names that convey the plant part and species but not its everyday meaning; the WHO terminology is technical and keeps many pinyin loanwords (qi, yin, yang, zang-fu). There is no single public place where a patient or student can search a Chinese term, see its official English rendering, read a definition, and compare how different domains are translated. This site tries to fill that gap.</p>
 
-        <h2 data-en>4 · Questions</h2>
-        <h2 data-zh>4 · 研究問題</h2>
-        <ul>
-          <li data-en>How often do the three regions agree on a medical term?</li>
-          <li data-zh>三個地區的醫學用語有多常一致？</li>
-          <li data-en>Which categories or body systems show the most cross-region variation?</li>
-          <li data-zh>哪些類別或身體系統的跨地區差異最大？</li>
-          <li data-en>What patterns (script-only, lexical, or mixed) do the differences take?</li>
-          <li data-zh>這些差異屬於哪種模式（僅繁簡之別、用詞不同，還是混合）？</li>
-        </ul>
+      <h2>4 · Questions</h2>
+      <ol>
+        <li>How are Chinese TCM terms officially rendered into English across different domains (herbs, theory, diagnosis, patterns and disorders, meridians and acupuncture, treatments)?</li>
+        <li>Where do Latin pharmacopoeial names concentrate, and where do standardized English equivalents dominate?</li>
+        <li>Can an interactive corpus explorer make these renderings and their meanings transparent to the public?</li>
+      </ol>
 
-        <h2 data-en>5 · Method</h2>
-        <h2 data-zh>5 · 方法</h2>
-        <p data-en>
-          I compiled 542 common medical terms (well above the 500 minimum), each with
-          English, Traditional Chinese (Hong Kong), Traditional Chinese (Taiwan) and
-          Simplified Chinese (Mainland). Each term is coded with a <em>category</em>
-          (7 values), a <em>body_system</em> (14 values) and a computed
-          <em>region_agreement</em> field that classifies whether the three Chinese forms
-          are identical, differ only by script, or use different words.
-        </p>
-        <p data-zh>
-          我編製了 542 個常用醫學術語（遠高於 500 個的最低要求），每個詞條均有英文、繁體中文（香港）、繁體中文（台灣）及簡體中文（內地）。每個詞條編碼了「類別」（7 個值）、「身體系統」（14 個值），以及一個計算得來的「地區一致性」欄位，用以分類三個中文形式是完全相同、僅繁簡有別，還是用詞不同。
-        </p>
-        <p data-en>
-          The Simplified column is generated deterministically from Traditional via OpenCC
-          (t2s); documented lexical overrides are stored explicitly. All entries are marked
-          <code>human_checked = no</code> because I have not yet completed my manual
-          spot-check. My next step is to verify a random sample of at least 50 entries
-          against NAER and regional sources and record any corrections.
-        </p>
-        <p data-zh>
-          簡體一欄由繁體經 OpenCC（t2s）以確定性方式轉換得來；已記錄的用詞差異會明確儲存為覆寫值。所有詞條均標示為 <code>human_checked = no</code>，因為我尚未完成人工抽核。下一步是隨機抽取至少 50 個詞條，對照樂詞網及各地來源核實，並記錄所有修正。
-        </p>
+      <h2>5 · Method</h2>
+      <p>I assembled the corpus from the two official PDFs using extraction scripts (see <code>tools/extract_who.py</code> and <code>tools/extract_herbs.py</code>). The WHO document is a ruled table; each term was reconstructed by assigning each PDF word to its column and grouping by the sequential term number. The Hong Kong list was parsed from its "S/N 中文名稱 (Latin name)" rows.</p>
+      <p>All 524 herbs from the ordinance list were included in full. From the WHO document's 3,380 terms, I drew a <strong>stratified random sample of 280 terms</strong> across the 24 sections using a fixed seed (2026) and per-category quotas, so that no single domain (the WHO has more than 800 disorder terms) overwhelmed the corpus. Rows missing either the English or Chinese term were excluded; these are recorded in <code>data.json</code> under <code>meta.sampling</code>.</p>
+      <p>Each entry records <code>source_text</code>, <code>target_text</code>, <code>source</code>, <code>category</code> and <code>human_checked</code>, plus optional metadata (pinyin, subcategory, key term, translation type, notes, synonyms). The six categories are defined in the <a href="codebook.html">codebook</a>.</p>
+      <p><strong>Quality check status:</strong> all entries are currently <code>human_checked = no</code>. Before submission I must verify a random sample of at least 50 entries against the original sources, correct any errors, and report the error count.</p>
 
-        <h2 data-en>6 · Analysis</h2>
-        <h2 data-zh>6 · 分析</h2>
-        <p data-en>
-          The Explorer page contains five linked visualizations. The <em>Entries by
-          category</em> bar chart shows that diseases and anatomy dominate the glossary.
-          The <em>Body system → category</em> treemap shows how those categories
-          spread across systems. The <em>Regional agreement</em> heatmap and the
-          <em>category → agreement</em> Sankey diagram answer the core question: most
-          terms are identical across regions, but a substantial minority vary, especially in
-          diagnostics and public-health terminology. The <em>interactive data grid</em>
-          lets me audit every cell behind those charts.
-        </p>
-        <p data-zh>
-          探索頁包含五個互相連結的可視化。「各類別詞條數」長條圖顯示疾病與解剖佔據詞彙表的大部分。「身體系統 → 類別」樹狀圖顯示這些類別如何分佈於各系統。「地區一致性」熱力圖與「類別 → 一致性」桑基圖回答了核心問題：大部分術語在三地一致，但有相當少數存在差異，尤其在診斷與公共衛生術語。「互動數據表」讓我核對每個圖表背後的每一格數據。
-        </p>
-        <p data-en>
-          In the current draft, 384 of 542 terms (about 71%) use the same word in all three
-          regions (Simplified is only a script conversion), while 158 show a lexical
-          difference somewhere. The clearest finding is that everyday anatomical and
-          physiological terms are stable, whereas newer diagnostic imaging terms and
-          administrative terms are where the regions diverge most.
-        </p>
-        <p data-zh>
-          在目前的初稿中，542 個詞條裏有 384 個（約 71%）在三地使用同一詞語（簡體只是書寫轉換），另有 158 個在某地區存在用詞差異。最明顯的發現是：日常的解剖與生理術語相當穩定，而較新的影像診斷術語和行政術語是三地差異最大的地方。
-        </p>
+      <h2>6 · Analysis — what the data shows</h2>
+      <p>The corpus has 804 entries: 524 herbs (65%) and 280 WHO terms (35%). The <em>treemap</em> shows that herbs dominate, with the WHO terms spread across fundamentals, diagnosis, patterns and disorders, meridians and acupuncture, and treatments.</p>
+      <p>The <em>Sankey diagram</em> shows a clean split by source: every herb comes from the Hong Kong ordinance, and every concept, disorder and therapy term comes from the WHO standard. The <em>heatmap</em> makes the translation pattern visible in one glance: <strong>Latin pharmacopoeial names are entirely confined to the herbs category</strong>, while standardized English equivalents cover all other domains.</p>
+      <p>The <em>network graph</em> reveals which Chinese characters co-occur inside the standardized terms. Characters such as 心 (heart), 肝 (liver), 氣 (qi), 血 (blood), 陰 (yin) and 陽 (yang) form dense clusters, showing that the official English terminology is organised around a small set of core concepts. The <em>KWIC viewer</em> lets a visitor see any keyword in its surrounding term and definition.</p>
+      <p>Together these answer the research question: <strong>official TCM terminology is translated by domain</strong> — materia medica uses a foreignizing Latin nomenclature that is standardized but opaque to lay readers, while theory and clinical terms use domesticated, descriptive English with retained pinyin for untranslatable core concepts.</p>
 
-        <h2 data-en>7 · Conclusion</h2>
-        <h2 data-zh>7 · 結論</h2>
-        <p data-en>
-          A four-column glossary with a computed agreement variable turns an anecdotal
-          impression (“the three regions differ”) into a checkable distribution, and points
-          learners to exactly the terms they must handle carefully. The site gives
-          interpreters and medical students a searchable, filterable reference plus a
-          reproducible method for auditing regional variation.
-        </p>
-        <p data-zh>
-          四欄式的詞彙表加上一個計算得來的一致性變量，能把「三地有差異」這種印象式說法變成可以核對的分佈，並準確指出學習者必須小心處理的詞條。這個網站為傳譯員和醫學生提供了一個可搜尋、可篩選的參考工具，以及一套可重現的地區差異審核方法。
-        </p>
+      <h2>7 · Conclusion</h2>
+      <p>The project achieved its aim: an 804-entry, fully searchable bilingual corpus with six linked, interactive visualizations, a codebook and a bilingual interface, built entirely from traceable official sources. The main finding is that the two official translation systems are complementary but unequally accessible — a fact the site surfaces rather than hides, by labelling each entry's rendering type and linking every term back to its source.</p>
 
-        <h2 data-en>8 · Reflection</h2>
-        <h2 data-zh>8 · 反思</h2>
-        <p data-en>
-          The hardest part was classification: deciding a category for a term that fits two
-          categories, and deciding when a regional difference is a real lexical difference
-          rather than a script conversion. I learned that an AI agent can generate and
-          convert a large glossary quickly, but it cannot be trusted for the subtle
-          judgement of which region uses which word — that still needs a human and a
-          traceable source. If I did this again I would pull the Taiwan column directly from
-          NAER first, then treat Hong Kong and Mainland columns as hypotheses to verify.
-        </p>
-        <p data-zh>
-          最困難的是分類：決定一個同時符合兩個類別的詞條屬於哪一類，以及判斷地區差異究竟是真正的用詞差異，還是僅為繁簡轉換。我學到 AI 代理能快速生成並轉換大量詞彙，卻不能信任它判斷「哪個地區用哪個詞」——這仍然需要人和可追溯的來源。若再做一次，我會先直接從樂詞網擷取台灣欄，再把香港和內地欄當作有待核實的假設。
-        </p>
-      </article>
-    </main>
+      <h2>8 · Reflection</h2>
+      <p><strong>What I learned.</strong> Standardization is a form of translation with its own norms: a "correct" official English term can still be meaningless to the very public it is meant to help. Directing an AI to build this forced me to think about sampling fairness, column-level PDF extraction, and how to make charts that are honest.</p>
+      <p><strong>What was difficult.</strong> The WHO PDF's table wraps cells across lines and repeats its header on every page, which made extraction error-prone; I had to filter the repeated header and the page numbers out of the data. Keeping the bilingual interface consistent was also demanding.</p>
+      <p><strong>What I would do differently.</strong> I would add a pinyin field for the herbs from a second official source, verify more than the required 50 entries, and add a third domain (for example, a sentence-level corpus of TCM patient information) to compare term-level and text-level translation.</p>
+      <p><strong>What AI could and could not do.</strong> The AI was excellent at mechanical work — extracting and structuring hundreds of rows, writing the visualization code, and drafting bilingual text. It could not, on its own, guarantee accuracy: every claim still has to be checked against the sources, and the final verification of entries is mine to do.</p>
+    </section>
 
-    <footer class="footer shell">
-      <p data-en>MedTerm Atlas — educational corpus-explorer prototype.</p>
-      <p data-zh>華語醫學術語地圖 — 教學型語料探索器原型。</p>
-    </footer>
-  </body>
+    <section class="lang-zh">
+      <h2>1 · 緣起——為何選此題目</h2>
+      <p>中醫早已不再限於中國。愈來愈多英語人士嘗試針灸、中藥與推拿，愈來愈多中醫師在海外開設診所，病人經常遇到讀不懂的中文詞語。一張寫着「當歸」的處方，或「肝鬱氣滯」的診斷，並不能讓英語病人明白其意。</p>
+      <p>我選此題，是因為需求具體且在增長：中醫的官方翻譯雖然存在，卻散見於技術文件，並非為公眾而寫。一個可搜尋的雙語語料庫，把每個中文字詞與其官方英文譯法及淺白定義連繫起來，正是公眾真正需要的資源。</p>
+
+      <h2>2 · 背景——由何而來</h2>
+      <p>本項目以兩個官方來源為基石。其一是世界衛生組織《中醫藥國際標準術語》（WHO IST，2022），為三千多個概念、證候、疾病與療法提供標準化英文、中文、拼音及定義。其二是香港中醫藥管理委員會《中醫藥條例》附表植物類中藥材名單，以中文名及官方英文（拉丁）名列出藥材。</p>
+      <p>兩者體現兩種截然不同的翻譯策略：世衛把概念譯成描述性英文（如 yin and yang wax and wane），而香港條例以拉丁藥典名標示藥材（如 Radix Angelicae Sinensis）。這種對比本身就是值得記錄的翻譯現象。</p>
+
+      <h2>3 · 缺口——現況有何不足</h2>
+      <p>兩個來源都不是為一般讀者而設。藥材名單的「英文名」其實是拉丁藥典名，表達植物部位與物種，卻不傳達日常意義；世衛術語偏技術性，並保留大量拼音借詞（qi、yin、yang、zang-fu）。現時沒有一個公開平台，讓病人或學生搜尋中文字詞、查看官方英文、閱讀定義，並比較不同領域的譯法。本網站正是為填補此缺口而設。</p>
+
+      <h2>4 · 研究問題</h2>
+      <ol>
+        <li>中文中醫術語在不同領域（中藥、理論、診斷、證候與疾病、經絡與針灸、治療）如何被官方譯成英文？</li>
+        <li>拉丁藥典名集中於何處？標準化英文對應詞又在何處佔主導？</li>
+        <li>互動語料探索器能否讓這些譯法及其意義對公眾一目了然？</li>
+      </ol>
+
+      <h2>5 · 方法</h2>
+      <p>我以抽取腳本（見 <code>tools/extract_who.py</code> 與 <code>tools/extract_herbs.py</code>）從兩份官方 PDF 建立語料。世衛文件是帶框線的表格，我按每字的欄位坐標分欄，並以連續術語編號分組重建每條；香港名單則按「編號 中文名稱（拉丁名）」的格式解析。</p>
+      <p>條例名單的 524 種藥材全數收錄。世衛文件共 3,380 條術語，我以固定隨機種子（2026）及每類配額，在 24 個小節中作<strong>分層隨機抽樣，抽取 280 條</strong>，避免單一領域（世衛僅疾病類便超過 800 條）蓋過整體。缺少英文或中文的列均被剔除，詳情記錄於 <code>data.json</code> 的 <code>meta.sampling</code>。</p>
+      <p>每條記錄 <code>source_text</code>、<code>target_text</code>、<code>source</code>、<code>category</code> 與 <code>human_checked</code>，以及可選欄位（拼音、子類、關鍵詞、呈現方式、備註、同義詞）。六個類別定義見<a href="codebook.html">編碼手冊</a>。</p>
+      <p><strong>核對狀況：</strong>目前所有條目皆為 <code>human_checked = no</code>。提交前我必須隨機抽樣核對至少 50 條，修正錯誤並報告錯誤數目。</p>
+
+      <h2>6 · 分析——數據所見</h2>
+      <p>語料共 804 條：524 條中藥（65%）與 280 條世衛術語（35%）。<em>矩形樹狀圖</em>顯示中藥佔主導，世衛術語則分佈於基礎理論、診斷、證候與疾病、經絡與針灸、治療各類。</p>
+      <p><em>桑基圖</em>展示按來源的清晰劃分：每種藥材來自香港條例，每個概念、疾病與療法術語來自世衛標準。<em>熱力圖</em>一眼呈現翻譯規律：<strong>拉丁藥典名完全集中於中藥類</strong>，標準化英文對應詞則涵蓋其餘所有領域。</p>
+      <p><em>網絡圖</em>揭示標準化術語中共同出現的中文字。心、肝、氣、血、陰、陽等字形成密集群組，顯示官方英文術語圍繞一小撮核心概念組織。<em>KWIC 語境檢視器</em>讓訪客查看任何關鍵字在其術語與定義中的語境。</p>
+      <p>綜合而言，答案清晰：<strong>官方中醫術語是按領域翻譯的</strong>——本草採用異化的拉丁命名，標準化卻對一般讀者晦澀；理論與臨床術語則採用歸化的描述性英文，並為不可譯的核心概念保留拼音。</p>
+
+      <h2>7 · 結論</h2>
+      <p>項目達到目標：一個 804 條、完全可搜尋的雙語語料庫，配以六個互相連動的互動圖表、編碼手冊及雙語介面，全部源自可追溯的官方來源。主要發現是兩套官方翻譯系統互補卻易讀性不一——本網站藉着標示每條的呈現方式，並把每個詞語連回其來源，如實呈現而非掩飾此一差距。</p>
+
+      <h2>8 · 反思</h2>
+      <p><strong>我學到甚麼。</strong>標準化本身就是一種翻譯，自有其規範：一個「正確」的官方英文詞，對它本應服務的公眾仍可能毫無意義。指揮 AI 完成此項目，迫使我思考抽樣是否公允、PDF 欄位抽取、以及如何作出誠實的圖表。</p>
+      <p><strong>困難之處。</strong>世衛 PDF 的表格跨行換行、每頁重複表頭，令抽取極易出錯；我必須把重複表頭與頁碼從數據中濾除。維持雙語介面一致亦頗費工夫。</p>
+      <p><strong>若有下次。</strong>我會從第二個官方來源為藥材補上拼音、核對多於規定的 50 條，並加入第三個領域（例如中醫病人須知的句子級語料），以比較詞級與文本級翻譯。</p>
+      <p><strong>AI 能與不能。</strong>AI 擅長機械工作——抽取並整理數百行、撰寫圖表程式碼、起草雙語文本；但它不能自行保證準確：每項宣稱都須與來源核對，而條目的最終核對必須由我完成。</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="lang-en">Report text is my own account of the project; data provenance is recorded in data.json and corpus.csv.</p>
+      <p class="lang-zh">本報告為本人對項目的陳述；數據來源記錄於 data.json 與 corpus.csv。</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
 </html>
