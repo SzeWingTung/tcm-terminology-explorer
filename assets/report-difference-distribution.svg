@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" role="img">
+  <title>Difference level distribution</title>
+  <rect width="920" height="520" rx="18" fill="#f8f8f5"/>
+  <text x="54" y="58" font-family="Helvetica Neue, Arial, sans-serif" font-size="26" font-weight="700" fill="#20201e">Difference levels</text>
+  <text x="54" y="86" font-family="Helvetica Neue, Arial, sans-serif" font-size="16" fill="#666660">27.2% exact wording · 87.9% strategy agreement</text>
+  <g font-family="Helvetica Neue, Arial, sans-serif" font-size="16" fill="#20201e">
+    <text x="54" y="150">Identical</text>
+    <text x="54" y="236">Trivial</text>
+    <text x="54" y="322">Lexical</text>
+    <text x="54" y="408">Strategic</text>
+  </g>
+  <g>
+    <rect x="224" y="126" width="238" height="34" rx="4" fill="#8a8a84"/>
+    <rect x="224" y="212" width="14" height="34" rx="4" fill="#b1b1aa"/>
+    <rect x="224" y="298" width="520" height="34" rx="4" fill="#565651"/>
+    <rect x="224" y="384" width="106" height="34" rx="4" fill="#c8c8c1" stroke="#565651" stroke-width="1.5"/>
+  </g>
+  <g font-family="Helvetica Neue, Arial, sans-serif" font-size="16" fill="#20201e">
+    <text x="476" y="149">576 · 27.2%</text>
+    <text x="252" y="235">30 · 1.4%</text>
+    <text x="758" y="321">1,258 · 59.4%</text>
+    <text x="344" y="407">255 · 12.0%</text>
+  </g>
+</svg>

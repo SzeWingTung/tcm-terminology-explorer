@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 680" role="img">
+  <title>Monochrome botanical study inspired by traditional Chinese herbal medicine</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3eee3"/>
+      <stop offset=".55" stop-color="#e9e1d2"/>
+      <stop offset="1" stop-color="#ded4c1"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".42" r=".55">
+      <stop offset="0" stop-color="#fffdf7" stop-opacity=".86"/>
+      <stop offset="1" stop-color="#f1eadc" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grain" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="5" r=".7" fill="#39382f" opacity=".07"/>
+      <circle cx="19" cy="14" r=".55" fill="#39382f" opacity=".05"/>
+      <circle cx="11" cy="25" r=".45" fill="#39382f" opacity=".06"/>
+    </pattern>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+
+  <rect width="900" height="680" rx="28" fill="url(#paper)"/>
+  <ellipse cx="455" cy="322" rx="330" ry="278" fill="url(#glow)"/>
+  <rect x="18" y="18" width="864" height="644" rx="22" fill="none" stroke="#6d675b" stroke-width="1.25"/>
+  <rect x="31" y="31" width="838" height="618" rx="16" fill="none" stroke="#a99f8d" stroke-width=".75"/>
+
+  <g fill="none" stroke="#817a6c" opacity=".48">
+    <circle cx="449" cy="324" r="236" stroke-width="1.2"/>
+    <circle cx="449" cy="324" r="214" stroke-width=".65"/>
+    <circle cx="449" cy="324" r="191" stroke-dasharray="2 8" stroke-width="1"/>
+  </g>
+
+  <g opacity=".18" fill="none" stroke="#b8ad98" stroke-width="7" filter="url(#soft)">
+    <path d="M210 486C281 425 338 439 403 398C449 369 468 319 520 286C580 247 653 270 718 211"/>
+    <path d="M262 169C321 230 332 282 400 315C451 340 489 354 531 402C574 450 620 484 700 514"/>
+  </g>
+
+  <g fill="none" stroke="#4f4c43" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M245 512C286 475 308 434 337 396C357 370 385 354 408 327" stroke-width="3"/>
+    <path d="M285 452C252 442 225 456 204 478C231 488 260 477 285 452Z" fill="#a7987d" fill-opacity=".22" stroke-width="1.6"/>
+    <path d="M316 414C288 391 260 391 234 406C251 432 288 435 316 414Z" fill="#a7987d" fill-opacity=".18" stroke-width="1.6"/>
+    <path d="M343 381C331 353 338 329 361 306C383 326 385 354 367 382" fill="#a7987d" fill-opacity=".16" stroke-width="1.6"/>
+    <path d="M360 352C381 338 402 336 421 348C410 369 386 376 360 352Z" fill="#a7987d" fill-opacity=".2" stroke-width="1.6"/>
+    <path d="M394 321C414 298 438 294 464 300" stroke-width="1.4"/>
+    <path d="M420 306C421 274 440 250 471 235" stroke-width="1.4"/>
+    <path d="M479 240C491 219 514 207 537 210" stroke-width="1.2"/>
+    <path d="M488 241C488 220 498 202 518 187" stroke-width="1.2"/>
+    <path d="M499 226C520 216 540 218 556 232C541 248 519 251 499 226Z" fill="#9b8d75" fill-opacity=".2" stroke-width="1.4"/>
+    <path d="M472 238C449 218 451 197 463 176C486 189 491 212 472 238Z" fill="#9b8d75" fill-opacity=".18" stroke-width="1.4"/>
+    <path d="M476 239C470 261 452 275 429 278C430 253 449 238 476 239Z" fill="#9b8d75" fill-opacity=".16" stroke-width="1.4"/>
+  </g>
+
+  <g transform="translate(565 434)">
+    <path d="M0-126C-8-91 13-70 4-39C-2-14-19 3-16 35C-13 65 11 78 3 110C-2 128 1 146 5 162" fill="none" stroke="#444239" stroke-width="3" stroke-linecap="round"/>
+    <path d="M0-81C-37-67-53-37-49-8C-46 20-24 36-25 63C-26 91-42 110-35 135" fill="none" stroke="#555147" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M5-68C39-59 56-35 53-7C50 20 31 37 34 65C37 87 50 103 44 124" fill="none" stroke="#555147" stroke-width="2" stroke-linecap="round"/>
+    <path d="M-20 33C-47 41-62 60-67 83" fill="none" stroke="#666053" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M30 39C53 51 66 68 69 90" fill="none" stroke="#666053" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M-6-110C-24-126-24-145-10-158C8-148 13-129-6-110Z" fill="#8f826c" fill-opacity=".19" stroke="#514e44" stroke-width="1.4"/>
+    <path d="M7-103C24-117 43-115 55-101C43-84 23-84 7-103Z" fill="#8f826c" fill-opacity=".16" stroke="#514e44" stroke-width="1.4"/>
+  </g>
+
+  <g fill="none" stroke="#5c584e">
+    <path d="M167 249C216 226 254 185 283 135" stroke-width="1.3"/>
+    <path d="M204 221C185 201 179 176 187 153C210 165 219 189 204 221Z" fill="#a2947d" fill-opacity=".18" stroke-width="1.3"/>
+    <path d="M226 197C250 188 274 192 291 206C273 224 246 222 226 197Z" fill="#a2947d" fill-opacity=".15" stroke-width="1.3"/>
+    <text x="146" y="291" font-family="Helvetica Neue, Arial, sans-serif" font-size="24" letter-spacing="5" fill="#6e675b">氣</text>
+  </g>
+
+  <g fill="#4d4a42">
+    <circle cx="335" cy="317" r="3"/>
+    <circle cx="385" cy="291" r="2.5"/>
+    <circle cx="445" cy="274" r="3"/>
+    <circle cx="513" cy="284" r="2.5"/>
+    <circle cx="567" cy="309" r="3"/>
+  </g>
+  <g fill="none" stroke="#7d7464" stroke-width=".8">
+    <path d="M335 317C358 292 364 287 385 291C407 296 424 280 445 274C472 268 488 281 513 284C536 288 550 299 567 309"/>
+    <path d="M335 317C363 332 397 314 423 328C451 342 482 324 512 338C535 348 551 323 567 309"/>
+  </g>
+
+  <g fill="none" stroke="#665f52" opacity=".75">
+    <path d="M726 432C674 452 638 487 611 532" stroke-width="1.4"/>
+    <path d="M681 469C657 456 629 460 606 478C627 499 657 494 681 469Z" fill="#9b8d76" fill-opacity=".14" stroke-width="1.2"/>
+    <path d="M647 508C621 509 601 525 592 548C618 555 641 539 647 508Z" fill="#9b8d76" fill-opacity=".12" stroke-width="1.2"/>
+    <circle cx="747" cy="403" r="9" stroke-width="1.4"/>
+    <circle cx="774" cy="426" r="7" stroke-width="1.2"/>
+    <circle cx="739" cy="448" r="6" stroke-width="1.2"/>
+  </g>
+
+  <rect width="900" height="680" rx="28" fill="url(#grain)" opacity=".75"/>
+</svg>

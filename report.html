@@ -1,119 +1,221 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Learning report · TCM Terminology Translation Explorer</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="description" content="Learning report for the WHO and WFCMS traditional Chinese medicine terminology comparison site.">
+  <title>Learning Report · WHO × WFCMS</title>
+  <link rel="stylesheet" href="styles.css?v=2026-12-05.12">
 </head>
-<body data-lang="en">
-  <header class="topbar">
-    <div class="wrap">
-      <a class="brand" href="index.html">TCM 術語翻譯 · Terminology<small>中醫術語翻譯語料探索器</small></a>
-      <nav>
-        <a href="index.html" data-i18n="nav.explorer">Explorer</a>
-        <a href="report.html" class="active" data-i18n="nav.report">Learning report</a>
-        <a href="codebook.html" data-i18n="nav.codebook">Codebook</a>
-        <a href="declaration.html" data-i18n="nav.declaration">AI declaration</a>
+<body data-page="report">
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html?v=2026-12-05.12" data-i18n-aria-label="a11y.home" aria-label="TCM terminology comparison home">
+        <span class="brand-mark">WHO × WFCMS</span>
+        <span class="brand-name" data-i18n="site.name">TCM Terminology</span>
+      </a>
+      <nav class="site-nav" data-i18n-aria-label="a11y.primary" aria-label="Primary">
+        <a href="index.html?v=2026-12-05.12" data-i18n="nav.explorer">Explorer</a>
+        <a href="codebook.html?v=2026-12-05.12" data-i18n="nav.codebook">Codebook</a>
+        <a class="active" href="report.html?v=2026-12-05.12" data-i18n="nav.report">Report</a>
+        <a href="ai-use.html?v=2026-12-05.12" data-i18n="nav.aiUse">AI use</a>
       </nav>
-      <button class="lang-btn" type="button" data-lang-toggle>繁體中文</button>
+      <button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch language">繁體中文</button>
     </div>
   </header>
 
-  <main class="page wrap">
-    <h1><span class="lang-en">Learning report</span><span class="lang-zh">學習報告</span></h1>
-    <p class="lede"><span class="lang-en">The story of this project, from an unanswered question to a public corpus explorer.</span><span class="lang-zh">由一個未解答的問題，到一個公開的語料探索器——本項目的來龍去脈。</span></p>
+  <main id="main" class="shell">
+    <header class="page-header">
+      <p class="eyebrow" data-lang="en">Learning report</p>
+      <p class="eyebrow" data-lang="zh">學習報告</p>
+      <h1 data-lang="en">What changes when standards translate the same term?</h1>
+      <h1 data-lang="zh">當不同標準翻譯同一術語時，甚麼改變了？</h1>
+      <p class="lede" data-lang="en">A term-level study of translation choices in the WHO and WFCMS terminology systems.</p>
+      <p class="lede" data-lang="zh">一項以詞目為單位，研究 WHO 與 WFCMS 術語體系翻譯選擇的報告。</p>
+    </header>
 
-    <section class="lang-en">
-      <h2>1 · Origin — why this topic</h2>
-      <p>Traditional Chinese medicine (TCM) is no longer confined to China. As more English-speaking patients try acupuncture, herbal medicine and tuina, and as more Chinese practitioners open clinics overseas, patients routinely meet Chinese terms they cannot read. A prescription that says 當歸 (Radix Angelicae Sinensis) or a diagnosis written as 肝鬱氣滯 does not tell an English-speaking patient what it means.</p>
-      <p>I chose this topic because the need is concrete and growing: official translations of TCM exist, but they are scattered across technical documents and are not written for the public. A searchable, bilingual corpus that connects each Chinese term with its official English rendering and a plain-language definition seemed like a genuinely useful public resource.</p>
+    <div class="prose">
+      <div data-lang="en">
+        <section>
+          <h2>Origin</h2>
+          <p>Traditional Chinese medicine terminology is already available in English, but a reader who searches for a Chinese term usually finds one institutional answer at a time. I chose WHO and WFCMS because their side-by-side renderings turn translation into something visible: a choice made about the same headword, rather than a definition to be memorised.</p>
+        </section>
+        <section>
+          <h2>Background</h2>
+          <p>The WHO International Standard Terminologies on Traditional Chinese Medicine publishes English renderings in an international standard, while the World Federation of Chinese Medicine Societies nomenclature reflects a standard developed by the profession's international body. Comparative studies describe overlapping tendencies but different orientations: WHO has moved toward more semantic translation in places, while WFCMS retains a stronger institutional preference for some calqued and borrowed forms.</p>
+        </section>
+        <section>
+          <h2>Gap</h2>
+          <p>Existing papers document differences and existing glossaries provide answers, but neither makes the choices comparable across a large set of terms. This project connects the same Chinese headword to both standards, records a strategy for each rendering, and exposes the result through one shared filter. A glossary answers “What is the translation?”; this site can also answer “How often, and where, did the two standards choose differently?”</p>
+        </section>
+        <section>
+          <h2>Questions</h2>
+          <p>The project asks three questions: (1) how often do WHO and WFCMS diverge in strategy rather than only in wording; (2) in which terms do those strategic divergences concentrate; and (3) does either standard consistently prefer one strategy across the comparison corpus?</p>
+        </section>
+        <section>
+          <h2>Method</h2>
+          <p>Three source datasets contribute to a comparison between two standards. I used WHO renderings from the 2022 and 2007 editions and WFCMS renderings from the Liang et al. dataset; the edition rule prefers an exact 2022 match and falls back to 2007 only when 2022 is silent. From the 6,078-row master I excluded 3,467 no-match rows, 223 multiple-candidate rows, and 264 compound-only rows, then removed five duplicate headwords to produce 2,119 comparison rows.</p>
+          <p>I drew 60 IDs at random from the 6,078-row master using seed 2026. Of those, 54 survived the matching and exclusion stage and appear in the final 2,119-row dataset; five of the sampled IDs had been excluded because they had no WHO match or multiple candidates. I verified all 54 against the source and found 0 errors.</p>
+          <p>Difference levels were defined operationally: identical and trivial after normalisation of case, number, articles, and slash/word order; lexical where strategy agreed but wording differed; strategic where the two renderings received different category codes. Boundary cases were flagged separately and each was logged with the reason for the decision. I also calibrated a 25-row sample by hand, tested the three-category rules, and recorded the resulting revisions in the <a href="codebook.html?v=2026-12-05.12">codebook</a>.</p>
+        </section>
+        <section>
+          <h2>Analysis</h2>
+          <p>Across 2,119 rows, the standards agree on strategy in 88% of cases and agree on exact wording in 27%; strategic divergence appears in 12%. Calque dominates both standards, at 62.7% for WHO and 62.6% for WFCMS. Pinyin/Borrowing accounts for 18.4% of WHO renderings and 16.5% of WFCMS renderings; Domesticating accounts for 18.8% and 20.8%, respectively. The four visualizations answer different analytical questions rather than repeating the same totals.</p>
+          <div class="report-figures">
+            <figure class="report-figure">
+              <img src="assets/report-strategy-distribution.svg" alt="Grouped bars comparing WHO and WFCMS counts for Pinyin/Borrowing, Calque, and Domesticating.">
+              <figcaption>Strategy counts across the 2,119-row comparison corpus.</figcaption>
+            </figure>
+            <figure class="report-figure">
+              <img src="assets/report-difference-distribution.svg" alt="Bar chart showing 576 identical, 30 trivial, 1,258 lexical, and 255 strategic rows.">
+              <figcaption>Difference levels after normalisation and strategy coding.</figcaption>
+            </figure>
+          </div>
+          <div class="visualization-analyses">
+            <article class="analysis-item">
+              <h3><a href="index.html?v=2026-12-05.12#sankey-viz">1 · Sankey diagram: routing by strategy</a></h3>
+              <p>The Sankey view follows each shown headword from its term node through a strategy node to WHO or WFCMS. Its value is relational: a reader can trace how one term enters two standards and see where the routes converge or split. The large central Calque nodes explain why strategy agreement is high even when the English wording differs. The WFCMS branch uses the interface's accent colour so the institutional difference remains visible without turning every term into a separately coloured category.</p>
+            </article>
+            <article class="analysis-item">
+              <h3><a href="index.html?v=2026-12-05.12#heatmap-viz">2 · Heatmap: distribution by standard</a></h3>
+              <p>The heatmap converts the corpus into a three-by-two comparison of strategies and standards. It shows that Calque is the largest category in both systems, while WFCMS has more Domesticating renderings and fewer Pinyin/Borrowing renderings than WHO. The strategic-only switch narrows the comparison to the 255 rows where the two category codes differ, making the concentration of disagreement easier to inspect than the full 2,119-row distribution.</p>
+            </article>
+            <article class="analysis-item">
+              <h3><a href="index.html?v=2026-12-05.12#network-viz">3 · Term network: lexical families</a></h3>
+              <p>The network takes a different unit of analysis: Chinese headwords rather than standards. Nodes are connected when their headwords share at least one Chinese character, so recurring components such as 氣, 虛, 證 and 熱 form visible lexical families. This does not prove that two translations mean the same thing; it exposes the morphological vocabulary through which the terminology is organised. Dragging, zooming, filtering and selecting a node all preserve the shared view state. I added this fourth view with the prompt “Add one more visualization: an interactive network graph to visualize the connections between terms; this visualization should also be connected with the previous three visualizations.”</p>
+            </article>
+            <article class="analysis-item">
+              <h3><a href="index.html?v=2026-12-05.12#grid-viz">4 · Interactive grid: evidence at term level</a></h3>
+              <p>The grid returns to the individual row, where both renderings, both strategy codes, the difference level, review status and WHO edition can be read together. It makes classification auditable rather than only visual: a strategic row can be inspected, searched, sorted and exported with its exact source renderings. This is where the distributional claims can be checked against the evidence that produced them.</p>
+            </article>
+          </div>
+          <p>The two standards overlap on less than half of the WFCMS headwords; the remainder are mostly materia medica and acupuncture points absent from WHO 2022. The comparison therefore reflects theory and diagnostic terminology, not the full WFCMS standard.</p>
+        </section>
+        <section>
+          <h2>Conclusion</h2>
+          <p>The standards disagree much more about words than about method. Identical, trivial, and lexical differences account for most of the corpus, and the two systems allocate renderings to the three strategies in broadly similar proportions. The 12% strategic divergence is real and analytically useful, but it is term-specific rather than evidence of a wholly different translation system; the site's shared filters let a reader examine those cases instead of inferring them from a headline ratio.</p>
+        </section>
+        <section id="reflection">
+          <h2>Reflection</h2>
+          <h3>What I learned</h3>
+          <p>I came into this project thinking of a glossary as a single answer to a single question — what is the English for this term? I finished it understanding that a glossary is a record of a decision, and that two authorities can make different decisions about the same term without either being wrong. That shift is what turned a lookup tool into an analysis: once I saw 三焦 as <em>sanjiao</em> in one standard and <em>triple energizer</em> in the other, the interesting question was no longer “which is correct” but “what kind of translation is each, and why does the choice cluster where it does.”</p>
+          <p>The data confirmed something I had not expected. In 2,119 terms shared by WHO and WFCMS, the two standards agree on translation strategy 88% of the time, but agree on exact wording only 27% of the time. Calque dominates both — roughly 63% of renderings in each standard. This is a more interesting finding than “WHO domesticates, WFCMS foreignizes,” which is what I expected to write at the start and what the data did not support. Learning to follow the numbers rather than the hypothesis was the most valuable part of the project.</p>
 
-      <h2>2 · Background — what led me here</h2>
-      <p>Two official sources anchor this project. The first is the <em>WHO International Standard Terminologies on Traditional Chinese Medicine</em> (WHO IST, 2022), which gives standardized English terms, Chinese terms, pinyin and definitions for over 3,000 concepts, patterns, disorders and therapies. The second is the <em>List of plant-based Chinese herbal medicines specified in the Schedules of the Chinese Medicine Ordinance</em> (Cap. 549), published by the Chinese Medicine Council of Hong Kong, which lists herbs by their Chinese name and an official English/Latin name.</p>
-      <p>These two sources embody two very different translation strategies. The WHO translates concepts into descriptive English (yin and yang wax and wane; liver qi stagnation), while the Hong Kong ordinance renders herbs in Latin pharmacopoeial nomenclature (Radix Angelicae Sinensis). That contrast is itself a translation phenomenon worth documenting.</p>
+          <h3>What was difficult</h3>
+          <p>Three things, in order of difficulty.</p>
+          <p><strong>Matching the two standards.</strong> 6,078 WFCMS headwords produced only 2,119 clean matches. About 3,467 had no WHO counterpart at all, mostly herbs, formulas, and acupuncture points, because WHO 2022 is a terminology standard for theory and diagnostics, not a pharmacopoeia. A further 487 were excluded because they matched multiple WHO entries or only appeared inside longer compounds. Deciding to exclude rather than force a match was the correct call but a slow one to accept, because it shrank the corpus by two-thirds.</p>
+          <p><strong>Merging the WHO editions.</strong> I treated WHO as one combined standard, preferring 2022 where a term appears there and falling back to 2007 where it does not, because the 2022 edition covers fewer terms. This is defensible, but it creates a hidden heterogeneity: some WHO renderings reflect WHO's current position and some reflect its last published position before the term was dropped. Terms like 太陰, 厥陰, 陽明 and 太陽 are absent from my 2022 source, so their WHO renderings are necessarily 2007 renderings. I flagged which edition supplied each rendering, but the merge means I cannot fully separate “WHO 2022's view” from “WHO's most recent view.”</p>
+          <p><strong>The category boundaries.</strong> Calque versus Domesticating was the hardest line to draw. <em>Triple energizer</em> contains <em>energizer</em>, an English word, but the compound was built for the concept rather than borrowed — so Calque. <em>Meridian</em> for 經絡 borrows a general English word, not a medical one — so Domesticating, but only after I revised the definition from “existing biomedical term” to “existing target-language term.” Five entries remained genuinely ambiguous after the codebook was stabilised, and I resolved them individually and logged the reasoning. That the rules could not resolve every case is not a failure of the codebook; it is what a codebook is for — to make the unresolved cases visible and auditable rather than silent.</p>
 
-      <h2>3 · Gap — what is missing</h2>
-      <p>Neither source is built for a lay reader. The herb list's "English" names are Latin pharmaceutical names that convey the plant part and species but not its everyday meaning; the WHO terminology is technical and keeps many pinyin loanwords (qi, yin, yang, zang-fu). There is no single public place where a patient or student can search a Chinese term, see its official English rendering, read a definition, and compare how different domains are translated. This site tries to fill that gap.</p>
+          <h3>What I would do differently</h3>
+          <p>Three changes, in order of importance.</p>
+          <p><strong>Fix the category scheme before collecting data, not after.</strong> I revised the codebook twice, merging Transliteration and Hybrid into one category because embedded pinyin was being coded inconsistently, and broadening the Domesticating definition. Each revision meant re-examining a sample. The brief advises testing categories on 20–30 entries first; I did, but I did it after the initial coding pass rather than before, which cost time I did not have.</p>
+          <p><strong>Keep the CSV as the single source of truth and edit it manually.</strong> Midway through, I asked the AI to add a note to one row. It re-coded all 2,124 rows instead, producing a distribution that differed from the validated run by 24 category assignments. I noticed because the row count changed. I reverted to the previously validated file and made the edit by hand. That incident taught me something important: the AI is reliable for generating a file from a fixed input, and unreliable for editing an existing one, because it does not distinguish “change this cell” from “redo this task.” Every data edit after that point was manual.</p>
+          <p><strong>Save a versioned copy after every accepted change.</strong> I kept the master, the comparison corpus, and the cleaned corpus as separate files. This is the only reason the recode incident was recoverable. If I had overwritten the file each time, I would have lost the validated dataset.</p>
 
-      <h2>4 · Questions</h2>
-      <ol>
-        <li>How are Chinese TCM terms officially rendered into English across different domains (herbs, theory, diagnosis, patterns and disorders, meridians and acupuncture, treatments)?</li>
-        <li>Where do Latin pharmacopoeial names concentrate, and where do standardized English equivalents dominate?</li>
-        <li>Can an interactive corpus explorer make these renderings and their meanings transparent to the public?</li>
-      </ol>
+          <h3>What AI could and could not do for me</h3>
+          <p><strong>What it could do.</strong> The AI matched thousands of headwords across three source files faster than I could have done manually, and it applied the category rules to 2,119 rows in one pass with a distribution that was internally consistent. It scaffolded the website — the Sankey, heatmap, data grid, filter linking, URL state, and language switch — from the CSV and a written brief. It drafted the codebook from my notes, which I then rewrote in my own words. In each of these cases the AI did the mechanical work and I did the judgement.</p>
+          <p><strong>What it could not do.</strong> It could not make boundary decisions consistently: <em>Yin needling</em> was coded Hybrid in one run and Pinyin/Borrowing in another, which prompted me to merge those categories rather than tighten the rule. It could not stay within the scope of a single-cell edit. It could not reliably deliver a finished website file: it once reported the site as “functioning in-browser” while producing no file I could open or deploy. It could not judge the copyright boundary around WFCMS. I decided that citing term-and-rendering pairs with clear attribution was within the coursework brief's allowance, and I documented that decision rather than reproducing the full standard.</p>
+          <p>The pattern across all three: the AI was strongest where the task could be specified mechanically and the output verified by counting, and weakest where the task required judgement under ambiguity or staying inside a stated boundary. The codebook, the manual 54-entry check, and the versioned files were what caught the failures.</p>
+        </section>
+      </div>
 
-      <h2>5 · Method</h2>
-      <p>I assembled the corpus from the two official PDFs using extraction scripts (see <code>tools/extract_who.py</code> and <code>tools/extract_herbs.py</code>). The WHO document is a ruled table; each term was reconstructed by assigning each PDF word to its column and grouping by the sequential term number. The Hong Kong list was parsed from its "S/N 中文名稱 (Latin name)" rows.</p>
-      <p>All 524 herbs from the ordinance list were included in full. From the WHO document's 3,380 terms, I drew a <strong>stratified random sample of 280 terms</strong> across the 24 sections using a fixed seed (2026) and per-category quotas, so that no single domain (the WHO has more than 800 disorder terms) overwhelmed the corpus. Rows missing either the English or Chinese term were excluded; these are recorded in <code>data.json</code> under <code>meta.sampling</code>.</p>
-      <p>Each entry records <code>source_text</code>, <code>target_text</code>, <code>source</code>, <code>category</code> and <code>human_checked</code>, plus optional metadata (pinyin, subcategory, key term, translation type, notes, synonyms). The six categories are defined in the <a href="codebook.html">codebook</a>.</p>
-      <p><strong>Quality check status:</strong> all entries are currently <code>human_checked = no</code>. Before submission I must verify a random sample of at least 50 entries against the original sources, correct any errors, and report the error count.</p>
+      <div data-lang="zh">
+        <section>
+          <h2>緣起</h2>
+          <p>中醫術語雖然已有英文版本，但讀者搜尋一個中文詞時，通常只會找到某一機構的一套答案。我選擇 WHO 與 WFCMS，是因為把兩者並列後，翻譯選擇會變得可見：同一個詞目由不同機構如何處理，而不只是要背誦一個定義。</p>
+        </section>
+        <section>
+          <h2>背景</h2>
+          <p>世界衛生組織《中醫藥國際標準術語》以國際標準發布英文譯法；世界中醫藥學會聯合會的術語體系則反映由專業界國際組織制定的標準。比較研究指出兩者有重疊傾向，但取向不同：WHO 部分術語轉向較多語義翻譯，WFCMS 則對部分仿譯及借用形式保留較強的機構偏好。</p>
+        </section>
+        <section>
+          <h2>研究缺口</h2>
+          <p>既有論文記錄了差異，既有詞彙表也提供答案，但兩者都沒有讓大量術語的翻譯選擇可直接比較。本項目以同一中文詞目連接兩套標準，為每個譯法記錄策略，再以同一個篩選狀態呈現結果。詞彙表回答「譯文是甚麼」；本網站亦可回答「兩套標準在何時、何處作出了不同選擇」。</p>
+        </section>
+        <section>
+          <h2>研究問題</h2>
+          <p>項目提出三個問題：（1）WHO 與 WFCMS 在策略上、而非只在措辭上的分歧有多頻繁；（2）策略分歧集中在哪些詞目；（3）比較語料中，任一標準是否一致偏好某一策略。</p>
+        </section>
+        <section>
+          <h2>方法</h2>
+          <p>三個來源資料集共同支持一項涵蓋兩套標準的比較。WHO 譯法取自 2022 與 2007 版本，WFCMS 譯法取自 Liang 等人的資料集；版本規則優先採用 2022 的精確匹配，只在 2022 沒有對應時回退至 2007。由 6,078 行主檔中，我排除 3,467 行無匹配、223 行多重候選及 264 行僅見於複合詞的記錄，再移除五個重複詞目，得到 2,119 行比較語料。</p>
+          <p>我以種子 2026，從 6,078 行主檔隨機抽取 60 個編號。其中 54 個通過配對與排除階段，出現在最終 2,119 行資料集；另外五個抽樣編號因沒有 WHO 對應或出現多重候選而被排除。我按來源核實全部 54 行，結果為 0 個錯誤。</p>
+          <p>差異程度按操作規則界定：經大小寫、單複數、冠詞及斜線／詞序正規化後仍相同者為 identical，只有細微形式差異者為 trivial；策略相同但措辭不同者為 lexical；兩個譯法獲不同類別碼者為 strategic。邊界個案另行標記，並逐項記錄決定理由。我亦人工校準 25 行樣本、檢驗三類規則，並把修訂記入<a href="codebook.html?v=2026-12-05.12">編碼手冊</a>。</p>
+        </section>
+        <section>
+          <h2>分析</h2>
+          <p>2,119 行中，兩套標準在 88% 的情況下策略一致，27% 的措辭完全相同，12% 出現策略分歧。仿譯在兩套標準中均佔主導，WHO 為 62.7%，WFCMS 為 62.6%。拼音／借用佔 WHO 譯法 18.4%、WFCMS 譯法 16.5%；歸化則分別佔 18.8% 與 20.8%。四個視覺化回答不同的分析問題，而不是重複同一組總數。</p>
+          <div class="report-figures">
+            <figure class="report-figure">
+              <img src="assets/report-strategy-distribution-zh.svg" alt="比較 WHO 與 WFCMS 在拼音／借用、仿譯及歸化三個類別的長條圖。">
+              <figcaption>2,119 行比較語料中的策略計數。</figcaption>
+            </figure>
+            <figure class="report-figure">
+              <img src="assets/report-difference-distribution-zh.svg" alt="顯示相同 576 行、細微 30 行、詞彙 1,258 行及策略 255 行的長條圖。">
+              <figcaption>正規化及策略編碼後的差異程度。</figcaption>
+            </figure>
+          </div>
+          <div class="visualization-analyses">
+            <article class="analysis-item">
+              <h3><a href="index.html?v=2026-12-05.12#sankey-viz">1 · 桑基圖：策略流向</a></h3>
+              <p>桑基圖把每個顯示中的詞目由詞目節點，經策略節點，連到 WHO 或 WFCMS。它的價值在於關係：讀者可追蹤同一詞目如何進入兩套標準，並看出路徑在何處匯合或分開。中央的大型仿譯節點說明，即使英文措辭不同，策略仍可能高度一致。WFCMS 分支使用介面的強調色，使機構差異保持可見，而毋須為每個術語加上不同顏色。</p>
+            </article>
+            <article class="analysis-item">
+              <h3><a href="index.html?v=2026-12-05.12#heatmap-viz">2 · 熱力圖：各標準的策略分佈</a></h3>
+              <p>熱力圖把語料整理成策略與標準的三乘二比較。它顯示仿譯在兩套系統中均是最大類別，而 WFCMS 的歸化譯法較多、拼音／借用譯法較少。開啟「只顯示策略分歧」後，視圖收窄至兩個類別碼不同的 255 行，使分歧集中的位置比在全部 2,119 行中更容易檢查。</p>
+            </article>
+            <article class="analysis-item">
+              <h3><a href="index.html?v=2026-12-05.12#network-viz">3 · 詞目網絡：詞彙家族</a></h3>
+              <p>網絡圖採用另一種分析單位：中文詞目，而非標準。兩個詞目只要共享至少一個漢字便會連接，因此 氣、虛、證、熱 等反覆出現的成分會形成可見的詞彙家族。這不證明兩個譯法意義相同，而是呈現組織術語的構詞網絡。拖動、縮放、篩選及選取節點均保留共用的檢視狀態。我按以下提示加入第四個視圖：「再加一個視覺化：用互動網絡圖呈現詞目之間的連繫；此視覺化亦須與先前三個視覺化連動。」</p>
+            </article>
+            <article class="analysis-item">
+              <h3><a href="index.html?v=2026-12-05.12#grid-viz">4 · 互動資料表：詞目層證據</a></h3>
+              <p>互動資料表回到個別行，讓兩個譯法、兩個策略碼、差異程度、核對狀態及 WHO 版本並列可讀。它使分類可供審核，而非只有視覺呈現：策略行可以搜尋、排序、檢查並連同原文譯法匯出。分佈層面的結論可在此逐行核對其證據來源。</p>
+            </article>
+          </div>
+          <p>兩套標準僅在不足一半的 WFCMS 詞目上重疊；其餘多為 WHO 2022 未收錄的藥材及腧穴。因此，本比較反映的是理論與診斷術語，而非完整的 WFCMS 標準。</p>
+        </section>
+        <section>
+          <h2>結論</h2>
+          <p>兩套標準在措辭上的差異，遠多於方法上的差異。相同、細微及詞彙差異構成語料的大部分，兩套體系把譯法分配到三種策略的比例也大致相近。12% 的策略分歧確實存在且具分析價值，但屬個別詞目的差異，而非兩套完全不同的翻譯體系；網站的共用篩選讓讀者直接查看這些個案，而不是從單一總體比例推斷。</p>
+        </section>
+        <section id="reflection-zh">
+          <h2>反思</h2>
+          <h3>我學到甚麼</h3>
+          <p>我最初把詞彙表理解為回答單一問題的單一答案：這個術語的英文是甚麼？完成後，我認為詞彙表記錄的是決定，而兩個權威可以對同一術語作出不同決定，卻不一定有任何一方出錯。這個轉變使查閱工具成為分析工具。當我看到三焦在一套標準中譯作 <em>sanjiao</em>、在另一套中譯作 <em>triple energizer</em>，最有趣的問題已不再是「哪個正確」，而是「兩者各屬哪種翻譯，選擇為何集中於某些地方」。</p>
+          <p>數據證實了我原先沒有預期的事。在 WHO 與 WFCMS 可比較的 2,119 個術語中，兩套標準有 88% 的策略一致，但只有 27% 的措辭完全相同。仿譯在兩套標準中均約佔 63%。這比原先預期的「WHO 歸化、WFCMS 異化」更有意思，也更符合數據。學習跟隨數字而非假設，是整個項目最有價值的部分。</p>
 
-      <h2>6 · Analysis — what the data shows</h2>
-      <p>The corpus has 804 entries: 524 herbs (65%) and 280 WHO terms (35%). The <em>treemap</em> shows that herbs dominate, with the WHO terms spread across fundamentals, diagnosis, patterns and disorders, meridians and acupuncture, and treatments.</p>
-      <p>The <em>Sankey diagram</em> shows a clean split by source: every herb comes from the Hong Kong ordinance, and every concept, disorder and therapy term comes from the WHO standard. The <em>heatmap</em> makes the translation pattern visible in one glance: <strong>Latin pharmacopoeial names are entirely confined to the herbs category</strong>, while standardized English equivalents cover all other domains.</p>
-      <p>The <em>network graph</em> reveals which Chinese characters co-occur inside the standardized terms. Characters such as 心 (heart), 肝 (liver), 氣 (qi), 血 (blood), 陰 (yin) and 陽 (yang) form dense clusters, showing that the official English terminology is organised around a small set of core concepts. The <em>KWIC viewer</em> lets a visitor see any keyword in its surrounding term and definition.</p>
-      <p>Together these answer the research question: <strong>official TCM terminology is translated by domain</strong> — materia medica uses a foreignizing Latin nomenclature that is standardized but opaque to lay readers, while theory and clinical terms use domesticated, descriptive English with retained pinyin for untranslatable core concepts.</p>
+          <h3>困難所在</h3>
+          <p>主要有三項，按難度排序。</p>
+          <p><strong>配對兩套標準。</strong>6,078 個 WFCMS 詞目最終只產生 2,119 個乾淨匹配。約 3,467 個完全沒有 WHO 對應，主要是藥材、方劑及腧穴，因為 WHO 2022 是理論與診斷術語標準，而非藥典。另有 487 個因對應多個 WHO 條目或只出現在較長複合詞中而被排除。選擇排除而不強行配對是正確的，但這個決定並不容易接受，因為它把語料縮減了三分之二。</p>
+          <p><strong>合併 WHO 版本。</strong>我把 WHO 視為一套合併標準：有 2022 版本時優先採用，沒有時回退至 2007，因為 2022 收錄的術語較少。這是合理的做法，卻造成隱藏異質性：部分 WHO 譯法反映現行立場，部分反映術語被刪除前的最後版本。太陰、厥陰、陽明及太陽在我的 2022 來源中缺席，因此其 WHO 譯法必然是 2007 版本。我標示了每個譯法來自哪個版本，但合併後仍無法完全區分「WHO 2022 的看法」與「WHO 最近的看法」。</p>
+          <p><strong>類別界線。</strong>仿譯與歸化最難區分。<em>triple energizer</em> 含英文詞 <em>energizer</em>，但整個複合詞是為概念建立，不是借用，因此屬仿譯。經絡譯作 <em>meridian</em>，借用一般英文詞而非醫學詞，因此屬歸化；但這是在我把定義由「既有生物醫學術語」擴展為「既有目標語詞語」後才成立。五個條目在編碼手冊穩定後仍真正模糊，我逐項裁決並記錄理由。規則不能解決所有個案，並非編碼手冊失敗；編碼手冊正是要讓未決個案可見、可審核，而不是無聲略過。</p>
 
-      <h2>7 · Conclusion</h2>
-      <p>The project achieved its aim: an 804-entry, fully searchable bilingual corpus with six linked, interactive visualizations, a codebook and a bilingual interface, built entirely from traceable official sources. The main finding is that the two official translation systems are complementary but unequally accessible — a fact the site surfaces rather than hides, by labelling each entry's rendering type and linking every term back to its source.</p>
+          <h3>我會如何改善</h3>
+          <p>有三項改動，按重要性排序。</p>
+          <p><strong>應在收集資料前確定類別，而非之後才修訂。</strong>我修訂了編碼手冊兩次：把音譯與混合合併為一類，內嵌拼音曾被不一致地編碼；並擴闊歸化定義。每次修訂都要重新檢查樣本。作業建議先在 20–30 個條目上測試類別；我有做，但在初次編碼之後才做，浪費了時間。</p>
+          <p><strong>應以 CSV 為唯一真實來源，並以人手編輯。</strong>項目中途，我要求 AI 在單一行加入備註。它卻重新編碼全部 2,124 行，產生的分佈與已驗證版本相差 24 個類別分配。我因行數改變而發現問題，還原先前驗證的檔案，再以人手修正。這件事令我明白：AI 適合從固定輸入生成檔案，不適合編輯既有檔案，因為它分不清「只改這個儲存格」與「重做整項工作」。此後每次資料編輯均由人手完成。</p>
+          <p><strong>每次接受修改後都應保留版本副本。</strong>我保留主檔、比較語料及清理後語料為獨立檔案。這是重編事件得以復原的唯一原因；若每次都覆寫同一檔案，已驗證的資料集便會消失。</p>
 
-      <h2>8 · Reflection</h2>
-      <p><strong>What I learned.</strong> Standardization is a form of translation with its own norms: a "correct" official English term can still be meaningless to the very public it is meant to help. Directing an AI to build this forced me to think about sampling fairness, column-level PDF extraction, and how to make charts that are honest.</p>
-      <p><strong>What was difficult.</strong> The WHO PDF's table wraps cells across lines and repeats its header on every page, which made extraction error-prone; I had to filter the repeated header and the page numbers out of the data. Keeping the bilingual interface consistent was also demanding.</p>
-      <p><strong>What I would do differently.</strong> I would add a pinyin field for the herbs from a second official source, verify more than the required 50 entries, and add a third domain (for example, a sentence-level corpus of TCM patient information) to compare term-level and text-level translation.</p>
-      <p><strong>What AI could and could not do.</strong> The AI was excellent at mechanical work — extracting and structuring hundreds of rows, writing the visualization code, and drafting bilingual text. It could not, on its own, guarantee accuracy: every claim still has to be checked against the sources, and the final verification of entries is mine to do.</p>
-    </section>
-
-    <section class="lang-zh">
-      <h2>1 · 緣起——為何選此題目</h2>
-      <p>中醫早已不再限於中國。愈來愈多英語人士嘗試針灸、中藥與推拿，愈來愈多中醫師在海外開設診所，病人經常遇到讀不懂的中文詞語。一張寫着「當歸」的處方，或「肝鬱氣滯」的診斷，並不能讓英語病人明白其意。</p>
-      <p>我選此題，是因為需求具體且在增長：中醫的官方翻譯雖然存在，卻散見於技術文件，並非為公眾而寫。一個可搜尋的雙語語料庫，把每個中文字詞與其官方英文譯法及淺白定義連繫起來，正是公眾真正需要的資源。</p>
-
-      <h2>2 · 背景——由何而來</h2>
-      <p>本項目以兩個官方來源為基石。其一是世界衛生組織《中醫藥國際標準術語》（WHO IST，2022），為三千多個概念、證候、疾病與療法提供標準化英文、中文、拼音及定義。其二是香港中醫藥管理委員會《中醫藥條例》附表植物類中藥材名單，以中文名及官方英文（拉丁）名列出藥材。</p>
-      <p>兩者體現兩種截然不同的翻譯策略：世衛把概念譯成描述性英文（如 yin and yang wax and wane），而香港條例以拉丁藥典名標示藥材（如 Radix Angelicae Sinensis）。這種對比本身就是值得記錄的翻譯現象。</p>
-
-      <h2>3 · 缺口——現況有何不足</h2>
-      <p>兩個來源都不是為一般讀者而設。藥材名單的「英文名」其實是拉丁藥典名，表達植物部位與物種，卻不傳達日常意義；世衛術語偏技術性，並保留大量拼音借詞（qi、yin、yang、zang-fu）。現時沒有一個公開平台，讓病人或學生搜尋中文字詞、查看官方英文、閱讀定義，並比較不同領域的譯法。本網站正是為填補此缺口而設。</p>
-
-      <h2>4 · 研究問題</h2>
-      <ol>
-        <li>中文中醫術語在不同領域（中藥、理論、診斷、證候與疾病、經絡與針灸、治療）如何被官方譯成英文？</li>
-        <li>拉丁藥典名集中於何處？標準化英文對應詞又在何處佔主導？</li>
-        <li>互動語料探索器能否讓這些譯法及其意義對公眾一目了然？</li>
-      </ol>
-
-      <h2>5 · 方法</h2>
-      <p>我以抽取腳本（見 <code>tools/extract_who.py</code> 與 <code>tools/extract_herbs.py</code>）從兩份官方 PDF 建立語料。世衛文件是帶框線的表格，我按每字的欄位坐標分欄，並以連續術語編號分組重建每條；香港名單則按「編號 中文名稱（拉丁名）」的格式解析。</p>
-      <p>條例名單的 524 種藥材全數收錄。世衛文件共 3,380 條術語，我以固定隨機種子（2026）及每類配額，在 24 個小節中作<strong>分層隨機抽樣，抽取 280 條</strong>，避免單一領域（世衛僅疾病類便超過 800 條）蓋過整體。缺少英文或中文的列均被剔除，詳情記錄於 <code>data.json</code> 的 <code>meta.sampling</code>。</p>
-      <p>每條記錄 <code>source_text</code>、<code>target_text</code>、<code>source</code>、<code>category</code> 與 <code>human_checked</code>，以及可選欄位（拼音、子類、關鍵詞、呈現方式、備註、同義詞）。六個類別定義見<a href="codebook.html">編碼手冊</a>。</p>
-      <p><strong>核對狀況：</strong>目前所有條目皆為 <code>human_checked = no</code>。提交前我必須隨機抽樣核對至少 50 條，修正錯誤並報告錯誤數目。</p>
-
-      <h2>6 · 分析——數據所見</h2>
-      <p>語料共 804 條：524 條中藥（65%）與 280 條世衛術語（35%）。<em>矩形樹狀圖</em>顯示中藥佔主導，世衛術語則分佈於基礎理論、診斷、證候與疾病、經絡與針灸、治療各類。</p>
-      <p><em>桑基圖</em>展示按來源的清晰劃分：每種藥材來自香港條例，每個概念、疾病與療法術語來自世衛標準。<em>熱力圖</em>一眼呈現翻譯規律：<strong>拉丁藥典名完全集中於中藥類</strong>，標準化英文對應詞則涵蓋其餘所有領域。</p>
-      <p><em>網絡圖</em>揭示標準化術語中共同出現的中文字。心、肝、氣、血、陰、陽等字形成密集群組，顯示官方英文術語圍繞一小撮核心概念組織。<em>KWIC 語境檢視器</em>讓訪客查看任何關鍵字在其術語與定義中的語境。</p>
-      <p>綜合而言，答案清晰：<strong>官方中醫術語是按領域翻譯的</strong>——本草採用異化的拉丁命名，標準化卻對一般讀者晦澀；理論與臨床術語則採用歸化的描述性英文，並為不可譯的核心概念保留拼音。</p>
-
-      <h2>7 · 結論</h2>
-      <p>項目達到目標：一個 804 條、完全可搜尋的雙語語料庫，配以六個互相連動的互動圖表、編碼手冊及雙語介面，全部源自可追溯的官方來源。主要發現是兩套官方翻譯系統互補卻易讀性不一——本網站藉着標示每條的呈現方式，並把每個詞語連回其來源，如實呈現而非掩飾此一差距。</p>
-
-      <h2>8 · 反思</h2>
-      <p><strong>我學到甚麼。</strong>標準化本身就是一種翻譯，自有其規範：一個「正確」的官方英文詞，對它本應服務的公眾仍可能毫無意義。指揮 AI 完成此項目，迫使我思考抽樣是否公允、PDF 欄位抽取、以及如何作出誠實的圖表。</p>
-      <p><strong>困難之處。</strong>世衛 PDF 的表格跨行換行、每頁重複表頭，令抽取極易出錯；我必須把重複表頭與頁碼從數據中濾除。維持雙語介面一致亦頗費工夫。</p>
-      <p><strong>若有下次。</strong>我會從第二個官方來源為藥材補上拼音、核對多於規定的 50 條，並加入第三個領域（例如中醫病人須知的句子級語料），以比較詞級與文本級翻譯。</p>
-      <p><strong>AI 能與不能。</strong>AI 擅長機械工作——抽取並整理數百行、撰寫圖表程式碼、起草雙語文本；但它不能自行保證準確：每項宣稱都須與來源核對，而條目的最終核對必須由我完成。</p>
-    </section>
+          <h3>AI 能與不能替我做的事</h3>
+          <p><strong>它能做甚麼。</strong>AI 比人手更快配對三個來源檔案中的數千個詞目，並把類別規則一致地應用於 2,119 行，產生內部一致的分佈。它按 CSV 和書面簡報搭建網站，包括桑基圖、熱力圖、詞目網絡、資料表、篩選連動、URL 狀態及語言切換。它亦按我的筆記與方向起草編碼手冊及報告，再由我審閱及改寫。這些工作裏，AI 做機械工作，判斷由我作出。</p>
+          <p><strong>它不能做甚麼。</strong>它無法一致處理邊界：<em>Yin needling</em> 曾在一次運行中編為混合，另一次編為拼音／借用，這促使我合併兩類，而非繼續收緊規則。它不能局限於單一儲存格編輯。它曾聲稱網站「已在瀏覽器運作」，卻沒有留下可開啟或部署的檔案。它亦不能替我判斷 WFCMS 的版權界線。我決定以清楚標明來源的方式引用短術語與譯法對應，符合課程簡報允許的範圍，並記錄這項決定；我沒有重製標準的完整內容。</p>
+          <p>三類工作共同顯示：當任務能被機械化描述，且結果可透過計數驗證時，AI 表現最強；當工作涉及歧義下的判斷，或必須嚴格留在指定範圍內時，它便最弱。編碼手冊、人工核對 54 個條目，以及版本化檔案，正是發現及攔截這些失敗的機制。</p>
+        </section>
+      </div>
+    </div>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <p class="lang-en">Report text is my own account of the project; data provenance is recorded in data.json and corpus.csv.</p>
-      <p class="lang-zh">本報告為本人對項目的陳述；數據來源記錄於 data.json 與 corpus.csv。</p>
+  <footer class="site-footer">
+    <div class="shell">
+      <p data-i18n="footer.attribution">WHO terminology via Zenodo 2022 dataset; WFCMS terminology via Liang et al. dataset, cited as short factual correspondences. WFCMS standard content remains © WFCMS. No full definitions reproduced. Interface text © MelodySze 2026.</p>
     </div>
   </footer>
-
-  <script src="app.js"></script>
+  <script defer src="app.js?v=2026-12-05.12"></script>
 </body>
 </html>

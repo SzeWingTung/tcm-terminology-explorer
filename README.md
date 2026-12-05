@@ -1,76 +1,41 @@
-# TCM Terminology Translation Explorer
+# WHO × WFCMS TCM Terminology Explorer
 
-A bilingual (English / 繁體中文) corpus-explorer website about how official
-Traditional Chinese Medicine terminology is translated into English. It was built
-for the public: an English-speaking patient or student can search a Chinese term,
-see its official English rendering, read a definition, and compare how different
-domains are translated.
+This repository is a no-build, static GitHub Pages site that compares 2,119 Chinese TCM headwords for which both a current WHO English rendering and a WFCMS English rendering are available. The Explorer combines a searchable and sortable data grid with a term-to-strategy-to-standard Sankey diagram, a strategy-by-standard heatmap, and an interactive network of headwords connected by shared Chinese characters; all four views share one filter state, and the interface can be switched between English and 繁體中文 without translating the corpus text. The reviewed CSV is converted into `data.json`, while any source anomaly is recorded separately in `issues.json`.
 
-The corpus has **804 entries** drawn from two official, traceable sources:
+## Data sources
 
-1. **WHO international standard terminologies on traditional Chinese medicine**
-   (WHO IST, 2022) — standardized English terms, Chinese terms, pinyin and
-   definitions. `https://iris.who.int/handle/10665/352306` (CC BY-NC-SA 3.0 IGO).
-2. **List of plant-based Chinese herbal medicines specified in the Schedules of
-   the Chinese Medicine Ordinance (Cap. 549)** — the Chinese Medicine Council of
-   Hong Kong. `https://www.cmchk.org.hk/pcm/pdf/List_of_plant-based_en_tc.pdf`.
+- WHO terminology from the 2022 and 2007 editions, as distributed in the cited Zenodo 2022 terminology dataset. The merge rule uses an exact 2022 match first and falls back to 2007 only when 2022 is silent.
+- WFCMS 2008 terminology from Liang, H., Wu, J., Duan, L., Peng, Q., Hu, Z., & Zhou, X. (2021), *A dataset for Chinese-English Terminology of Chinese Medicine (V2)*, Science Data Bank, <https://doi.org/10.11922/sciencedb.j00001.00213>.
+- The WHO International Standard Terminologies on Traditional Chinese Medicine (2022) publication record is available at <https://iris.who.int/handle/10665/352306>.
 
-## What the site includes
+WFCMS terminology is cited only as short factual correspondences. The WFCMS standard content remains © WFCMS, and no full definitions are reproduced.
 
-- Keyword search across Chinese, English, pinyin and definitions.
-- Filters by **category**, **human_checked** and **rendering type**, plus source.
-- Six linked, interactive visualizations: a **treemap** (domain hierarchy), a
-  **Sankey diagram** (source → domain flow), a **network graph** of co-occurring
-  Chinese characters (with real controls), a **heatmap** (domain × rendering),
-  a **bilingual KWIC viewer**, and a sortable **data grid** with CSV export.
-- Every visualization responds to the same filters, updates the others when
-  clicked, and keeps the view shareable in the URL.
-- A bilingual **learning report**, a **codebook**, and an **AI Use Declaration**.
+## Files
+
+- `index.html` — Explorer with shared filters and all four linked visualizations
+- `codebook.html` — three-category codebook and revision log
+- `report.html` — learning report
+- `ai-use.html` — AI use declaration
+- `data.json` — 2,119 converted corpus rows
+- `issues.json` — source anomalies retained for review
+- `styles.css`, `app.js` — static styling and interaction code
+- `assets/` — the original TCM botanical illustration and static report charts
+- `tools/build_site_data.py` — reproducible CSV-to-JSON conversion
+- `preview.html` — self-contained offline copy with the corpus, styles, scripts, and page views embedded
+- `tools/build_preview.py` — rebuilds the self-contained preview from the site and `data.json`
 
 ## Run locally
+
+From the repository root:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Open <http://localhost:8000>. The site is static (HTML/CSS/JS + `data.json`) with
-no build step or external dependencies.
+Open <http://localhost:8000>. The Sankey diagram loads D3 and d3-sankey from jsDelivr; no backend, package installation, or build step is required.
 
-## Data pipeline (reproducible)
-
-The corpus is generated, not hand-typed:
+To rebuild the JSON from the reviewed CSV without modifying that CSV:
 
 ```sh
-python3 tools/extract_who.py   path/to/9789240042322-eng.pdf        tools/who_terms_raw.json
-python3 tools/extract_herbs.py path/to/List_of_plant-based_en_tc.pdf tools/herbs_raw.json
-python3 tools/build_data.py    # reads tools/terms_source.py, writes data.json + corpus.csv
+python3 tools/build_site_data.py /path/to/comparison_corpus_clean.csv
 ```
-
-- All 524 CMCHK herbs are included in full.
-- The 280 WHO terms are drawn by **stratified random sampling** across the 24
-  sections with a fixed seed (2026) and per-category quotas. The method, seed and
-  rejection rules are recorded in `data.json` under `meta.sampling`.
-
-## Publish to GitHub Pages
-
-1. Create a public GitHub repository and push this folder.
-2. In the repository, go to **Settings → Pages**.
-3. Set **Source** to the `main` branch and the **root** folder, then save.
-4. The site appears at `https://<username>.github.io/<repository>/`.
-
-## Data provenance and verification (please read)
-
-The entries are extracted from official documents by scripts, not invented. All
-entries are currently marked `human_checked = "no"`. **Before academic submission
-you must verify a random sample of at least 50 entries against the original
-sources**, correct any errors, and record the method and error count in the
-learning report. WHO content is reproduced as short quotations under its
-CC BY-NC-SA 3.0 IGO licence with attribution in `meta.sources`.
-
-## File structure
-
-- `index.html`, `explorer.js`, `app.js`, `styles.css` — the corpus explorer
-- `data.json`, `corpus.csv` — the 804-entry dataset and its tabular export
-- `report.html`, `codebook.html`, `declaration.html` — supporting pages
-- `tools/extract_who.py`, `tools/extract_herbs.py`, `tools/build_data.py`,
-  `tools/terms_source.py` — the data pipeline and its curated source data

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="description" content="AI use declaration for the WHO and WFCMS traditional Chinese medicine terminology comparison project.">
+  <title>AI Use Declaration · WHO × WFCMS</title>
+  <link rel="stylesheet" href="styles.css?v=2026-12-05.12">
+</head>
+<body data-page="aiUse">
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html?v=2026-12-05.12" data-i18n-aria-label="a11y.home" aria-label="TCM terminology comparison home">
+        <span class="brand-mark">WHO × WFCMS</span>
+        <span class="brand-name" data-i18n="site.name">TCM Terminology</span>
+      </a>
+      <nav class="site-nav" data-i18n-aria-label="a11y.primary" aria-label="Primary">
+        <a href="index.html?v=2026-12-05.12" data-i18n="nav.explorer">Explorer</a>
+        <a href="codebook.html?v=2026-12-05.12" data-i18n="nav.codebook">Codebook</a>
+        <a href="report.html?v=2026-12-05.12" data-i18n="nav.report">Report</a>
+        <a class="active" href="ai-use.html?v=2026-12-05.12" data-i18n="nav.aiUse">AI use</a>
+      </nav>
+      <button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch language">繁體中文</button>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <header class="page-header">
+      <p class="eyebrow" data-lang="en">Disclosure</p>
+      <p class="eyebrow" data-lang="zh">披露</p>
+      <h1 data-lang="en">AI Use Declaration</h1>
+      <h1 data-lang="zh">AI 使用聲明</h1>
+      <p class="lede" data-lang="en">What was automated, what was decided by hand, and what was checked.</p>
+      <p class="lede" data-lang="zh">哪些工作由自動化完成，哪些決定由人工作出，以及核對了甚麼。</p>
+    </header>
+
+    <div class="prose">
+      <div class="ai-list" data-lang="en">
+        <section class="ai-item">
+          <h2>Tool</h2>
+          <p>I used DeepSeek Flash and OpenAI Codex based on GPT-5. I used them as language and coding assistants, not as sources of TCM terminology.</p>
+        </section>
+        <section class="ai-item">
+          <h2>What AI did</h2>
+          <p>The models helped match headwords across the three source datasets, apply the final coding rules to 2,119 comparison rows after calibration on my 25 hand-coded examples, and scaffold the static website and its four linked visualizations.</p>
+        </section>
+        <section class="ai-item">
+          <h2>What I did</h2>
+          <p>I chose the topic and analytical frame, defined the three categories in my own words, hand-coded the 25 calibration rows, and resolved all boundary cases. For the report itself, I only gave the idea; the AI drafted it.</p>
+        </section>
+        <section class="ai-item">
+          <h2>What I checked</h2>
+          <p>I drew 60 IDs at random with seed 2026. Fifty-four survived the matching and exclusion stage and appear in the final corpus; I checked all 54 against the source and found 0 errors. I also reconciled the CSV against the reported summary counts at each fix and cross-checked the chart totals against the interactive grid.</p>
+        </section>
+        <section class="ai-item">
+          <h2>One thing AI got wrong</h2>
+          <p>The AI once coded <em>Yin needling</em> as Hybrid even though my rule defines any rendering containing pinyin as Pinyin/Borrowing. That inconsistency led me to merge Transliteration and Hybrid into the single Pinyin/Borrowing category.</p>
+        </section>
+        <section class="ai-item">
+          <h2>A prompt that worked</h2>
+          <p>I gave the model an operational rule rather than a list of examples to imitate:</p>
+          <blockquote>“P — Pinyin/Borrowing. Pinyin appears anywhere in the rendering, with or without a gloss. If a rendering contains pinyin, it is P — do not code it C or D regardless of how much English surrounds the pinyin. Flag new ambiguity and never infer strategy from wording.”</blockquote>
+          <p>A later prompt expanded the analysis without starting a new dataset:</p>
+          <blockquote>“Add one more visualization: an interactive network graph to visualize the connections between terms; this visualization should also be connected with the previous three visualizations.”</blockquote>
+        </section>
+      </div>
+
+      <div class="ai-list" data-lang="zh">
+        <section class="ai-item">
+          <h2>工具</h2>
+          <p>我使用 DeepSeek Flash 及基於 GPT-5 的 OpenAI Codex，把它們用作語言及編程輔助工具，而非中醫術語的資料來源。</p>
+        </section>
+        <section class="ai-item">
+          <h2>AI 做了甚麼</h2>
+          <p>模型協助在三個來源資料集之間配對詞目；在我人工編碼的 25 個例子完成校準後，把最終規則應用於 2,119 行比較語料；並搭建靜態網站及其四個連動圖表。</p>
+        </section>
+        <section class="ai-item">
+          <h2>我做了甚麼</h2>
+          <p>我選定題目與分析框架，以自己的文字定義三個類別，人工編碼 25 行校準樣本，並解決所有邊界個案。至於學習報告本身，我只提供構思；報告由 AI 起草。</p>
+        </section>
+        <section class="ai-item">
+          <h2>我核對了甚麼</h2>
+          <p>我以種子 2026 隨機抽取 60 個編號，其中 54 個通過配對與排除階段並出現在最終語料；我按來源核實全部 54 行，結果為 0 個錯誤。我亦在每次修正後把 CSV 與報告的彙總數互相核對，並把圖表總數與互動資料表交叉核對。</p>
+        </section>
+        <section class="ai-item">
+          <h2>AI 弄錯的一件事</h2>
+          <p>AI 曾把 <em>Yin needling</em> 編為「混合」，即使我的規則把任何含拼音的譯法界定為「拼音／借用」。這項不一致促使我把「音譯」與「混合」合併為單一的「拼音／借用」類別。</p>
+        </section>
+        <section class="ai-item">
+          <h2>一個有效的提示</h2>
+          <p>我給模型的是可執行規則，而不是要它模仿一組例子：</p>
+          <blockquote>「P——拼音／借用。譯法任何位置出現拼音，不論是否附說明，均屬 P。只要含拼音，就不能編為 C 或 D，無論周圍有多少英文。遇到真正模糊之處必須標記，不可從措辭推斷策略。」</blockquote>
+          <p>其後一項提示在不另建資料集的情況下擴充了分析：</p>
+          <blockquote>「再加一個視覺化：用互動網絡圖呈現詞目之間的連繫；此視覺化亦須與先前三個視覺化連動。」</blockquote>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <p data-i18n="footer.attribution">WHO terminology via Zenodo 2022 dataset; WFCMS terminology via Liang et al. dataset, cited as short factual correspondences. WFCMS standard content remains © WFCMS. No full definitions reproduced. Interface text © MelodySze 2026.</p>
+    </div>
+  </footer>
+  <script defer src="app.js?v=2026-12-05.12"></script>
+</body>
+</html>

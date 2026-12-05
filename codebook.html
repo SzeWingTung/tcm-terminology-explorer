@@ -1,151 +1,185 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Codebook · TCM Terminology Translation Explorer</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="description" content="The three-category codebook used to compare WHO and WFCMS traditional Chinese medicine terminology.">
+  <title>Codebook · WHO × WFCMS</title>
+  <link rel="stylesheet" href="styles.css?v=2026-12-05.12">
 </head>
-<body data-lang="en">
-  <header class="topbar">
-    <div class="wrap">
-      <a class="brand" href="index.html">TCM 術語翻譯 · Terminology<small>中醫術語翻譯語料探索器</small></a>
-      <nav>
-        <a href="index.html" data-i18n="nav.explorer">Explorer</a>
-        <a href="report.html" data-i18n="nav.report">Learning report</a>
-        <a href="codebook.html" class="active" data-i18n="nav.codebook">Codebook</a>
-        <a href="declaration.html" data-i18n="nav.declaration">AI declaration</a>
+<body data-page="codebook">
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html?v=2026-12-05.12" data-i18n-aria-label="a11y.home" aria-label="TCM terminology comparison home">
+        <span class="brand-mark">WHO × WFCMS</span>
+        <span class="brand-name" data-i18n="site.name">TCM Terminology</span>
+      </a>
+      <nav class="site-nav" data-i18n-aria-label="a11y.primary" aria-label="Primary">
+        <a href="index.html?v=2026-12-05.12" data-i18n="nav.explorer">Explorer</a>
+        <a class="active" href="codebook.html?v=2026-12-05.12" data-i18n="nav.codebook">Codebook</a>
+        <a href="report.html?v=2026-12-05.12" data-i18n="nav.report">Report</a>
+        <a href="ai-use.html?v=2026-12-05.12" data-i18n="nav.aiUse">AI use</a>
       </nav>
-      <button class="lang-btn" type="button" data-lang-toggle>繁體中文</button>
+      <button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch language">繁體中文</button>
     </div>
   </header>
 
-  <main class="page wrap">
-    <h1><span class="lang-en">Codebook</span><span class="lang-zh">編碼手冊</span></h1>
-    <p class="lede lang-en">How each of the six domain categories is defined, applied and tested.</p>
-    <p class="lede lang-zh">六個領域類別的定義、應用方式與測試方法。</p>
+  <main id="main" class="shell">
+    <header class="page-header">
+      <p class="eyebrow" data-lang="en">Method · three categories</p>
+      <p class="eyebrow" data-lang="zh">方法 · 三個類別</p>
+      <h1 data-lang="en">Codebook</h1>
+      <h1 data-lang="zh">編碼手冊</h1>
+      <p class="lede" data-lang="en">Each rendering is coded independently for WHO and WFCMS.</p>
+      <p class="lede" data-lang="zh">WHO 與 WFCMS 的譯法各自獨立編碼。</p>
+    </header>
 
-    <section class="lang-en">
-      <p>The corpus is classified by <strong>domain</strong> — where the term sits in the official taxonomy of Chinese medicine. The domain taxonomy follows the chapter structure of the WHO IST (2022) and the Schedule structure of the Chinese Medicine Ordinance (Cap. 549). This domain classification is then used to analyse how the official English rendering differs by domain (Latin pharmacopoeial naming for herbs versus standardized descriptive English elsewhere).</p>
-    </section>
-    <section class="lang-zh">
-      <p>語料按<strong>領域</strong>分類——即該詞在中醫官方分類體系中的位置。領域分類依循世衛 IST（2022）的章節結構，以及《中醫藥條例》（第 549 章）附表的結構。此領域分類其後用於分析官方英文譯法如何隨領域而異（藥材用拉丁藥典名，其餘用標準化描述性英文）。</p>
-    </section>
+    <div class="prose">
+      <div data-lang="en">
+        <section aria-labelledby="pinyin-category">
+          <div class="category-block">
+            <div class="category-heading">
+              <span class="category-code" aria-hidden="true">P</span>
+              <h2 id="pinyin-category">Pinyin/Borrowing</h2>
+            </div>
+            <dl class="term-list">
+              <div class="term-row"><dt>1 · Definition</dt><dd>The English rendering retains pinyin, with or without an accompanying English gloss, and therefore preserves the Chinese term's phonetic form.</dd></div>
+              <div class="term-row"><dt>2 · Theory source</dt><dd>Vinay &amp; Darbelnet's borrowing (1958/1995), interpreted through Venuti (1995) as a foreignizing move.</dd></div>
+              <div class="term-row"><dt>3 · Decision rule</dt><dd>If pinyin appears anywhere in the rendering, code P, regardless of how much English surrounds it.</dd></div>
+              <div class="term-row"><dt>4 · Positive example</dt><dd><em>sanjiao</em> (三焦, WFCMS).</dd></div>
+              <div class="term-row"><dt>5 · Negative example</dt><dd><em>triple energizer</em> (三焦, WHO): no pinyin is present, so it is Calque.</dd></div>
+              <div class="term-row"><dt>6 · Boundary case</dt><dd><em>Yin needling</em> (陰刺) contains pinyin inside an English compound; it is coded P because the pinyin is the distinguishing feature.</dd></div>
+              <div class="term-row"><dt>7 · Orientation</dt><dd>Foreignizing: the source-language sound remains visible in the English rendering.</dd></div>
+            </dl>
+          </div>
 
-    <div class="lang-en">
-      <h2>Category 1 · Herbs &amp; Materia Medica（中藥）</h2>
-      <p><strong>Definition.</strong> Plant-based Chinese herbal medicines listed in the Schedules of the Chinese Medicine Ordinance, given as a Chinese name with an official Latin pharmaceutical name.</p>
-      <p><strong>Theory source.</strong> The Schedule of the Chinese Medicine Ordinance is the legal register of herbal medicines; its Latin names follow pharmacopoeial nomenclature (plant part + species).</p>
-      <p><strong>Decision rule.</strong> Assign to <em>herbs</em> if the entry comes from the CMCHK list (S/N present and target text is a Latin pharmaceutical name).</p>
-      <p><strong>Positive example.</strong> 當歸 → <em>Radix Angelicae Sinensis</em>.</p>
-      <p><strong>Negative example.</strong> 針灸 → <em>acupuncture and moxibustion</em> (a therapy, not a herb).</p>
-      <p><strong>Boundary case.</strong> 巴豆霜 → <em>processed Semen Crotonis</em>: a processed derivative rather than a raw plant; kept in <em>herbs</em> because the ordinance lists it in the same Schedule.</p>
+          <div class="category-block">
+            <div class="category-heading">
+              <span class="category-code" aria-hidden="true">C</span>
+              <h2>Calque</h2>
+            </div>
+            <dl class="term-list">
+              <div class="term-row"><dt>1 · Definition</dt><dd>The English components map onto the Chinese components, producing an English compound built specifically for the TCM concept rather than borrowed from an existing term.</dd></div>
+              <div class="term-row"><dt>2 · Theory source</dt><dd>Vinay &amp; Darbelnet's calque; Venuti's foreignizing orientation when it preserves the source structure.</dd></div>
+              <div class="term-row"><dt>3 · Decision rule</dt><dd>The rendering is a built compound containing no pinyin and no established biomedical term.</dd></div>
+              <div class="term-row"><dt>4 · Positive example</dt><dd><em>greater yin</em> (太陰, WFCMS).</dd></div>
+              <div class="term-row"><dt>5 · Negative example</dt><dd><em>anorexia</em> for 納呆 is an established diagnosis, so it is Domesticating.</dd></div>
+              <div class="term-row"><dt>6 · Boundary case</dt><dd><em>triple energizer</em>: <em>energizer</em> is an English word, but the compound is built for TCM rather than borrowed as a complete term; it is coded Calque.</dd></div>
+              <div class="term-row"><dt>7 · Orientation</dt><dd>Structurally foreignizing: source concepts remain visible, but the rendering is still formed from English material.</dd></div>
+            </dl>
+          </div>
 
-      <h2>Category 2 · Fundamentals &amp; Theories（中醫基礎理論）</h2>
-      <p><strong>Definition.</strong> Core theoretical concepts: yin–yang, the five elements, zang–xiang, essence–qi–blood–body fluids, etiology, pathogenesis and prevention (WHO §1).</p>
-      <p><strong>Theory source.</strong> WHO IST chapter 1, which formalises the conceptual foundation of TCM.</p>
-      <p><strong>Decision rule.</strong> Assign to <em>fundamentals</em> if the WHO section is 1.x.</p>
-      <p><strong>Positive example.</strong> 陰陽互根 → <em>yin and yang reciprocally root</em>.</p>
-      <p><strong>Negative example.</strong> 咳嗽 → <em>cough</em> (a disorder, §2.5).</p>
-      <p><strong>Boundary case.</strong> 體質 terms could be read as theory, but the WHO places body constitution in §2.6; it is coded under <em>diagnosis</em> below.</p>
+          <div class="category-block">
+            <div class="category-heading">
+              <span class="category-code" aria-hidden="true">D</span>
+              <h2>Domesticating</h2>
+            </div>
+            <dl class="term-list">
+              <div class="term-row"><dt>1 · Definition</dt><dd>The rendering is an existing word in the target language, biomedical or general, used in its established sense to prioritise immediate intelligibility over source-form preservation.</dd></div>
+              <div class="term-row"><dt>2 · Theory source</dt><dd>Vinay &amp; Darbelnet's adaptation and equivalence; Venuti's domesticating pole.</dd></div>
+              <div class="term-row"><dt>3 · Decision rule</dt><dd>The rendering is an established English term whose meaning exists independently of TCM.</dd></div>
+              <div class="term-row"><dt>4 · Positive example</dt><dd><em>anorexia</em> (納呆, WFCMS).</dd></div>
+              <div class="term-row"><dt>5 · Negative example</dt><dd><em>six excesses</em> (六淫, WFCMS) is a built compound, so it is Calque.</dd></div>
+              <div class="term-row"><dt>6 · Boundary case</dt><dd><em>meridian</em> for 經絡 borrows a general English word, not a biomedical one; it is Domesticating because it substitutes a familiar concept rather than building a new compound.</dd></div>
+              <div class="term-row"><dt>7 · Orientation</dt><dd>Domesticating: the target-language meaning is already available without knowledge of the Chinese form.</dd></div>
+            </dl>
+          </div>
+        </section>
 
-      <h2>Category 3 · Diagnosis &amp; Signs（診斷與徵象）</h2>
-      <p><strong>Definition.</strong> Concepts, principles and methods of diagnosis: the four examinations, pattern differentiation and body constitution (WHO §2.1–2.3 and §2.6).</p>
-      <p><strong>Theory source.</strong> WHO IST chapter 2 (diagnostic part), which distinguishes the process of diagnosis from the patterns it identifies.</p>
-      <p><strong>Decision rule.</strong> Assign to <em>diagnosis</em> if the WHO section is 2.1, 2.2, 2.3 or 2.6.</p>
-      <p><strong>Positive example.</strong> 望診 → <em>inspection (of the four examinations)</em>.</p>
-      <p><strong>Negative example.</strong> 肝鬱氣滯 → <em>liver qi stagnation pattern</em> (a pattern, §2.4).</p>
-      <p><strong>Boundary case.</strong> 舌診 (tongue examination) is a diagnostic method even though it observes a body part; kept in <em>diagnosis</em> because the WHO classifies it under the four examinations.</p>
+        <section aria-labelledby="revision-en">
+          <h2 id="revision-en">Revision log</h2>
+          <table class="revision-table">
+            <thead>
+              <tr><th scope="col">Date</th><th scope="col">Change</th><th scope="col">Reason</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2026-12-03</td><td>Merged Transliteration and Hybrid into Pinyin/Borrowing.</td><td>Embedded pinyin was being coded Hybrid inconsistently; both are foreignizing under Venuti.</td></tr>
+              <tr><td>2026-12-04</td><td>Broadened Domesticating from “existing biomedical term” to “existing target-language term, medical or general”.</td><td><em>flusteredness</em> for 心慌 could not be coded under the narrower rule.</td></tr>
+              <tr><td>2026-12-04</td><td>Added the <code>difference_level</code> field.</td><td>Slash order, articles, and plurals were being counted as substantive divergence.</td></tr>
+              <tr><td>2026-12-05</td><td>Resolved five boundary rows.</td><td>Each resolution is documented in the row's <code>boundary_note</code> field.</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
 
-      <h2>Category 4 · Patterns &amp; Disorders（證候與疾病）</h2>
-      <p><strong>Definition.</strong> Named patterns (syndromes) and named diseases/disorders (WHO §2.4–2.5).</p>
-      <p><strong>Theory source.</strong> WHO IST chapter 2 (clinical part); pattern vs disorder is a fundamental distinction in TCM nosology.</p>
-      <p><strong>Decision rule.</strong> Assign to <em>patterns_disorders</em> if the WHO section is 2.4 or 2.5.</p>
-      <p><strong>Positive example.</strong> 肝鬱氣滯 → <em>liver qi stagnation pattern</em>.</p>
-      <p><strong>Negative example.</strong> 疏肝 → <em>soothe the liver</em> (a treatment, §3.2).</p>
-      <p><strong>Boundary case.</strong> A syndrome that is also used as a disease name in the WHO is coded by its WHO section (2.4 patterns), not by common usage.</p>
+      <div data-lang="zh">
+        <section aria-labelledby="pinyin-category-zh">
+          <div class="category-block">
+            <div class="category-heading">
+              <span class="category-code" aria-hidden="true">P</span>
+              <h2 id="pinyin-category-zh">拼音／借用</h2>
+            </div>
+            <dl class="term-list">
+              <div class="term-row"><dt>1 · 定義</dt><dd>英文譯法保留拼音，可附或不附英文說明，因而保存中文詞的語音形式。</dd></div>
+              <div class="term-row"><dt>2 · 理論來源</dt><dd>Vinay 與 Darbelnet 的借用（1958／1995），並按 Venuti（1995）理解為異化取向。</dd></div>
+              <div class="term-row"><dt>3 · 判定規則</dt><dd>譯法任何位置出現拼音，即編為 P，不論周圍有多少英文。</dd></div>
+              <div class="term-row"><dt>4 · 正面例子</dt><dd><em>sanjiao</em>（三焦，WFCMS）。</dd></div>
+              <div class="term-row"><dt>5 · 反面例子</dt><dd><em>triple energizer</em>（三焦，WHO）沒有拼音，因此屬仿譯。</dd></div>
+              <div class="term-row"><dt>6 · 邊界個案</dt><dd><em>Yin needling</em>（陰刺）在英文複合詞中包含拼音；拼音是區別特徵，故編為 P。</dd></div>
+              <div class="term-row"><dt>7 · 取向</dt><dd>異化：源語聲音仍在英文譯法中可見。</dd></div>
+            </dl>
+          </div>
 
-      <h2>Category 5 · Meridians &amp; Acupuncture（經絡與針灸）</h2>
-      <p><strong>Definition.</strong> Meridians, collaterals, acupoints and acupuncture/moxibustion techniques, including cupping and guasha (WHO §3.5).</p>
-      <p><strong>Theory source.</strong> WHO IST §3.5, which groups channel and point terminology with the needling therapies that use them.</p>
-      <p><strong>Decision rule.</strong> Assign to <em>meridians_acupuncture</em> if the WHO section is 3.5.</p>
-      <p><strong>Positive example.</strong> 足三里 → <em>ST36 (Zusanli)</em>-type point entries.</p>
-      <p><strong>Negative example.</strong> 推拿 → <em>tuina</em> (a manual therapy, §3.6).</p>
-      <p><strong>Boundary case.</strong> 經絡 (meridian and collateral) is a theory word, but the WHO places meridian terminology under the acupuncture section, so it is coded here.</p>
+          <div class="category-block">
+            <div class="category-heading">
+              <span class="category-code" aria-hidden="true">C</span>
+              <h2>仿譯</h2>
+            </div>
+            <dl class="term-list">
+              <div class="term-row"><dt>1 · 定義</dt><dd>英文成分對應中文成分，為中醫概念建立英文複合詞，而非借用既有完整詞語。</dd></div>
+              <div class="term-row"><dt>2 · 理論來源</dt><dd>Vinay 與 Darbelnet 的仿譯；當譯法保存源語結構時，亦符合 Venuti 的異化取向。</dd></div>
+              <div class="term-row"><dt>3 · 判定規則</dt><dd>譯法是由英文成分構成的複合詞，不含拼音，也不含既有生物醫學術語。</dd></div>
+              <div class="term-row"><dt>4 · 正面例子</dt><dd><em>greater yin</em>（太陰，WFCMS）。</dd></div>
+              <div class="term-row"><dt>5 · 反面例子</dt><dd>納呆的 <em>anorexia</em> 是既有診斷，故屬歸化。</dd></div>
+              <div class="term-row"><dt>6 · 邊界個案</dt><dd><em>triple energizer</em>：<em>energizer</em> 雖是英文詞，但整個複合詞是為中醫概念建立，不是借用既有完整詞，故編為仿譯。</dd></div>
+              <div class="term-row"><dt>7 · 取向</dt><dd>結構上異化：源概念仍然可見，但譯法由英文材料構成。</dd></div>
+            </dl>
+          </div>
 
-      <h2>Category 6 · Treatments &amp; Therapies（治療與療法）</h2>
-      <p><strong>Definition.</strong> Treatment principles and methods, Chinese medicine treatment (including formulas), and health cultivation, tuina, daoyin/qigong, taiji and emotional therapies (WHO §3.1–3.4 and §3.6–3.10).</p>
-      <p><strong>Theory source.</strong> WHO IST chapter 3 (therapeutic part), excluding §3.5 which is separated out as its own category.</p>
-      <p><strong>Decision rule.</strong> Assign to <em>treatments</em> if the WHO section is 3.x and not 3.5.</p>
-      <p><strong>Positive example.</strong> 疏肝 → <em>soothe the liver</em>.</p>
-      <p><strong>Negative example.</strong> 中草藥材 → a herb entry (CMCHK), not a therapy.</p>
-      <p><strong>Boundary case.</strong> 藥物治療 (Chinese medicine treatment) refers to the use of herbs but is a treatment method, so it is coded under <em>treatments</em>, not <em>herbs</em>.</p>
+          <div class="category-block">
+            <div class="category-heading">
+              <span class="category-code" aria-hidden="true">D</span>
+              <h2>歸化</h2>
+            </div>
+            <dl class="term-list">
+              <div class="term-row"><dt>1 · 定義</dt><dd>譯法採用目標語言中的既有詞語，不論屬生物醫學或一般用語，並按其既有意義使用，優先考慮即時可理解性而非保存源語形式。</dd></div>
+              <div class="term-row"><dt>2 · 理論來源</dt><dd>Vinay 與 Darbelnet 的改編與等值；Venuti 的歸化一端。</dd></div>
+              <div class="term-row"><dt>3 · 判定規則</dt><dd>譯法是既有英文術語，其意義可獨立於中醫而存在。</dd></div>
+              <div class="term-row"><dt>4 · 正面例子</dt><dd><em>anorexia</em>（納呆，WFCMS）。</dd></div>
+              <div class="term-row"><dt>5 · 反面例子</dt><dd><em>six excesses</em>（六淫，WFCMS）是建立而成的複合詞，故屬仿譯。</dd></div>
+              <div class="term-row"><dt>6 · 邊界個案</dt><dd>經絡譯作 <em>meridian</em>，借用一般英文詞而非生物醫學詞；它以熟悉概念替代，而非建立新複合詞，故屬歸化。</dd></div>
+              <div class="term-row"><dt>7 · 取向</dt><dd>歸化：讀者毋須認識中文形式，已能理解目標語意義。</dd></div>
+            </dl>
+          </div>
+        </section>
 
-      <h2>Change log</h2>
-      <p><strong>v1 (initial).</strong> Started with six domains derived directly from the two official taxonomies. One revision was made before annotation: body constitution (§2.6) was merged into <em>diagnosis</em> rather than <em>fundamentals</em>, because the WHO places it in the diagnostic chapter and it describes a classification of patients, not a theory. No further changes were needed after testing the rules on the first 30 entries.</p>
-    </div>
-
-    <div class="lang-zh">
-      <h2>類別一 · 中藥（Herbs &amp; Materia Medica）</h2>
-      <p><strong>定義。</strong>《中醫藥條例》附表所列的植物類中藥材，以中文名配官方拉丁藥典名。</p>
-      <p><strong>理論來源。</strong>《中醫藥條例》附表是藥材的法定登記冊，其拉丁名依循藥典命名（藥用部位＋物種）。</p>
-      <p><strong>判定規則。</strong>若條目來自香港中醫藥管理委員會名單（有編號，且目標文本為拉丁藥典名），歸入<em>中藥</em>。</p>
-      <p><strong>正面例子。</strong>當歸 → <em>Radix Angelicae Sinensis</em>。</p>
-      <p><strong>反面例子。</strong>針灸 → <em>acupuncture and moxibustion</em>（屬療法，非藥材）。</p>
-      <p><strong>邊界個案。</strong>巴豆霜 → <em>processed Semen Crotonis</em>：屬加工製品而非原植物，因條例將其列入同一附表，仍歸<em>中藥</em>。</p>
-
-      <h2>類別二 · 中醫基礎理論（Fundamentals &amp; Theories）</h2>
-      <p><strong>定義。</strong>核心理論概念：陰陽、五行、藏象、精氣血津液、病因、病機與預防（世衛 §1）。</p>
-      <p><strong>理論來源。</strong>世衛 IST 第一章，正式確立中醫的概念基礎。</p>
-      <p><strong>判定規則。</strong>若世衛小節為 1.x，歸入<em>中醫基礎理論</em>。</p>
-      <p><strong>正面例子。</strong>陰陽互根 → <em>yin and yang reciprocally root</em>。</p>
-      <p><strong>反面例子。</strong>咳嗽 → <em>cough</em>（屬疾病，§2.5）。</p>
-      <p><strong>邊界個案。</strong>體質一詞可視作理論，但世衛將體質置於 §2.6，故按下方<em>診斷</em>編碼。</p>
-
-      <h2>類別三 · 診斷與徵象（Diagnosis &amp; Signs）</h2>
-      <p><strong>定義。</strong>診斷的概念、原則與方法：四診、辨證方法與體質（世衛 §2.1–2.3 及 §2.6）。</p>
-      <p><strong>理論來源。</strong>世衛 IST 第二章（診斷部分），區分診斷過程與其所辨識的證候。</p>
-      <p><strong>判定規則。</strong>若世衛小節為 2.1、2.2、2.3 或 2.6，歸入<em>診斷</em>。</p>
-      <p><strong>正面例子。</strong>望診 → <em>inspection (of the four examinations)</em>。</p>
-      <p><strong>反面例子。</strong>肝鬱氣滯 → <em>liver qi stagnation pattern</em>（屬證候，§2.4）。</p>
-      <p><strong>邊界個案。</strong>舌診雖觀察身體部位，實為診斷方法；世衛將之歸入四診，故仍屬<em>診斷</em>。</p>
-
-      <h2>類別四 · 證候與疾病（Patterns &amp; Disorders）</h2>
-      <p><strong>定義。</strong>具名證候（證型）與具名疾病／病證（世衛 §2.4–2.5）。</p>
-      <p><strong>理論來源。</strong>世衛 IST 第二章（臨床部分）；證與病是中醫疾病分類的基本區分。</p>
-      <p><strong>判定規則。</strong>若世衛小節為 2.4 或 2.5，歸入<em>證候與疾病</em>。</p>
-      <p><strong>正面例子。</strong>肝鬱氣滯 → <em>liver qi stagnation pattern</em>。</p>
-      <p><strong>反面例子。</strong>疏肝 → <em>soothe the liver</em>（屬治法，§3.2）。</p>
-      <p><strong>邊界個案。</strong>同為證名與病名者，依世衛所在小節（2.4 證候）編碼，不依日常用法。</p>
-
-      <h2>類別五 · 經絡與針灸（Meridians &amp; Acupuncture）</h2>
-      <p><strong>定義。</strong>經絡、腧穴與針灸技術，包括拔罐、刮痧（世衛 §3.5）。</p>
-      <p><strong>理論來源。</strong>世衛 IST §3.5，將經絡與腧穴術語和使用它們的針刺療法歸為一類。</p>
-      <p><strong>判定規則。</strong>若世衛小節為 3.5，歸入<em>經絡與針灸</em>。</p>
-      <p><strong>正面例子。</strong>足三里等穴位條目。</p>
-      <p><strong>反面例子。</strong>推拿 → <em>tuina</em>（屬手法療法，§3.6）。</p>
-      <p><strong>邊界個案。</strong>經絡本屬理論詞，但世衛將經絡術語置於針灸章，故歸入此類。</p>
-
-      <h2>類別六 · 治療與療法（Treatments &amp; Therapies）</h2>
-      <p><strong>定義。</strong>治則、治法、藥物治療（含方劑），以及養生、推拿、導引氣功、太極與情志療法（世衛 §3.1–3.4 及 §3.6–3.10）。</p>
-      <p><strong>理論來源。</strong>世衛 IST 第三章（治療部分），惟 §3.5 另立一類。</p>
-      <p><strong>判定規則。</strong>若世衛小節為 3.x 且非 3.5，歸入<em>治療與療法</em>。</p>
-      <p><strong>正面例子。</strong>疏肝 → <em>soothe the liver</em>。</p>
-      <p><strong>反面例子。</strong>中草藥材條目（來自香港名單），非療法。</p>
-      <p><strong>邊界個案。</strong>藥物治療指使用藥材，但屬治法，故歸<em>治療與療法</em>而非<em>中藥</em>。</p>
-
-      <h2>修訂紀錄</h2>
-      <p><strong>v1（初始）。</strong>由兩套官方分類直接得出六個領域。標註前作出一次修訂：體質（§2.6）併入<em>診斷</em>而非<em>中醫基礎理論</em>，因世衛將之置於診斷章，描述的是病人的分類而非理論。以首 30 條測試規則後無需再改。</p>
+        <section aria-labelledby="revision-zh">
+          <h2 id="revision-zh">修訂紀錄</h2>
+          <table class="revision-table">
+            <thead>
+              <tr><th scope="col">日期</th><th scope="col">變更</th><th scope="col">原因</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2026-12-03</td><td>把「音譯」與「混合」合併為「拼音／借用」。</td><td>內嵌拼音曾被不一致地編為「混合」；在 Venuti 框架下，兩者都屬異化。</td></tr>
+              <tr><td>2026-12-04</td><td>把「歸化」由「既有生物醫學術語」擴展為「既有目標語詞語，包括醫學及一般用語」。</td><td>心慌的 <em>flusteredness</em> 無法按較窄規則編碼。</td></tr>
+              <tr><td>2026-12-04</td><td>新增 <code>difference_level</code> 欄。</td><td>斜線次序、冠詞及單複數曾被誤計為實質分歧。</td></tr>
+              <tr><td>2026-12-05</td><td>解決五個邊界行。</td><td>每項決定都記錄於該行的 <code>boundary_note</code> 欄。</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
     </div>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <p class="lang-en">Category rules are reproducible: each entry's subcategory (WHO section or ordinance schedule) is stored in data.json.</p>
-      <p class="lang-zh">類別規則可重現：每條的子類（世衛小節或條例附表）均存於 data.json。</p>
+  <footer class="site-footer">
+    <div class="shell">
+      <p data-i18n="footer.attribution">WHO terminology via Zenodo 2022 dataset; WFCMS terminology via Liang et al. dataset, cited as short factual correspondences. WFCMS standard content remains © WFCMS. No full definitions reproduced. Interface text © MelodySze 2026.</p>
     </div>
   </footer>
-
-  <script src="app.js"></script>
+  <script defer src="app.js?v=2026-12-05.12"></script>
 </body>
 </html>

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "9",
+    "field": "human_checked",
+    "issue": "whitespace_or_case_normalized",
+    "source_value": "yes ",
+    "converted_value": "yes"
+  },
+  {
+    "id": "67",
+    "field": "human_checked",
+    "issue": "whitespace_or_case_normalized",
+    "source_value": "yes ",
+    "converted_value": "yes"
+  },
+  {
+    "id": "117",
+    "field": "wfcms_rendering",
+    "issue": "repeated_separator",
+    "source_value": "consumptive malaria; ; chronic malaria; malaria with splenomegaly",
+    "action": "flagged"
+  },
+  {
+    "id": "1506",
+    "field": "who_rendering",
+    "issue": "possibly_incomplete_rendering",
+    "source_value": "bone stuck in the",
+    "action": "flagged"
+  }
+]
